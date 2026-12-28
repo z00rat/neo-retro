@@ -6,6 +6,7 @@
   let {
     color,
     children,
+    open = $bindable(false),
     value = $bindable(),
     type,
     ...restProps
@@ -16,6 +17,6 @@
   setContext('selectColor', () => color);
 </script>
 
-<SelectPrimitive.Root bind:value={value as never} type={type as never} {...restProps}>
+<SelectPrimitive.Root bind:open bind:value={value as never} type={type as never} {...restProps}>
   {@render children?.()}
 </SelectPrimitive.Root>

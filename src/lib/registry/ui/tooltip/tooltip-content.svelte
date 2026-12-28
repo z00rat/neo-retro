@@ -35,7 +35,14 @@
     {@render children?.()}
     <TooltipPrimitive.Arrow>
       {#snippet child({ props })}
-        <div data-color={color} class={cn('rounded z-50 rotate-45', 'neoretro-clr', arrowClasses)} {...props}></div>
+        <!-- Like Radix: the wrapper takes the popper transforms, only the inner square rotates. -->
+        <div {...props}>
+          <div
+            data-color={color}
+            data-side={props['data-side']}
+            class={cn('rounded z-50 rotate-45', 'neoretro-clr', arrowClasses)}
+          ></div>
+        </div>
       {/snippet}
     </TooltipPrimitive.Arrow>
   </TooltipPrimitive.Content>

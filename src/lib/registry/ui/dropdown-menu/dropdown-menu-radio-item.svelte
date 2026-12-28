@@ -25,6 +25,7 @@
 >
   {#snippet children({ checked })}
     <span
+      data-slot="dropdown-menu-radio-item-indicator"
       class={cn(
         'inset-s-2 size-4 neoretro-border group-data-highlighted:border-clr-highlighted group-data-[state=open]:border-clr-highlighted pointer-events-none absolute flex shrink-0 items-center justify-center rounded-full transition-none',
         checked ? 'neoretro-clr' : 'bg-transparent',

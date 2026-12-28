@@ -129,6 +129,9 @@ registryItems.forEach((item) => {
   itemFileMap[item.name] = (item.files || []).map((f) => f.path);
 });
 
+// Installed together on purpose, although no file imports them.
+const intentionalRegistryDeps = { style: ['background-pattern'] };
+
 // --- VALIDATION DATA ---
 const structuralIssues = [];
 const fileDeltas = [];
@@ -186,6 +189,7 @@ registryItems.forEach((item) => {
   const missingReg = Array.from(actualRegistryDeps).filter((d) => d !== 'utils' && !expectedRegDeps.has(d));
   const extraReg = Array.from(expectedRegDeps).filter((d) => {
     if (item.name === 'init') return false;
+    if (intentionalRegistryDeps[item.name]?.includes(d)) return false;
     return !actualRegistryDeps.has(d);
   });
 

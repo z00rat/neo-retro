@@ -27,6 +27,7 @@
     bind:ref
     data-slot="sheet-content"
     data-color={color}
+    data-side={side}
     class={cn(
       'gap-4 neoretro-shadow rounded neoretro-border neoretro-clr ease-in-out data-[state=closed]:animate-out data-[state=open]:animate-in fixed z-50 flex flex-col transition duration-400',
       side === 'top' &&

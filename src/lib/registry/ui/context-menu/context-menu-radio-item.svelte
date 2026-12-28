@@ -6,9 +6,12 @@
   let {
     ref = $bindable(null),
     class: className,
+    inset,
     children: childrenProp,
     ...restProps
-  }: WithoutChild<ContextMenuPrimitive.RadioItemProps> = $props();
+  }: WithoutChild<ContextMenuPrimitive.RadioItemProps> & {
+    inset?: boolean;
+  } = $props();
 
   const getColor = getContext<() => string>('contextMenuColor');
 </script>
@@ -17,6 +20,7 @@
   bind:ref
   data-slot="context-menu-radio-item"
   data-highlighted-color={getColor()}
+  data-inset={inset}
   class={cn(
     'group gap-2 rounded neoretro-highlighted py-1.5 pr-2 pl-8 text-sm data-disabled:neoretro-disable relative flex items-center outline-hidden select-none',
     className,

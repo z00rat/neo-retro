@@ -1,3 +1,7 @@
+<script lang="ts" module>
+  export type ButtonGroupOrientation = 'horizontal' | 'vertical';
+</script>
+
 <script lang="ts">
   import { cn, type WithElementRef } from '#lib/utils.ts';
   import type { HTMLAttributes } from 'svelte/elements';
@@ -9,7 +13,7 @@
     orientation = 'horizontal',
     ...restProps
   }: WithElementRef<HTMLAttributes<HTMLDivElement>> & {
-    orientation?: 'horizontal' | 'vertical';
+    orientation?: ButtonGroupOrientation;
   } = $props();
 </script>
 

@@ -29,6 +29,9 @@
     {...restProps}
   >
     {@render children?.()}
-    <ChevronDownIcon class="size-6 pointer-events-none shrink-0 transition-transform duration-200" />
+    <ChevronDownIcon
+      data-slot="accordion-trigger-icon"
+      class="size-6 pointer-events-none shrink-0 transition-transform duration-200"
+    />
   </AccordionPrimitive.Trigger>
 </AccordionPrimitive.Header>

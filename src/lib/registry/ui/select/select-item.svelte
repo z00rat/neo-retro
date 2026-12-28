@@ -18,6 +18,7 @@
 <SelectPrimitive.Item
   bind:ref
   {value}
+  {label}
   data-slot="select-item"
   data-hover-color={getColor()}
   class={cn(

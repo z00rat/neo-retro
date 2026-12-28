@@ -25,11 +25,13 @@
         className,
       ),
       'data-color': color,
+      'data-slot': 'button-group-text',
     },
   })}
 {:else}
   <div
     bind:this={ref}
+    data-slot="button-group-text"
     data-color={color}
     class={cn(
       "neoretro-shadow gap-2 neoretro-border neoretro-clr px-4 text-sm font-medium [&_svg:not([class*='size-'])]:size-4 flex items-center [&_svg]:pointer-events-none",

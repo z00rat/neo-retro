@@ -59,21 +59,22 @@
         disabled?: boolean;
       };
     })}
-      {#key value ?? selectedYearItem.value}
+      {#key value ?? selectedYearItem?.value}
         <Select.Root
           type="single"
           color={colors.navColor}
           name={props.name}
           disabled={props.disabled}
-          value={String(value ?? selectedYearItem.value)}
+          value={String(value ?? selectedYearItem?.value)}
           onValueChange={(val: string) => {
             handleSelectChange(val, props.onchange);
           }}
         >
           <Select.Trigger class="h-8 gap-1 pr-1 pl-2 font-medium [&>svg]:size-4 flex items-center select-none">
             {#if yearItems && yearItems.length}
-              {yearItems.find((item) => item.value === (value ?? selectedYearItem.value))?.label ??
-                selectedYearItem.label}
+              {yearItems.find((item) => item.value === (value ?? selectedYearItem?.value))?.label ??
+                selectedYearItem?.label ??
+                value}
             {/if}
           </Select.Trigger>
 

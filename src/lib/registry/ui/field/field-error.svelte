@@ -11,12 +11,12 @@
     ...restProps
   }: WithElementRef<HTMLAttributes<HTMLDivElement>> & {
     children?: Snippet;
-    errors?: { message?: string }[];
+    errors?: Array<{ message?: string } | undefined>;
   } = $props();
 
   const hasContent = $derived.by(() => {
     if (children) return true;
-    if (!errors) return false;
+    if (!errors || errors.length === 0) return false;
     if (errors.length === 1 && !errors[0]?.message) return false;
     return true;
   });

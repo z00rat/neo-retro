@@ -8,10 +8,12 @@
     checked = $bindable(false),
     indeterminate = $bindable(false),
     class: className,
+    inset,
     children: childrenProp,
     ...restProps
   }: WithoutChildrenOrChild<ContextMenuPrimitive.CheckboxItemProps> & {
     children?: Snippet;
+    inset?: boolean;
   } = $props();
 
   const getColor = getContext<() => string>('contextMenuColor');
@@ -23,6 +25,7 @@
   bind:indeterminate
   data-slot="context-menu-checkbox-item"
   data-highlighted-color={getColor()}
+  data-inset={inset}
   class={cn(
     'group gap-2 rounded neoretro-highlighted py-1.5 pr-2 pl-8 text-sm data-disabled:neoretro-disable relative flex items-center outline-hidden select-none',
     className,

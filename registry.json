@@ -43,6 +43,10 @@
       "registryDependencies": [],
       "files": [
         {
+          "path": "src/lib/registry/ui/alert/alert-action.svelte",
+          "type": "registry:file"
+        },
+        {
           "path": "src/lib/registry/ui/alert/alert-description.svelte",
           "type": "registry:file"
         },
@@ -89,6 +93,10 @@
         },
         {
           "path": "src/lib/registry/ui/alert-dialog/alert-dialog-header.svelte",
+          "type": "registry:file"
+        },
+        {
+          "path": "src/lib/registry/ui/alert-dialog/alert-dialog-media.svelte",
           "type": "registry:file"
         },
         {
@@ -142,7 +150,19 @@
       ],
       "files": [
         {
+          "path": "src/lib/registry/ui/avatar/avatar-badge.svelte",
+          "type": "registry:file"
+        },
+        {
           "path": "src/lib/registry/ui/avatar/avatar-fallback.svelte",
+          "type": "registry:file"
+        },
+        {
+          "path": "src/lib/registry/ui/avatar/avatar-group-count.svelte",
+          "type": "registry:file"
+        },
+        {
+          "path": "src/lib/registry/ui/avatar/avatar-group.svelte",
           "type": "registry:file"
         },
         {
@@ -250,8 +270,14 @@
     {
       "name": "button-group",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "separator"
+      ],
       "files": [
+        {
+          "path": "src/lib/registry/ui/button-group/button-group-separator.svelte",
+          "type": "registry:file"
+        },
         {
           "path": "src/lib/registry/ui/button-group/button-group-text.svelte",
           "type": "registry:file"
@@ -975,11 +1001,11 @@
           "type": "registry:file"
         },
         {
-          "path": "src/lib/registry/ui/image/panzoom.ts",
+          "path": "src/lib/registry/ui/image/panzoom-es.d.ts",
           "type": "registry:file"
         },
         {
-          "path": "src/lib/registry/ui/image/panzoom-es.d.ts",
+          "path": "src/lib/registry/ui/image/panzoom.ts",
           "type": "registry:file"
         },
         {
@@ -1418,7 +1444,19 @@
           "type": "registry:file"
         },
         {
+          "path": "src/lib/registry/ui/popover/popover-description.svelte",
+          "type": "registry:file"
+        },
+        {
+          "path": "src/lib/registry/ui/popover/popover-header.svelte",
+          "type": "registry:file"
+        },
+        {
           "path": "src/lib/registry/ui/popover/popover-portal.svelte",
+          "type": "registry:file"
+        },
+        {
+          "path": "src/lib/registry/ui/popover/popover-title.svelte",
           "type": "registry:file"
         },
         {
@@ -1675,6 +1713,10 @@
         },
         {
           "path": "src/lib/registry/ui/select/select-trigger.svelte",
+          "type": "registry:file"
+        },
+        {
+          "path": "src/lib/registry/ui/select/select-value.svelte",
           "type": "registry:file"
         },
         {

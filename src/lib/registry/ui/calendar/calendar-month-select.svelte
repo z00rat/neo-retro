@@ -55,21 +55,21 @@
         disabled?: boolean;
       };
     })}
-      {#key value ?? selectedMonthItem.value}
+      {#key value ?? selectedMonthItem?.value}
         <Select.Root
           type="single"
           color={getColors().navColor}
           name={props.name}
           disabled={props.disabled}
-          value={String(value ?? selectedMonthItem.value)}
+          value={String(value ?? selectedMonthItem?.value)}
           onValueChange={(val: string) => {
             handleSelectChange(val, props.onchange);
           }}
         >
           <Select.Trigger class="h-8 gap-1 pr-1 pl-2 font-medium [&>svg]:size-4 flex items-center select-none">
             {#if monthItems && monthItems.length}
-              {monthItems.find((item) => item.value === (value ?? selectedMonthItem.value))?.label ??
-                selectedMonthItem.label}
+              {monthItems.find((item) => item.value === (value ?? selectedMonthItem?.value))?.label ??
+                selectedMonthItem?.label}
             {/if}
           </Select.Trigger>
 

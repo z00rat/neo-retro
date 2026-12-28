@@ -6,6 +6,7 @@
   export const buttonVariants = tv({
     base: 'neoretro-clr neoretro-border aria-disabled:neoretro-disable disabled:neoretro-disable data-disabled:neoretro-disable neoretro-focus rounded cursor-pointer disabled:cursor-not-allowed data-disabled:cursor-not-allowed aria-disabled:cursor-not-allowed select-none inline-flex items-center justify-center whitespace-nowrap font-bold ring-offset-white transition-all gap-2 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 relative',
     variants: {
+      // Never add `xs`, `icon-xs` or `icon-lg` sizes, including when syncing with upstream shadcn-svelte.
       size: {
         default: 'h-10 px-4 py-2',
         sm: 'h-9 px-3',

@@ -12,6 +12,7 @@
     sideOffset = 4,
     portalProps,
     noShadow,
+    preventScroll = true,
     children,
     ...restProps
   }: WithoutChild<SelectPrimitive.ContentProps> & {
@@ -26,6 +27,7 @@
   <SelectPrimitive.Content
     bind:ref
     {sideOffset}
+    {preventScroll}
     data-slot="select-content"
     data-color={getColor()}
     class={cn(

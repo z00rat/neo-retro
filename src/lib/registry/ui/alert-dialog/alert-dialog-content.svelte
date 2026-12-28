@@ -6,6 +6,7 @@
   import AlertDialogOverlay from './alert-dialog-overlay.svelte';
   import AlertDialogPortal from './alert-dialog-portal.svelte';
 
+  // Never add a `size` prop, including when syncing with upstream shadcn-svelte.
   let {
     ref = $bindable(null),
     class: className,

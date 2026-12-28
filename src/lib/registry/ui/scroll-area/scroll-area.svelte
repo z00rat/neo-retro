@@ -2,7 +2,7 @@
   import { cn, type Color, type WithoutChild } from '#lib/utils.ts';
   import { ScrollArea as ScrollAreaPrimitive } from 'bits-ui';
 
-  import { Scrollbar } from './index.ts';
+  import Scrollbar from './scroll-area-scrollbar.svelte';
 
   let {
     ref = $bindable(null),

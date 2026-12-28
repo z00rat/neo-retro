@@ -4,6 +4,7 @@
   import { AlertDialog as AlertDialogPrimitive } from 'bits-ui';
   import { getContext } from 'svelte';
 
+  // Never add a `size` prop, including when syncing with upstream shadcn-svelte.
   let { ref = $bindable(null), class: className, ...restProps }: AlertDialogPrimitive.CancelProps = $props();
 
   const getColor = getContext<() => string>('alertDialogCancelColor');

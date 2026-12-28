@@ -54,10 +54,13 @@
   const chart = useChart();
   const tooltipCtx = getChartContext().tooltip;
 
-  const formattedLabel = $derived.by(() => {
-    if (hideLabel || !tooltipCtx.data || !tooltipCtx.series.length) return null;
+  // Only series with a value (item-based charts like Pie/Arc set a value for the hovered item only)
+  const visibleSeries = $derived(tooltipCtx.series.filter((s) => s.value !== undefined));
 
-    const [item] = tooltipCtx.series;
+  const formattedLabel = $derived.by(() => {
+    if (hideLabel || !tooltipCtx.data || !visibleSeries.length) return null;
+
+    const [item] = visibleSeries;
     const key = labelKey ?? item?.key ?? item?.label ?? 'value';
 
     const itemConfig = getPayloadConfigFromPayload(chart.config, item, key);
@@ -74,10 +77,10 @@
 
     if (value === undefined) return null;
     if (!labelFormatter) return value;
-    return labelFormatter(value, tooltipCtx.series);
+    return labelFormatter(value, visibleSeries);
   });
 
-  const nestLabel = $derived(tooltipCtx.series.length === 1 && indicator !== 'dot');
+  const nestLabel = $derived(visibleSeries.length === 1 && indicator !== 'dot');
 </script>
 
 {#snippet TooltipLabel()}
@@ -106,10 +109,10 @@
       {@render TooltipLabel()}
     {/if}
     <div class="gap-1.5 grid">
-      {#each tooltipCtx.series as item, i (item.key + i)}
+      {#each visibleSeries as item, i (item.key + i)}
         {@const key = `${nameKey || item.key || 'value'}`}
         {@const itemConfig = getPayloadConfigFromPayload(chart.config, item, key)}
-        {@const indicatorColor = item.color}
+        {@const indicatorColor = item.config?.color || item.color}
         <div
           class={cn(
             '[&>svg]:text-foreground gap-2 [&>svg]:size-2.5 flex w-full flex-wrap items-stretch',
@@ -122,7 +125,7 @@
               name: item.label,
               item,
               index: i,
-              payload: tooltipCtx.series,
+              payload: visibleSeries,
             })}
           {:else}
             {#if itemConfig?.icon}

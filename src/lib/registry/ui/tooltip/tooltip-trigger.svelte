@@ -1,4 +1,4 @@
-<script lang="ts">
+<script lang="ts" generics="T = never">
   import { cn } from '#lib/utils.ts';
   import { Tooltip as TooltipPrimitive } from 'bits-ui';
 
@@ -8,7 +8,7 @@
     child,
     children,
     ...restProps
-  }: TooltipPrimitive.TriggerProps = $props();
+  }: TooltipPrimitive.TriggerProps<T> = $props();
 </script>
 
 <TooltipPrimitive.Trigger

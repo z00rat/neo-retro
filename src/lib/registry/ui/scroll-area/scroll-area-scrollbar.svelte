@@ -14,6 +14,7 @@
 <ScrollAreaPrimitive.Scrollbar
   bind:ref
   data-slot="scroll-area-scrollbar"
+  data-orientation={orientation}
   {orientation}
   class={cn(
     'flex touch-none p-px transition-colors select-none',

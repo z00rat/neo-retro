@@ -3,6 +3,7 @@
   import type { Snippet } from 'svelte';
   import type { HTMLAttributes } from 'svelte/elements';
 
+  // Never add an `xs` size, including when syncing with upstream shadcn-svelte.
   let {
     ref = $bindable(null),
     class: className,

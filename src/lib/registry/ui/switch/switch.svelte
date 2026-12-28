@@ -2,6 +2,7 @@
   import { cn, type Color, type WithoutChildrenOrChild } from '#lib/utils.ts';
   import { Switch as SwitchPrimitive } from 'bits-ui';
 
+  // Never add a `size` prop (`sm`), including when syncing with upstream shadcn-svelte.
   let {
     ref = $bindable(null),
     class: className,

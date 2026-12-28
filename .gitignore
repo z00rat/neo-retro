@@ -49,3 +49,6 @@ Thumbs.db
 !static/r/colors/
 static/r
 /tmp/
+
+#AI
+.audit/

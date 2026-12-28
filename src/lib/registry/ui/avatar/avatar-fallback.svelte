@@ -99,7 +99,7 @@
 <AvatarPrimitive.Fallback
   bind:ref
   data-slot="avatar-fallback"
-  class={cn('flex size-full items-center justify-center', className)}
+  class={cn('rounded flex size-full items-center justify-center overflow-hidden', className)}
   {...restProps}
 >
   {#if avatar}

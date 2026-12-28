@@ -5,6 +5,7 @@
 
   let {
     ref = $bindable(null),
+    inputRef = $bindable(null),
     class: className,
     value = $bindable(''),
     color,
@@ -18,8 +19,10 @@
 
 <InputOTPPrimitive.Root
   bind:ref
+  bind:inputRef
   bind:value
   data-slot="input-otp"
+  spellcheck={false}
   data-color={color}
   class={cn(
     'peer group/pininput gap-2 has-disabled:neoretro-disable [&_input]:disabled:neoretro-disable flex items-center',

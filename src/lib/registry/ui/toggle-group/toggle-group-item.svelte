@@ -23,6 +23,7 @@
   data-size={ctx.size || size}
   data-pressable
   data-color={ctx.color}
+  data-spacing={ctx.spacing}
   class={cn(
     'data-[state=on]:bg-clr data-[state=on]:text-on-clr data-[state=on]:selection:bg-on-clr data-[state=on]:selection:text-clr',
     toggleVariants({ size: ctx.size || size, noShadow: ctx.noShadow }),

@@ -31,6 +31,7 @@
 >
   {#snippet children({ checked, indeterminate })}
     <span
+      data-slot="dropdown-menu-checkbox-item-indicator"
       class={cn(
         'inset-s-2 size-4 rounded-sm neoretro-border group-data-highlighted:border-clr-highlighted group-data-[state=open]:border-clr-highlighted pointer-events-none absolute flex shrink-0 items-center justify-center transition-none',
         checked && !indeterminate ? 'neoretro-clr' : 'bg-transparent',

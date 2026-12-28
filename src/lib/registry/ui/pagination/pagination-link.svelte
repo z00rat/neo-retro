@@ -32,6 +32,7 @@
   data-slot="pagination-link"
   {...isActive ? { tabindex: -1 } : { 'data-pressable': '' }}
   data-active={isActive}
+  data-size={size}
   data-color={isActive ? getActiveColor() : getInactiveColor()}
   class={cn(buttonVariants({ size }), 'neoretro-clr', className)}
   children={children || Fallback}
