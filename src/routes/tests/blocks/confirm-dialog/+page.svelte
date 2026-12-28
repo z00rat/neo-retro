@@ -18,8 +18,10 @@
         open = true;
         result = '';
       }}
-      color="red">Delete Account</Button
+      color="red"
     >
+      Delete Account
+    </Button>
     {#if result}
       <span class="text-sm font-bold">{result}</span>
     {/if}

@@ -43,23 +43,27 @@
       <Button
         color="green"
         onclick={() => toastWithColor('green', 'Changes saved', { description: 'Your profile is up to date.' })}
-        >Success</Button
       >
+        Success
+      </Button>
       <Button
         color="red"
         onclick={() => toastWithColor('red', 'Upload failed', { description: 'Check your connection and try again.' })}
-        >Error</Button
       >
+        Error
+      </Button>
       <Button
         color="blue"
         onclick={() => toastWithColor('blue', 'New version available', { description: 'Refresh when you are ready.' })}
-        >Info</Button
       >
+        Info
+      </Button>
       <Button
         color="yellow"
         onclick={() => toastWithColor('yellow', 'Storage is almost full', { description: 'You have 2 GB remaining.' })}
-        >Warning</Button
       >
+        Warning
+      </Button>
       <Button color="white" onclick={() => toast.loading('Waiting for the server…')}>Loading</Button>
     </div>
   </section>
@@ -73,8 +77,10 @@
           toast('Item archived', {
             description: 'You can restore it from the archive.',
             action: { label: 'Undo', onClick: () => toast.success('Item restored') },
-          })}>With action</Button
+          })}
       >
+        With action
+      </Button>
       <Button
         color="white"
         onclick={() =>
@@ -82,13 +88,16 @@
             description: 'This action can’t be undone.',
             action: { label: 'Delete', onClick: () => toast.error('Draft deleted') },
             cancel: { label: 'Cancel', onClick: () => toast('Deletion canceled') },
-          })}>Action and cancel</Button
+          })}
       >
+        Action and cancel
+      </Button>
       <Button
         color="white"
         onclick={() => toast('This one stays until dismissed', { duration: Number.POSITIVE_INFINITY })}
-        >Persistent</Button
       >
+        Persistent
+      </Button>
       <Button color="white" onclick={() => toast.dismiss()}>Dismiss all</Button>
       <Button color="white" disabled={promisePending} onclick={runPromise}>Promise</Button>
     </div>
@@ -104,15 +113,19 @@
           toastWithColor('cyan', 'First notification');
           toastWithColor('yellow', 'Second notification');
           toastWithColor('magenta', 'Third notification');
-        }}>Show a stack</Button
+        }}
       >
+        Show a stack
+      </Button>
       <Button
         color="white"
         onclick={() =>
           toast('Longer message', {
             description: 'Toast descriptions can wrap onto multiple lines while keeping the close control aligned.',
-          })}>Long description</Button
+          })}
       >
+        Long description
+      </Button>
     </div>
   </section>
 </main>

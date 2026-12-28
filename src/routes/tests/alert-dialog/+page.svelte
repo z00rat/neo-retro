@@ -60,9 +60,9 @@
       <AlertDialog.Content>
         <AlertDialog.Header>
           <AlertDialog.Title>Warning</AlertDialog.Title>
-          <AlertDialog.Description
-            >This action may have consequences. Please review before continuing.</AlertDialog.Description
-          >
+          <AlertDialog.Description>
+            This action may have consequences. Please review before continuing.
+          </AlertDialog.Description>
         </AlertDialog.Header>
         <AlertDialog.Footer>
           <AlertDialog.Cancel>Go back</AlertDialog.Cancel>

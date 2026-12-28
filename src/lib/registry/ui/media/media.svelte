@@ -537,9 +537,9 @@
     <media-container class="bg-black text-white relative block w-full overflow-hidden">
       <header class="neoretro-border-b gap-2 bg-black p-4 font-bold text-white flex w-full items-center">
         <span class="min-w-0 text-lg truncate">{title ?? ''}</span>
-        {#if live}<span class="rounded neoretro-border bg-red px-2 py-1 text-xs font-bold text-on-red uppercase"
-            >Live</span
-          >{/if}
+        {#if live}<span class="rounded neoretro-border bg-red px-2 py-1 text-xs font-bold text-on-red uppercase">
+            Live
+          </span>{/if}
         {#if showYoutubeLink && youtubeUrl}
           <a
             href={youtubeUrl}
@@ -547,8 +547,10 @@
             rel="noopener noreferrer"
             aria-label="Open video on YouTube"
             class="rounded neoretro-border neoretro-shadow bg-background text-foreground hover:neoretro-hover focus-visible:neoretro-focus size-9 ml-auto inline-flex items-center justify-center"
-            data-color={linkColor}><ExternalLink class="size-4" /></a
+            data-color={linkColor}
           >
+            <ExternalLink class="size-4" />
+          </a>
         {/if}
       </header>
 
@@ -597,16 +599,19 @@
               ></media-slider-thumb>
               {#if showSliderValue}<media-slider-preview
                   class="mb-4 rounded neoretro-border neoretro-shadow bg-background px-2 py-1 text-xs text-foreground absolute bottom-full"
-                  ><media-slider-value type="pointer"></media-slider-value></media-slider-preview
-                >{/if}
+                >
+                  <media-slider-value type="pointer"></media-slider-value>
+                </media-slider-preview>{/if}
             </media-time-slider>
           {:else if !loaded}
             <button
               type="button"
               class="rounded neoretro-border neoretro-shadow bg-background px-4 py-2 font-bold text-foreground hover:neoretro-hover focus-visible:neoretro-focus relative z-10"
               data-color={actionButtonColor}
-              onclick={() => requestLoad(true)}>Load audio</button
+              onclick={() => requestLoad(true)}
             >
+              Load audio
+            </button>
             <div
               class="inset-x-8 h-14 gap-0.75 absolute top-1/2 flex -translate-y-1/2 items-center justify-between"
               aria-hidden="true"
@@ -657,8 +662,10 @@
               type="button"
               class="gap-2 rounded neoretro-border neoretro-shadow bg-background px-4 py-2 font-bold text-foreground hover:neoretro-hover focus-visible:neoretro-focus absolute z-10 inline-flex items-center"
               data-color={actionButtonColor}
-              onclick={() => requestLoad(true)}><Play class="size-5" /> Load video</button
+              onclick={() => requestLoad(true)}
             >
+              <Play class="size-5" /> Load video
+            </button>
           {:else}
             <p class="text-sm font-bold text-white">Loading video adapter…</p>
           {/if}
@@ -688,14 +695,18 @@
               type="button"
               class="rounded neoretro-border neoretro-shadow neoretro-clr px-3 py-2 font-bold hover:neoretro-hover focus-visible:neoretro-focus"
               data-color={actionButtonColor}
-              onclick={retry}>Try again</button
+              onclick={retry}
             >
+              Try again
+            </button>
             {#if sourceIndex < sources.length - 1}<button
                 type="button"
                 class="rounded neoretro-border neoretro-shadow bg-background px-3 py-2 font-bold hover:neoretro-hover focus-visible:neoretro-focus"
                 data-color={actionButtonColor}
-                onclick={() => (sourceIndex += 1)}>Try next source</button
-              >{/if}
+                onclick={() => (sourceIndex += 1)}
+              >
+                Try next source
+              </button>{/if}
           </div>
         </div>
       {/if}
@@ -716,12 +727,13 @@
             ></div>
             <media-slider-track
               class="h-3 rounded neoretro-border bg-background relative z-10 block w-full overflow-hidden"
-              ><media-slider-buffer class="inset-y-0 left-0 neoretro-clr absolute" data-color={seekButtonColor}
+            >
+              <media-slider-buffer class="inset-y-0 left-0 neoretro-clr absolute" data-color={seekButtonColor}
               ></media-slider-buffer><media-slider-fill
                 class="inset-y-0 left-0 neoretro-clr absolute"
                 data-color={seekButtonColor}
-              ></media-slider-fill></media-slider-track
-            >
+              ></media-slider-fill>
+            </media-slider-track>
             <media-slider-thumb
               class="rounded neoretro-border neoretro-clr size-5 absolute top-1/2 left-(--media-slider-fill) z-20 -translate-y-1/2"
               data-color={seekButtonColor}
@@ -752,33 +764,42 @@
                 seconds={-seekStep}
                 class="rounded neoretro-border neoretro-shadow bg-background text-foreground hover:neoretro-hover focus-visible:neoretro-focus size-9 inline-flex items-center justify-center"
                 data-color={seekButtonColor}
-                aria-label={`Rewind ${seekStep} seconds`}><Rewind class="size-4" /></media-seek-button
-              >{/if}
+                aria-label={`Rewind ${seekStep} seconds`}
+              >
+                <Rewind class="size-4" />
+              </media-seek-button>{/if}
             {#if loaded}<media-play-button
                 class="rounded neoretro-border neoretro-shadow neoretro-clr hover:neoretro-hover focus-visible:neoretro-focus size-9 inline-flex items-center justify-center"
                 data-color={playButtonColor}
-                >{#if playback?.paused}<Play class="size-4" />{:else}<Pause class="size-4" />{/if}</media-play-button
-              >{:else}<button
+              >
+                {#if playback?.paused}<Play class="size-4" />{:else}<Pause class="size-4" />{/if}
+              </media-play-button>{:else}<button
                 type="button"
                 class="rounded neoretro-border neoretro-shadow neoretro-clr hover:neoretro-hover focus-visible:neoretro-focus size-9 inline-flex items-center justify-center"
                 data-color={playButtonColor}
                 aria-label="Load and play"
-                onclick={togglePlayback}><Play class="size-4" /></button
-              >{/if}
+                onclick={togglePlayback}
+              >
+                <Play class="size-4" />
+              </button>{/if}
             {#if live}<button
                 type="button"
                 class="rounded neoretro-border neoretro-shadow bg-background text-foreground hover:neoretro-hover focus-visible:neoretro-focus size-9 inline-flex items-center justify-center"
                 aria-label="Restart live stream"
                 title="Restart live stream"
                 data-color={controlButtonColor}
-                onclick={restartLive}><RotateCcw class="size-4" /></button
-              >{/if}
+                onclick={restartLive}
+              >
+                <RotateCcw class="size-4" />
+              </button>{/if}
             {#if !live}<media-seek-button
                 seconds={seekStep}
                 class="rounded neoretro-border neoretro-shadow bg-background text-foreground hover:neoretro-hover focus-visible:neoretro-focus size-9 inline-flex items-center justify-center"
                 data-color={seekButtonColor}
-                aria-label={`Seek forward ${seekStep} seconds`}><FastForward class="size-4" /></media-seek-button
-              >{/if}
+                aria-label={`Seek forward ${seekStep} seconds`}
+              >
+                <FastForward class="size-4" />
+              </media-seek-button>{/if}
             <span class="min-w-24 text-xs font-bold sm:text-sm">{formatTime(start + current)} / {formatTime(end)}</span>
           </div>
 
@@ -799,25 +820,29 @@
               ></div>
               <media-slider-track
                 class="h-3 rounded neoretro-border bg-background relative z-10 block w-full overflow-hidden"
-                ><media-slider-fill class="inset-y-0 left-0 neoretro-clr absolute" data-color={controlButtonColor}
-                ></media-slider-fill></media-slider-track
-              ><media-slider-thumb
+              >
+                <media-slider-fill class="inset-y-0 left-0 neoretro-clr absolute" data-color={controlButtonColor}
+                ></media-slider-fill>
+              </media-slider-track><media-slider-thumb
                 class="rounded neoretro-border neoretro-clr size-4 absolute top-1/2 left-(--media-slider-fill) z-20 -translate-1/2"
                 data-color={controlButtonColor}
-              ></media-slider-thumb></media-volume-slider
-            >
+              ></media-slider-thumb>
+            </media-volume-slider>
             <media-mute-button
               class="rounded neoretro-border neoretro-shadow bg-background text-foreground hover:neoretro-hover focus-visible:neoretro-focus size-9 inline-flex items-center justify-center"
               data-color={controlButtonColor}
               onwheel={setVolumeFromWheel}
-              >{#if volume?.muted}<VolumeX class="size-4" />{:else}<Volume2 class="size-4" />{/if}</media-mute-button
             >
+              {#if volume?.muted}<VolumeX class="size-4" />{:else}<Volume2 class="size-4" />{/if}
+            </media-mute-button>
             <details bind:this={settingsMenu} class="relative">
               <summary
                 class="rounded neoretro-border neoretro-shadow bg-background text-foreground hover:neoretro-hover focus-visible:neoretro-focus size-9 inline-flex cursor-pointer list-none items-center justify-center"
                 data-color={controlButtonColor}
-                aria-label="Playback settings"><Settings class="size-4" /></summary
+                aria-label="Playback settings"
               >
+                <Settings class="size-4" />
+              </summary>
               <div
                 class="right-0 mb-2 min-w-56 gap-3 rounded neoretro-border neoretro-shadow bg-background p-3 text-foreground absolute bottom-full z-40 grid"
               >
@@ -870,9 +895,9 @@
                       </Select.Trigger>
                       <Select.Content color={selectorColor}>
                         {#each audio.audioTrackList as track (track.id ?? track.label ?? track.language)}
-                          {#if track.id}<Select.Item value={track.id}
-                              >{track.label || track.language || 'Audio'}</Select.Item
-                            >{/if}
+                          {#if track.id}<Select.Item value={track.id}>
+                              {track.label || track.language || 'Audio'}
+                            </Select.Item>{/if}
                         {/each}
                       </Select.Content>
                     </Select.Root>
@@ -893,9 +918,9 @@
                       <Select.Content color={selectorColor}>
                         <Select.Item value="off">Off</Select.Item>
                         {#each text.textTrackList.filter((item) => item.kind === 'captions' || item.kind === 'subtitles') as track (track.id ?? track.label ?? track.language)}
-                          {#if track.id}<Select.Item value={track.id}
-                              >{track.label || track.language || 'Captions'}</Select.Item
-                            >{/if}
+                          {#if track.id}<Select.Item value={track.id}>
+                              {track.label || track.language || 'Captions'}
+                            </Select.Item>{/if}
                         {/each}
                       </Select.Content>
                     </Select.Root>
@@ -907,15 +932,16 @@
               <media-pip-button
                 class="rounded neoretro-border neoretro-shadow bg-background text-foreground hover:neoretro-hover focus-visible:neoretro-focus size-9 inline-flex items-center justify-center"
                 data-color={controlButtonColor}
-                aria-label="Picture in picture"><PictureInPicture2 class="size-4" /></media-pip-button
+                aria-label="Picture in picture"
               >
+                <PictureInPicture2 class="size-4" />
+              </media-pip-button>
               <media-fullscreen-button
                 class="rounded neoretro-border neoretro-shadow bg-background text-foreground hover:neoretro-hover focus-visible:neoretro-focus size-9 inline-flex items-center justify-center"
                 data-color={controlButtonColor}
-                >{#if fullscreen?.isFullscreen}<Minimize class="size-4" />{:else}<Maximize
-                    class="size-4"
-                  />{/if}</media-fullscreen-button
               >
+                {#if fullscreen?.isFullscreen}<Minimize class="size-4" />{:else}<Maximize class="size-4" />{/if}
+              </media-fullscreen-button>
             {/if}
           </div>
         </div>

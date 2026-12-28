@@ -1,5 +1,4 @@
 <script lang="ts">
-  import GithubIcon from '@lucide/svelte/icons/github';
   import { BackgroundPattern } from '#lib/registry/ui/background-pattern/index.js';
   import { Badge } from '#lib/registry/ui/badge/index.js';
   import { Button } from '#lib/registry/ui/button/index.js';
@@ -9,6 +8,8 @@
   import { theme } from 'mode-watcher';
 
   import { resolve } from '$app/paths';
+
+  import GithubIcon from './github-icon.svelte';
 
   let themeInterval: ReturnType<typeof setInterval> | undefined;
 
@@ -300,10 +301,10 @@ for file in [tokens-and-styling components composition-patterns integration] {
           <Card.Header>
             <Card.Title>2. Add Components</Card.Title>
             <Card.Description>
-              The CLI loads available UI components from Neo-Retro's registry. <Badge color="white" class="font-mono"
-                >--all</Badge
-              > installs every UI component, including custom Neo-Retro components. Blocks are separate and must be added
-              by URL.
+              The CLI loads available UI components from Neo-Retro's registry. <Badge color="white" class="font-mono">
+                --all
+              </Badge> installs every UI component, including custom Neo-Retro components. Blocks are separate and must be
+              added by URL.
             </Card.Description>
           </Card.Header>
           <Card.Content class="space-y-6">
@@ -393,9 +394,9 @@ for file in [tokens-and-styling components composition-patterns integration] {
           <!-- Top Info (Single Column) -->
           <div class="border-black pb-4 space-y-2 border-b">
             <p class="text-base font-bold">
-              Copyright © <a href="https://zurat.dev" target="_blank" rel="noopener noreferrer" class="underline"
-                >zurat</a
-              >
+              Copyright © <a href="https://zurat.dev" target="_blank" rel="noopener noreferrer" class="underline">
+                zurat
+              </a>
             </p>
             <p class="text-sm font-medium">
               Customized version of
@@ -403,14 +404,21 @@ for file in [tokens-and-styling components composition-patterns integration] {
                 href="https://github.com/huntabyte"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="font-bold underline">@huntabyte</a
+                class="font-bold underline"
               >
+                @huntabyte
+              </a>
 
               's
 
-              <a href="https://shadcn-svelte.com/" target="_blank" rel="noopener noreferrer" class="font-bold underline"
-                >shadcn-svelte</a
+              <a
+                href="https://shadcn-svelte.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="font-bold underline"
               >
+                shadcn-svelte
+              </a>
 
               , inspired by
 
@@ -418,8 +426,10 @@ for file in [tokens-and-styling components composition-patterns integration] {
                 href="https://www.neobrutalism.dev/"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="font-bold underline">neobrutalism.dev</a
-              > & many other cool websites.
+                class="font-bold underline"
+              >
+                neobrutalism.dev
+              </a> & many other cool websites.
             </p>
           </div>
 

@@ -39,9 +39,9 @@
           </ContextMenu.SubContent>
         </ContextMenu.Sub>
         <ContextMenu.Separator />
-        <ContextMenu.CheckboxItem checked
-          >Show Bookmarks Bar <ContextMenu.Shortcut>⌘⇧B</ContextMenu.Shortcut></ContextMenu.CheckboxItem
-        >
+        <ContextMenu.CheckboxItem checked>
+          Show Bookmarks Bar <ContextMenu.Shortcut>⌘⇧B</ContextMenu.Shortcut>
+        </ContextMenu.CheckboxItem>
         <ContextMenu.CheckboxItem>Show Full URLs</ContextMenu.CheckboxItem>
         <ContextMenu.Separator />
         <ContextMenu.RadioGroup value="pedro">

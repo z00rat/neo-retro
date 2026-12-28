@@ -152,9 +152,9 @@
     <Dialog.Footer class="relative z-10" showCloseButton closeColor="red">
       <Dialog.Close>
         {#snippet child({ props })}
-          <Button {...props} color="magenta" class="sm:w-auto w-full" onclick={() => resetToDefaultTheme()}
-            >Reset</Button
-          >
+          <Button {...props} color="magenta" class="sm:w-auto w-full" onclick={() => resetToDefaultTheme()}>
+            Reset
+          </Button>
         {/snippet}
       </Dialog.Close>
     </Dialog.Footer>

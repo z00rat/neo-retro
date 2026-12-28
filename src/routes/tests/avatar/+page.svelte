@@ -329,9 +329,9 @@
         </div>
 
         <div class="space-y-2">
-          <Label for="avatar-count" class="text-sm font-bold tracking-wider text-black block uppercase"
-            >Number of Avatars</Label
-          >
+          <Label for="avatar-count" class="text-sm font-bold tracking-wider text-black block uppercase">
+            Number of Avatars
+          </Label>
           <Input id="avatar-count" type="number" min="1" bind:value={avatarCount} color="white" />
         </div>
       </div>

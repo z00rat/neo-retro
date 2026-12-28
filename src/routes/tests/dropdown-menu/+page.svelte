@@ -39,9 +39,9 @@
           </DropdownMenu.SubContent>
         </DropdownMenu.Sub>
         <DropdownMenu.Separator />
-        <DropdownMenu.CheckboxItem checked
-          >Show Bookmarks Bar <DropdownMenu.Shortcut>⌘⇧B</DropdownMenu.Shortcut></DropdownMenu.CheckboxItem
-        >
+        <DropdownMenu.CheckboxItem checked>
+          Show Bookmarks Bar <DropdownMenu.Shortcut>⌘⇧B</DropdownMenu.Shortcut>
+        </DropdownMenu.CheckboxItem>
         <DropdownMenu.CheckboxItem>Show Full URLs</DropdownMenu.CheckboxItem>
         <DropdownMenu.Separator />
         <DropdownMenu.RadioGroup value="pedro">

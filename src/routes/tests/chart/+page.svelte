@@ -867,9 +867,9 @@
   <Card.Root color="white">
     <Card.Header>
       <Card.Title>Chord diagram · gradient</Card.Title>
-      <Card.Description
-        >Trade between five world regions. Hover a region or ribbon to highlight related flows.</Card.Description
-      >
+      <Card.Description>
+        Trade between five world regions. Hover a region or ribbon to highlight related flows.
+      </Card.Description>
     </Card.Header>
     <Card.Content class="min-w-0 overflow-hidden">
       <div class="w-full" bind:clientWidth={chordChartWidth}>

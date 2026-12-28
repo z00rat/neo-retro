@@ -52,14 +52,18 @@
         onclick={() => {
           open = false;
           onCancel?.();
-        }}>{cancelText}</AlertDialog.Cancel
+        }}
       >
+        {cancelText}
+      </AlertDialog.Cancel>
       <AlertDialog.Action
         onclick={() => {
           open = false;
           onConfirm?.();
-        }}>{confirmText}</AlertDialog.Action
+        }}
       >
+        {confirmText}
+      </AlertDialog.Action>
     </AlertDialog.Footer>
   </AlertDialog.Content>
 </AlertDialog.Root>
