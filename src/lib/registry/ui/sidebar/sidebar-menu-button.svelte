@@ -48,7 +48,7 @@
 </script>
 
 {#snippet Button({ props = {} }: { props?: Record<string, unknown> })}
-  {@const mergedProps = mergeProps(buttonProps, props as Record<string, unknown>)}
+  {const mergedProps = $derived(mergeProps(buttonProps, props as Record<string, unknown>))}
   {#if child}
     {@render child({ props: mergedProps as Record<string, unknown> })}
   {:else}

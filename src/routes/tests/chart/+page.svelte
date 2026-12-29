@@ -403,14 +403,14 @@
                   onmouseleave={() => (hoveredState = null)}
                 >
                   {#each bumpData as point, index (point.year)}
-                    {@const next = bumpData[index + 1]}
+                    {const next = $derived(bumpData[index + 1])}
                     {#if next}
-                      {@const x1 = context.xScale(point.year)}
-                      {@const x2 = context.xScale(next.year)}
-                      {@const y1 = context.yScale(point[state.name])}
-                      {@const y2 = context.yScale(next[state.name])}
-                      {@const middleX = (x1 + x2) / 2}
-                      {@const pathData = `M ${x1},${y1} C ${middleX},${y1} ${middleX},${y2} ${x2},${y2}`}
+                      {const x1 = $derived(context.xScale(point.year))}
+                      {const x2 = $derived(context.xScale(next.year))}
+                      {const y1 = $derived(context.yScale(point[state.name]))}
+                      {const y2 = $derived(context.yScale(next[state.name]))}
+                      {const middleX = $derived((x1 + x2) / 2)}
+                      {const pathData = $derived(`M ${x1},${y1} C ${middleX},${y1} ${middleX},${y2} ${x2},${y2}`)}
                       <path
                         d={pathData}
                         fill="none"
@@ -436,10 +436,10 @@
                   opacity={hoveredState === null ? 0.72 : hoveredState === state.name ? 1 : 0.08}
                 >
                   {#each bumpData as point, index (point.year)}
-                    {@const x = context.xScale(point.year)}
-                    {@const y = context.yScale(point[state.name])}
-                    {@const from = state.ranks[index === 0 ? 0 : index - 1]}
-                    {@const to = state.ranks[index === 0 ? 1 : index]}
+                    {const x = $derived(context.xScale(point.year))}
+                    {const y = $derived(context.yScale(point[state.name]))}
+                    {const from = $derived(state.ranks[index === 0 ? 0 : index - 1])}
+                    {const to = $derived(state.ranks[index === 0 ? 1 : index])}
                     <rect
                       x={x - 16}
                       y={y - bumpRowHeight / 2}
@@ -568,8 +568,8 @@
       >
         <Layer>
           {#each ridgelineData as series, index (series.name)}
-            {@const rowY = ridgeStep * (index + 1)}
-            {@const color = ridgelineColors[index % ridgelineColors.length]}
+            {const rowY = $derived(ridgeStep * (index + 1))}
+            {const color = $derived(ridgelineColors[index % ridgelineColors.length])}
             <Group y={rowY}>
               <Area
                 data={series.values}
@@ -815,14 +815,15 @@
                   />
                 {/each}
                 {#each nodes as node, index (index)}
-                  {@const nodeWidth = (node.x1 ?? 0) - (node.x0 ?? 0)}
-                  {@const nodeHeight = (node.y1 ?? 0) - (node.y0 ?? 0)}
-                  {@const nodeColor =
+                  {const nodeWidth = $derived((node.x1 ?? 0) - (node.x0 ?? 0))}
+                  {const nodeHeight = $derived((node.y1 ?? 0) - (node.y0 ?? 0))}
+                  {const nodeColor = $derived(
                     node.depth === 0
                       ? neoretroColors.yellow
                       : node.depth === 1
                         ? neoretroColors.blue
-                        : neoretroColors.magenta}
+                        : neoretroColors.magenta,
+                  )}
                   <Group
                     x={node.x0}
                     y={node.y0}
@@ -879,7 +880,7 @@
               <Graph.Chord matrix={chordMatrix} padAngle={0.05} sortSubgroups={(a, b) => b - a}>
                 {#snippet children({ groups, chords, innerRadius, outerRadius })}
                   {#each chords as chord, index (index)}
-                    {@const chordDatum = chord as unknown as ChordDatum}
+                    {const chordDatum = $derived(chord as unknown as ChordDatum)}
                     <LinearGradient
                       stops={getChordGradientStops(chordDatum)}
                       rotate={getChordGradientAngle(chordDatum, groups)}

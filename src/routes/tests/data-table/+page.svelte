@@ -551,7 +551,7 @@
                     <Checkbox color="blue" class="pointer-events-none" checked={row.getIsSelected()} />
                   </div>
                 {:else if cell.column.id === 'status'}
-                  {@const status = cell.getValue() as string}
+                  {const status = $derived(cell.getValue() as string)}
                   <Badge
                     color={status === 'success'
                       ? 'green'
@@ -565,7 +565,7 @@
                     {status}
                   </Badge>
                 {:else if cell.column.id === 'role'}
-                  {@const role = cell.getValue() as string}
+                  {const role = $derived(cell.getValue() as string)}
                   <Badge
                     color={role === 'admin'
                       ? 'red'

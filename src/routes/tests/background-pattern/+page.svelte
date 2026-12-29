@@ -85,7 +85,7 @@
 
 <div class="font-mono -m-8">
   {#each PATTERN_TYPES as pattern (pattern)}
-    {@const control = settings[pattern]}
+    {const control = $derived(settings[pattern])}
     <section
       data-color={control.color}
       class="bg-clr text-on-clr px-6 py-20 min-h-264 border-black relative flex items-center border-b-2"
@@ -196,9 +196,9 @@
             >
               <ToggleGroup.Item value="default" aria-label="default">-</ToggleGroup.Item>
               {#each colors as color (color)}
-                {@const isBright = color.includes('bright-')}
-                {@const isInverse = color.includes('-inverse')}
-                {@const baseColor = color.replace('bright-', '').replace('-inverse', '')}
+                {const isBright = $derived(color.includes('bright-'))}
+                {const isInverse = $derived(color.includes('-inverse'))}
+                {const baseColor = $derived(color.replace('bright-', '').replace('-inverse', ''))}
                 <ToggleGroup.Item value={color} aria-label={color}>
                   {isBright ? '$' : ''}{baseColor}{isInverse ? '!' : ''}
                 </ToggleGroup.Item>

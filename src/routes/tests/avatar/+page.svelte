@@ -338,9 +338,9 @@
 
       <div class="gap-4 flex flex-wrap">
         {#each [...Array(Math.max(0, visibleCount)).keys()] as i (lastSelectedStyle + '-' + i)}
-          {@const firstName = firstNames.length ? firstNames[i % firstNames.length] : ''}
-          {@const lastName = lastNames.length ? lastNames[(i * 17) % lastNames.length] : ''}
-          {@const seed = [firstName, lastName].filter(Boolean).join(' ')}
+          {const firstName = $derived(firstNames.length ? firstNames[i % firstNames.length] : '')}
+          {const lastName = $derived(lastNames.length ? lastNames[(i * 17) % lastNames.length] : '')}
+          {const seed = $derived([firstName, lastName].filter(Boolean).join(' '))}
           <Avatar.Root class="size-16 neoretro-border">
             <Avatar.Fallback style={lastSelectedStyle} {seed} />
           </Avatar.Root>

@@ -110,9 +110,9 @@
     {/if}
     <div class="gap-1.5 grid">
       {#each visibleSeries as item, i (item.key + i)}
-        {@const key = `${nameKey || item.key || 'value'}`}
-        {@const itemConfig = getPayloadConfigFromPayload(chart.config, item, key)}
-        {@const indicatorColor = item.config?.color || item.color}
+        {const key = $derived(`${nameKey || item.key || 'value'}`)}
+        {const itemConfig = $derived(getPayloadConfigFromPayload(chart.config, item, key))}
+        {const indicatorColor = $derived(item.config?.color || item.color)}
         <div
           class={cn(
             '[&>svg]:text-foreground gap-2 [&>svg]:size-2.5 flex w-full flex-wrap items-stretch',

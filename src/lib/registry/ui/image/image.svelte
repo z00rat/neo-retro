@@ -364,9 +364,9 @@
 </script>
 
 {#snippet card(img: ImageMeta, index: number)}
-  {@const src = imgSrcFor(img)}
-  {@const th = thumbUrl(img.thumbhash)}
-  {@const isLoaded = loadedImages[img.id]}
+  {const src = $derived(imgSrcFor(img))}
+  {const th = $derived(thumbUrl(img.thumbhash))}
+  {const isLoaded = $derived(loadedImages[img.id])}
   {#if clickable}
     <button
       type="button"
@@ -588,7 +588,7 @@
                     Original ({formatSize(currentImage.urls.original.size)})
                   </DropdownMenu.Item>
                   {#if currentImage.urls.webp}
-                    {@const w = currentImage.urls.webp}
+                    {const w = $derived(currentImage.urls.webp)}
                     <DropdownMenu.Item
                       onclick={() => {
                         downloadUrl(w.url, currentImage.id);
@@ -599,7 +599,7 @@
                     </DropdownMenu.Item>
                   {/if}
                   {#if currentImage.urls.avif}
-                    {@const a = currentImage.urls.avif}
+                    {const a = $derived(currentImage.urls.avif)}
                     <DropdownMenu.Item
                       onclick={() => {
                         downloadUrl(a.url, currentImage.id);
