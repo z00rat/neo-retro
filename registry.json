@@ -741,6 +741,7 @@
       "files": [
         {
           "path": "src/lib/registry/ui/data-table/index.ts",
+          "target": "data-table/index.ts",
           "type": "registry:file"
         }
       ]
