@@ -2,4016 +2,7573 @@
   {
     "id": "0x96f",
     "label": "0x96f",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast"]
+  },
+  {
+    "id": "0x96f-darker",
+    "label": "0x96f Darker",
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "0x96f-lighter",
+    "label": "0x96f Lighter",
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "12-bit-rainbow",
     "label": "12-bit Rainbow",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["soft"]
   },
   {
     "id": "13th-floor",
     "label": "13th Floor",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast"]
   },
   {
-    "id": "3024-day",
-    "label": "3024 Day",
-    "mode": "light"
+    "id": "1k-confetti",
+    "label": "1K Confetti",
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "3024-night",
     "label": "3024 Night",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["soft"]
   },
   {
     "id": "5150-mode",
     "label": "5150 Mode",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast"]
   },
   {
     "id": "aardvark-blue",
     "label": "Aardvark Blue",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["soft", "true-colors"]
   },
   {
     "id": "aardvark-ink",
     "label": "Aardvark Ink",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["true-colors"]
   },
   {
     "id": "abandoned",
     "label": "Abandoned",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": []
   },
   {
     "id": "abernathy",
     "label": "Abernathy",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["true-colors"]
   },
   {
     "id": "acid-lime",
     "label": "Acid Lime",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast"]
+  },
+  {
+    "id": "acoustic-alchemy",
+    "label": "Acoustic Alchemy",
+    "mode": "light",
+    "tags": ["true-colors"]
   },
   {
     "id": "adobe-moon",
     "label": "Adobe Moon",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "adventure",
     "label": "Adventure",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast"]
   },
   {
     "id": "adventure-time",
     "label": "Adventure Time",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["soft"]
   },
   {
     "id": "adwaita",
     "label": "Adwaita",
-    "mode": "light"
+    "mode": "light",
+    "tags": ["soft", "true-colors"]
   },
   {
     "id": "adwaita-dark",
     "label": "Adwaita Dark",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["true-colors"]
   },
   {
     "id": "after-hours",
     "label": "After Hours",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "afterglow",
     "label": "Afterglow",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["true-colors"]
   },
   {
     "id": "afterimage",
     "label": "Afterimage",
-    "mode": "light"
+    "mode": "light",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "agave-dusk",
     "label": "Agave Dusk",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": []
+  },
+  {
+    "id": "agent-smith",
+    "label": "Agent Smith",
+    "mode": "dark",
+    "tags": ["high-contrast"]
+  },
+  {
+    "id": "ainu-attus-light",
+    "label": "Ainu Attus (Light)",
+    "mode": "light",
+    "tags": ["true-colors"]
+  },
+  {
+    "id": "ainu-kaparamip-dark",
+    "label": "Ainu Kaparamip (Dark)",
+    "mode": "dark",
+    "tags": ["true-colors"]
   },
   {
     "id": "aizen-dark",
     "label": "Aizen Dark",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "aizen-light",
     "label": "Aizen Light",
-    "mode": "light"
+    "mode": "light",
+    "tags": ["soft", "true-colors"]
   },
   {
-    "id": "alabaster",
-    "label": "Alabaster",
-    "mode": "light"
+    "id": "aizome-kachi-dark",
+    "label": "Aizome Kachi (Dark)",
+    "mode": "dark",
+    "tags": ["true-colors"]
   },
   {
-    "id": "alien-blood",
-    "label": "Alien Blood",
-    "mode": "dark"
+    "id": "aizome-kamenozoki-light",
+    "label": "Aizome Kamenozoki (Light)",
+    "mode": "light",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "all-nighter",
+    "label": "All-Nighter",
+    "mode": "dark",
+    "tags": []
+  },
+  {
+    "id": "alpine-milk",
+    "label": "Alpine Milk",
+    "mode": "light",
+    "tags": ["true-colors"]
+  },
+  {
+    "id": "alxpro-dark",
+    "label": "AlxPro Dark",
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "alxpro-light",
+    "label": "AlxPro Light",
+    "mode": "light",
+    "tags": ["high-contrast"]
   },
   {
     "id": "amber-crt-retro",
     "label": "Amber CRT Retro",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast"]
+  },
+  {
+    "id": "analog-heartbeat",
+    "label": "Analog Heartbeat",
+    "mode": "dark",
+    "tags": ["high-contrast"]
+  },
+  {
+    "id": "analog-heartbeat-phosphor",
+    "label": "Analog Heartbeat: Phosphor",
+    "mode": "dark",
+    "tags": []
   },
   {
     "id": "analyzed-dark",
     "label": "Analyzed Dark",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "analyzed-light",
     "label": "Analyzed Light",
-    "mode": "light"
+    "mode": "light",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "andromeda",
     "label": "Andromeda",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["true-colors"]
+  },
+  {
+    "id": "apoc",
+    "label": "Apoc",
+    "mode": "dark",
+    "tags": ["high-contrast"]
   },
   {
     "id": "apple-classic",
     "label": "Apple Classic",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["soft", "true-colors"]
+  },
+  {
+    "id": "apple-pie",
+    "label": "Apple Pie",
+    "mode": "light",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "apple-system-colors",
     "label": "Apple System Colors",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["true-colors"]
   },
   {
     "id": "apple-system-colors-light",
     "label": "Apple System Colors Light",
-    "mode": "light"
+    "mode": "light",
+    "tags": ["soft", "true-colors"]
+  },
+  {
+    "id": "apricot-margin",
+    "label": "Apricot Margin",
+    "mode": "light",
+    "tags": ["true-colors"]
+  },
+  {
+    "id": "arabian-knights",
+    "label": "Arabian Knights",
+    "mode": "light",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "arcoiris",
     "label": "Arcoiris",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": []
   },
   {
     "id": "ardoise",
     "label": "Ardoise",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["soft", "true-colors"]
   },
   {
     "id": "argonaut",
     "label": "Argonaut",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["true-colors"]
   },
   {
     "id": "arizona-monsoon",
     "label": "Arizona Monsoon",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "arthur",
     "label": "Arthur",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": []
   },
   {
     "id": "atelier-sulphurpool",
     "label": "Atelier Sulphurpool",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["soft"]
   },
   {
     "id": "atlas-ragnarok",
     "label": "Atlas Ragnarok",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": []
   },
   {
     "id": "atom",
     "label": "Atom",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast"]
+  },
+  {
+    "id": "atom-ant",
+    "label": "Atom Ant",
+    "mode": "dark",
+    "tags": []
   },
   {
     "id": "atom-one-dark",
     "label": "Atom One Dark",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["true-colors"]
   },
   {
     "id": "atom-one-light",
     "label": "Atom One Light",
-    "mode": "light"
+    "mode": "light",
+    "tags": ["soft", "true-colors"]
   },
   {
     "id": "aubade",
     "label": "Aubade",
-    "mode": "light"
+    "mode": "light",
+    "tags": ["soft"]
+  },
+  {
+    "id": "aubergine-royale",
+    "label": "Aubergine Royale",
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "aura",
     "label": "Aura",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast"]
   },
   {
     "id": "aura-dark",
     "label": "Aura Dark",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast"]
   },
   {
     "id": "aurora",
     "label": "Aurora",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["soft"]
   },
   {
     "id": "aurora-drift",
     "label": "Aurora Drift",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "aurora-pause",
+    "label": "Aurora Pause",
+    "mode": "dark",
+    "tags": []
   },
   {
     "id": "autumn-after-dark",
     "label": "Autumn After Dark",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "autumn-quilt",
+    "label": "Autumn Quilt",
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "ayu",
     "label": "Ayu",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "ayu-light",
     "label": "Ayu Light",
-    "mode": "light"
+    "mode": "light",
+    "tags": ["soft", "true-colors"]
   },
   {
     "id": "ayu-mirage",
     "label": "Ayu Mirage",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["true-colors"]
   },
   {
     "id": "aztec-sunset",
     "label": "Aztec Sunset",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast"]
   },
   {
     "id": "banana-blueberry",
     "label": "Banana Blueberry",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": []
+  },
+  {
+    "id": "banana-buggies",
+    "label": "Banana Buggies",
+    "mode": "dark",
+    "tags": ["true-colors"]
+  },
+  {
+    "id": "banana-vac",
+    "label": "Banana Vac",
+    "mode": "dark",
+    "tags": ["true-colors"]
+  },
+  {
+    "id": "barbenheimer-bunker",
+    "label": "Barbenheimer Bunker",
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "barbenheimer-nuclear-sunrise",
+    "label": "Barbenheimer Nuclear Sunrise",
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "barrel-cactus",
     "label": "Barrel Cactus",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["true-colors"]
   },
   {
-    "id": "batman",
-    "label": "Batman",
-    "mode": "dark"
+    "id": "basileous-dark",
+    "label": "Basileous Dark",
+    "mode": "dark",
+    "tags": ["high-contrast"]
   },
   {
-    "id": "belafonte-day",
-    "label": "Belafonte Day",
-    "mode": "light"
+    "id": "basileous-light",
+    "label": "Basileous Light",
+    "mode": "light",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "bauhaus-dark",
+    "label": "Bauhaus Dark",
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "bauhaus-light",
+    "label": "Bauhaus Light",
+    "mode": "light",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "belafonte-night",
     "label": "Belafonte Night",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": []
   },
   {
     "id": "belfry",
     "label": "Belfry",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "bengal-baluchari-dark",
+    "label": "Bengal Baluchari (Dark)",
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "bengal-laal-paar-light",
+    "label": "Bengal Laal Paar (Light)",
+    "mode": "light",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "bingo",
+    "label": "Bingo",
+    "mode": "light",
+    "tags": []
   },
   {
     "id": "birds-of-paradise",
     "label": "Birds Of Paradise",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["true-colors"]
   },
   {
     "id": "black-box-recorder",
     "label": "Black Box Recorder",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "black-cat",
     "label": "Black Cat",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "black-friday",
+    "label": "Black Friday",
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "black-metal",
     "label": "Black Metal",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": []
   },
   {
     "id": "black-metal-bathory",
     "label": "Black Metal (Bathory)",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast"]
   },
   {
     "id": "black-metal-burzum",
     "label": "Black Metal (Burzum)",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast", "mono"]
   },
   {
     "id": "black-metal-dark-funeral",
     "label": "Black Metal (Dark Funeral)",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast", "mono"]
   },
   {
     "id": "black-metal-gorgoroth",
     "label": "Black Metal (Gorgoroth)",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast", "mono"]
   },
   {
     "id": "black-metal-immortal",
     "label": "Black Metal (Immortal)",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["mono"]
   },
   {
     "id": "black-metal-khold",
     "label": "Black Metal (Khold)",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": []
   },
   {
     "id": "black-metal-marduk",
     "label": "Black Metal (Marduk)",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["mono"]
   },
   {
     "id": "black-metal-mayhem",
     "label": "Black Metal (Mayhem)",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast"]
   },
   {
     "id": "black-metal-nile",
     "label": "Black Metal (Nile)",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast", "mono"]
   },
   {
     "id": "black-metal-venom",
     "label": "Black Metal (Venom)",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["soft"]
+  },
+  {
+    "id": "black-tie-starlight",
+    "label": "Black Tie Starlight",
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "blade-runner",
+    "label": "Blade Runner",
+    "mode": "dark",
+    "tags": ["true-colors"]
   },
   {
     "id": "blazer",
     "label": "Blazer",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": []
   },
   {
     "id": "blood-moon",
     "label": "Blood Moon",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "blue-berry-pie",
     "label": "Blue Berry Pie",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["soft"]
   },
   {
     "id": "blue-dolphin",
     "label": "Blue Dolphin",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["true-colors"]
+  },
+  {
+    "id": "blue-hour-desk",
+    "label": "Blue Hour Desk",
+    "mode": "dark",
+    "tags": []
   },
   {
     "id": "blue-matrix",
     "label": "Blue Matrix",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["true-colors"]
+  },
+  {
+    "id": "blue-on-blue-hour",
+    "label": "Blue on Blue Hour",
+    "mode": "light",
+    "tags": ["true-colors"]
+  },
+  {
+    "id": "blue-pill",
+    "label": "Blue Pill",
+    "mode": "dark",
+    "tags": ["true-colors"]
+  },
+  {
+    "id": "blue-ribbon-turkey",
+    "label": "Blue Ribbon Turkey",
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "blueprint",
     "label": "Blueprint",
-    "mode": "light"
+    "mode": "light",
+    "tags": ["soft", "true-colors"]
   },
   {
     "id": "bluloco-dark",
     "label": "Bluloco Dark",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": []
   },
   {
     "id": "bluloco-light",
     "label": "Bluloco Light",
-    "mode": "light"
+    "mode": "light",
+    "tags": ["soft"]
+  },
+  {
+    "id": "bobby-b",
+    "label": "Bobby B",
+    "mode": "dark",
+    "tags": ["high-contrast"]
   },
   {
     "id": "bone-yard",
     "label": "Bone Yard",
-    "mode": "light"
+    "mode": "light",
+    "tags": []
+  },
+  {
+    "id": "bordeaux-bijou",
+    "label": "Bordeaux Bijou",
+    "mode": "dark",
+    "tags": ["true-colors"]
   },
   {
     "id": "borland",
     "label": "Borland",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast"]
   },
   {
     "id": "box",
     "label": "Box",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["true-colors"]
+  },
+  {
+    "id": "boxing-day-breather",
+    "label": "Boxing Day Breather",
+    "mode": "light",
+    "tags": ["true-colors"]
   },
   {
     "id": "branch",
     "label": "branch",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": []
   },
   {
     "id": "breadog",
     "label": "Breadog",
-    "mode": "light"
+    "mode": "light",
+    "tags": ["true-colors"]
   },
   {
     "id": "breeze",
     "label": "Breeze",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["soft"]
   },
   {
     "id": "bright-lights",
     "label": "Bright Lights",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "broadcast",
     "label": "Broadcast",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": []
   },
   {
     "id": "brogrammer",
     "label": "Brogrammer",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": []
   },
   {
     "id": "builtin-dark",
     "label": "Builtin Dark",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["soft", "true-colors"]
   },
   {
     "id": "builtin-light",
     "label": "Builtin Light",
-    "mode": "light"
+    "mode": "light",
+    "tags": ["soft", "true-colors"]
   },
   {
     "id": "builtin-pastel-dark",
     "label": "Builtin Pastel Dark",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast"]
   },
   {
     "id": "builtin-tango-dark",
     "label": "Builtin Tango Dark",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["true-colors"]
   },
   {
-    "id": "builtin-tango-light",
-    "label": "Builtin Tango Light",
-    "mode": "light"
+    "id": "burnished-copper",
+    "label": "Burnished Copper",
+    "mode": "dark",
+    "tags": []
+  },
+  {
+    "id": "buttercup",
+    "label": "Buttercup",
+    "mode": "light",
+    "tags": ["true-colors"]
+  },
+  {
+    "id": "butternut-squash",
+    "label": "Butternut Squash",
+    "mode": "light",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "cactus-bloom",
     "label": "Cactus Bloom",
-    "mode": "light"
+    "mode": "light",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "calamity",
     "label": "Calamity",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["true-colors"]
   },
   {
     "id": "caliche",
     "label": "Caliche",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["true-colors"]
   },
   {
     "id": "callie",
     "label": "Callie",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "callie-light",
     "label": "Callie Light",
-    "mode": "light"
+    "mode": "light",
+    "tags": ["true-colors"]
+  },
+  {
+    "id": "campfire",
+    "label": "Campfire",
+    "mode": "dark",
+    "tags": ["high-contrast"]
+  },
+  {
+    "id": "candle-in-the-window",
+    "label": "Candle in the Window",
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "candlelight",
     "label": "Candlelight",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "candlelit-table",
+    "label": "Candlelit Table",
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "candy-cane",
+    "label": "Candy Cane",
+    "mode": "light",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "candy-corn",
     "label": "Candy Corn",
-    "mode": "light"
+    "mode": "light",
+    "tags": ["true-colors"]
   },
   {
     "id": "canyon-shadow",
     "label": "Canyon Shadow",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["true-colors"]
   },
   {
     "id": "canyon-walnut",
     "label": "Canyon Walnut",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "carbon-bloom",
+    "label": "Carbon Bloom",
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "carbon-paper",
     "label": "Carbon Paper",
-    "mode": "light"
+    "mode": "light",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "carbonfox",
     "label": "Carbonfox",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast"]
   },
   {
     "id": "cassette-tape",
     "label": "Cassette Tape",
-    "mode": "light"
+    "mode": "light",
+    "tags": ["high-contrast"]
   },
   {
     "id": "catppuccin-frappe",
     "label": "Catppuccin Frappe",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["true-colors"]
   },
   {
     "id": "catppuccin-latte",
     "label": "Catppuccin Latte",
-    "mode": "light"
+    "mode": "light",
+    "tags": ["soft", "true-colors"]
   },
   {
     "id": "catppuccin-macchiato",
     "label": "Catppuccin Macchiato",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["true-colors"]
   },
   {
     "id": "catppuccin-mocha",
     "label": "Catppuccin Mocha",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "catthode",
     "label": "Catthode",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
-    "id": "cga",
-    "label": "CGA",
-    "mode": "dark"
+    "id": "celadon-halo",
+    "label": "Celadon Halo",
+    "mode": "light",
+    "tags": ["true-colors"]
   },
   {
     "id": "chalk",
     "label": "Chalk",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["soft"]
   },
   {
     "id": "chalkboard",
     "label": "Chalkboard",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["true-colors"]
   },
   {
     "id": "challenger-deep",
     "label": "Challenger Deep",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "champagne",
+    "label": "Champagne",
+    "mode": "light",
+    "tags": ["true-colors"]
+  },
+  {
+    "id": "champagne-buffer",
+    "label": "Champagne Buffer",
+    "mode": "light",
+    "tags": ["true-colors"]
   },
   {
     "id": "charcoal",
     "label": "Charcoal",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast", "mono"]
   },
   {
     "id": "chester",
     "label": "Chester",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["true-colors"]
   },
   {
     "id": "cholla",
     "label": "Cholla",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["true-colors"]
   },
   {
-    "id": "ciapre",
-    "label": "Ciapre",
-    "mode": "dark"
+    "id": "cider-press",
+    "label": "Cider Press",
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "citrus-ink",
     "label": "Citrus Ink",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast"]
   },
   {
     "id": "citruszest",
     "label": "Citruszest",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "claude",
     "label": "Claude",
-    "mode": "light"
+    "mode": "light",
+    "tags": ["soft"]
   },
   {
     "id": "claude-dark",
     "label": "Claude Dark",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast"]
   },
   {
     "id": "claude-light",
     "label": "Claude Light",
-    "mode": "light"
+    "mode": "light",
+    "tags": []
+  },
+  {
+    "id": "clay-notebook",
+    "label": "Clay Notebook",
+    "mode": "light",
+    "tags": ["true-colors"]
   },
   {
     "id": "clear-dark",
     "label": "Clear Dark",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["true-colors"]
   },
   {
-    "id": "clear-light",
-    "label": "Clear Light",
-    "mode": "light"
+    "id": "clear-paper",
+    "label": "Clear Paper",
+    "mode": "light",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "clearsight",
+    "label": "Clearsight",
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "clearsight-light",
+    "label": "Clearsight Light",
+    "mode": "light",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "clearsight-soft",
+    "label": "Clearsight Soft",
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "clockwork-gold",
     "label": "Clockwork Gold",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "clrs",
     "label": "CLRS",
-    "mode": "light"
+    "mode": "light",
+    "tags": ["soft"]
   },
   {
     "id": "clu",
     "label": "Clu",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast"]
   },
   {
-    "id": "cobalt-neon",
-    "label": "Cobalt Neon",
-    "mode": "dark"
+    "id": "coal-in-the-console",
+    "label": "Coal in the Console",
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "cobalt-foundry",
+    "label": "Cobalt Foundry",
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "cobalt-next",
     "label": "Cobalt Next",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "cobalt-next-dark",
     "label": "Cobalt Next Dark",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "cobalt-next-minimal",
     "label": "Cobalt Next Minimal",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "cobalt-reverie",
+    "label": "Cobalt Reverie",
+    "mode": "dark",
+    "tags": ["true-colors"]
   },
   {
     "id": "cobalt2",
     "label": "Cobalt2",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["true-colors"]
   },
   {
     "id": "cobweb",
     "label": "Cobweb",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
-    "id": "coffee-theme",
-    "label": "Coffee Theme",
-    "mode": "light"
+    "id": "code-2026-dark",
+    "label": "Code 2026 Dark",
+    "mode": "dark",
+    "tags": ["true-colors"]
+  },
+  {
+    "id": "code-2026-light",
+    "label": "Code 2026 Light",
+    "mode": "light",
+    "tags": ["high-contrast"]
   },
   {
     "id": "cold-storage",
     "label": "Cold Storage",
-    "mode": "light"
+    "mode": "light",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "comma-club",
+    "label": "Comma Club",
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "condo-couple-on-blue-striped-chair",
+    "label": "Condo — Couple on Blue Striped Chair",
+    "mode": "light",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "condo-dancing-to-miles",
+    "label": "Condo — Dancing to Miles",
+    "mode": "dark",
+    "tags": ["high-contrast"]
+  },
+  {
+    "id": "condo-green-and-purple-head",
+    "label": "Condo — Green and Purple Head",
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "condo-lost-at-sea",
+    "label": "Condo — Lost at Sea",
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "condo-nude-33",
+    "label": "Condo — Nude 33",
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "condo-the-fallen-butler",
+    "label": "Condo — The Fallen Butler",
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "condo-untitled-1983",
+    "label": "Condo — Untitled 1983",
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "confetti-countdown",
+    "label": "Confetti Countdown",
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "cool-night",
     "label": "Cool Night",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast"]
   },
   {
     "id": "copper-canyon",
     "label": "Copper Canyon",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["true-colors"]
+  },
+  {
+    "id": "copper-cuv-e",
+    "label": "Copper Cuvée",
+    "mode": "dark",
+    "tags": ["true-colors"]
+  },
+  {
+    "id": "coral-cameo",
+    "label": "Coral Cameo",
+    "mode": "light",
+    "tags": ["true-colors"]
+  },
+  {
+    "id": "corn",
+    "label": "Corn",
+    "mode": "light",
+    "tags": ["high-contrast"]
+  },
+  {
+    "id": "cornucopia",
+    "label": "Cornucopia",
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "count-terminal",
     "label": "Count Terminal",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "cranberry-sauce",
+    "label": "Cranberry Sauce",
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "crt-afterglow",
     "label": "CRT Afterglow",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast"]
   },
   {
     "id": "crt-amber",
     "label": "CRT Amber",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast"]
+  },
+  {
+    "id": "crufty",
+    "label": "Crufty",
+    "mode": "dark",
+    "tags": []
   },
   {
     "id": "crypt-keeper",
     "label": "Crypt Keeper",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast"]
   },
   {
     "id": "crystal-ball",
     "label": "Crystal Ball",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "cursed-vhs",
     "label": "Cursed VHS",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "cursor-dark",
     "label": "Cursor Dark",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "cursor-light",
     "label": "Cursor Light",
-    "mode": "light"
+    "mode": "light",
+    "tags": ["true-colors"]
   },
   {
     "id": "cutie-pro",
     "label": "Cutie Pro",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast"]
   },
   {
     "id": "cyberdyne",
     "label": "Cyberdyne",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": []
   },
   {
     "id": "cyberpunk",
     "label": "Cyberpunk",
-    "mode": "dark"
-  },
-  {
-    "id": "cyberpunk-scarlet-protocol",
-    "label": "Cyberpunk Scarlet Protocol",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "cyberpunk-icy",
     "label": "cyberpunk-icy",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": []
+  },
+  {
+    "id": "cypher",
+    "label": "Cypher",
+    "mode": "dark",
+    "tags": ["high-contrast"]
   },
   {
     "id": "dalton-dark",
     "label": "Dalton Dark",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": []
+  },
+  {
+    "id": "damson",
+    "label": "Damson",
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "danger-island",
+    "label": "Danger Island",
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "danqing-ink-dark",
+    "label": "Danqing Ink (Dark)",
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "danqing-paper-light",
+    "label": "Danqing Paper (Light)",
+    "mode": "light",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "dark-2026",
     "label": "Dark 2026",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["true-colors"]
   },
   {
     "id": "dark-modern",
     "label": "Dark Modern",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["true-colors"]
   },
   {
     "id": "dark-pastel",
     "label": "Dark Pastel",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["true-colors"]
   },
   {
-    "id": "dark",
+    "id": "dark-plus",
     "label": "Dark+",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["true-colors"]
   },
   {
     "id": "darkside",
     "label": "Darkside",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["true-colors"]
   },
   {
     "id": "datum-dark",
     "label": "datum (dark)",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast"]
   },
   {
     "id": "datum-light",
     "label": "datum (light)",
-    "mode": "light"
+    "mode": "light",
+    "tags": ["high-contrast"]
   },
   {
     "id": "dawnfox",
     "label": "Dawnfox",
-    "mode": "light"
+    "mode": "light",
+    "tags": ["soft", "true-colors"]
   },
   {
     "id": "daybreak",
     "label": "Daybreak",
-    "mode": "light"
+    "mode": "light",
+    "tags": []
   },
   {
     "id": "daybreaker",
     "label": "Daybreaker",
-    "mode": "light"
+    "mode": "light",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "dayfox",
     "label": "Dayfox",
-    "mode": "light"
+    "mode": "light",
+    "tags": []
+  },
+  {
+    "id": "daylight",
+    "label": "Daylight",
+    "mode": "light",
+    "tags": ["high-contrast"]
+  },
+  {
+    "id": "de-amaral-alquimia-plata",
+    "label": "De Amaral — Alquimia Plata",
+    "mode": "dark",
+    "tags": ["high-contrast", "mono"]
+  },
+  {
+    "id": "de-amaral-bruma-d1",
+    "label": "De Amaral — Bruma D1",
+    "mode": "light",
+    "tags": ["mono"]
+  },
+  {
+    "id": "de-amaral-cenit-2",
+    "label": "De Amaral — Cenit 2",
+    "mode": "dark",
+    "tags": ["high-contrast"]
+  },
+  {
+    "id": "de-amaral-lienzo-b",
+    "label": "De Amaral — Lienzo B",
+    "mode": "dark",
+    "tags": ["mono"]
+  },
+  {
+    "id": "de-amaral-moya-f",
+    "label": "De Amaral — Moya F",
+    "mode": "dark",
+    "tags": ["high-contrast"]
+  },
+  {
+    "id": "de-amaral-n-bula-8",
+    "label": "De Amaral — Nébula 8",
+    "mode": "dark",
+    "tags": ["high-contrast"]
+  },
+  {
+    "id": "de-amaral-pir-mide-d",
+    "label": "De Amaral — Pirámide D",
+    "mode": "dark",
+    "tags": ["mono"]
   },
   {
     "id": "dead-letter-office",
     "label": "Dead Letter Office",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "deep",
     "label": "Deep",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["true-colors"]
   },
   {
     "id": "deep-current",
     "label": "Deep Current",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "deep-in-purple",
+    "label": "Deep In Purple",
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "deep-laurel",
+    "label": "Deep Laurel",
+    "mode": "dark",
+    "tags": []
+  },
+  {
+    "id": "deep-orchard",
+    "label": "Deep Orchard",
+    "mode": "dark",
+    "tags": ["high-contrast"]
+  },
+  {
+    "id": "demuth-buildings-lancaster",
+    "label": "Demuth — Buildings Lancaster",
+    "mode": "light",
+    "tags": []
+  },
+  {
+    "id": "demuth-calla-lilies",
+    "label": "Demuth — Calla Lilies",
+    "mode": "dark",
+    "tags": ["high-contrast"]
+  },
+  {
+    "id": "demuth-end-of-the-parade",
+    "label": "Demuth — End of the Parade",
+    "mode": "light",
+    "tags": ["high-contrast"]
+  },
+  {
+    "id": "demuth-my-egypt",
+    "label": "Demuth — My Egypt",
+    "mode": "light",
+    "tags": ["true-colors"]
+  },
+  {
+    "id": "demuth-provincetown-dunes",
+    "label": "Demuth — Provincetown Dunes",
+    "mode": "light",
+    "tags": ["high-contrast"]
+  },
+  {
+    "id": "demuth-sail-in-two-movements",
+    "label": "Demuth — Sail in Two Movements",
+    "mode": "light",
+    "tags": ["high-contrast"]
+  },
+  {
+    "id": "demuth-welcome-to-our-city",
+    "label": "Demuth — Welcome to Our City",
+    "mode": "light",
+    "tags": ["high-contrast"]
   },
   {
     "id": "desert",
     "label": "Desert",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": []
   },
   {
     "id": "desert-bloom",
     "label": "Desert Bloom",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "desert-moon",
     "label": "Desert Moon",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "desert-morning",
     "label": "Desert Morning",
-    "mode": "light"
+    "mode": "light",
+    "tags": ["true-colors"]
   },
   {
     "id": "desert-rose",
     "label": "Desert Rose",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "desert-thunder",
     "label": "Desert Thunder",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["true-colors"]
   },
   {
     "id": "detroit-after-dark",
     "label": "Detroit After Dark",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "detuned",
     "label": "Detuned",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["true-colors"]
   },
   {
     "id": "diary-of-a-lunatic",
     "label": "Diary of a Lunatic",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "dimidium",
     "label": "Dimidium",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["true-colors"]
   },
   {
     "id": "dimmed-monokai",
     "label": "Dimmed Monokai",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": []
+  },
+  {
+    "id": "disco-diff",
+    "label": "Disco Diff",
+    "mode": "dark",
+    "tags": ["true-colors"]
   },
   {
     "id": "django",
     "label": "Django",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["soft"]
   },
   {
     "id": "django-reborn-again",
     "label": "Django Reborn Again",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["soft"]
   },
   {
     "id": "django-smooth",
     "label": "Django Smooth",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": []
+  },
+  {
+    "id": "dogbody",
+    "label": "Dogbody",
+    "mode": "dark",
+    "tags": ["high-contrast"]
   },
   {
     "id": "dogxi-misty",
     "label": "Dogxi Misty",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "don-t-panic",
+    "label": "Don't Panic",
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "doom-one",
     "label": "Doom One",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["true-colors"]
   },
   {
     "id": "doom-peacock",
     "label": "Doom Peacock",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": []
   },
   {
     "id": "dot-gov",
     "label": "Dot Gov",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["soft", "true-colors"]
   },
   {
-    "id": "dracula-dracula",
-    "label": "Dracula",
-    "mode": "dark"
+    "id": "dozer",
+    "label": "Dozer",
+    "mode": "dark",
+    "tags": []
   },
   {
     "id": "dracula",
-    "label": "Dracula+",
-    "mode": "dark"
+    "label": "Dracula",
+    "mode": "dark",
+    "tags": ["high-contrast"]
   },
   {
-    "id": "dracula-high-contrast",
+    "id": "dracula-plus",
+    "label": "Dracula+",
+    "mode": "dark",
+    "tags": ["high-contrast"]
+  },
+  {
+    "id": "dracula-plus-high-contrast",
     "label": "Dracula+ High Contrast",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast"]
   },
   {
     "id": "dream-onward",
     "label": "Dream Onward",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "dreidel-spin",
+    "label": "Dreidel Spin",
+    "mode": "dark",
+    "tags": []
   },
   {
     "id": "driftwood",
     "label": "Driftwood",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast"]
+  },
+  {
+    "id": "drooper",
+    "label": "Drooper",
+    "mode": "light",
+    "tags": []
   },
   {
     "id": "duckbones",
     "label": "Duckbones",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["true-colors"]
   },
   {
     "id": "duotone-dark",
     "label": "Duotone Dark",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": []
+  },
+  {
+    "id": "dusk-in-cashmere",
+    "label": "Dusk in Cashmere",
+    "mode": "dark",
+    "tags": []
   },
   {
     "id": "duskfox",
     "label": "Duskfox",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "duskwater",
+    "label": "Duskwater",
+    "mode": "dark",
+    "tags": []
   },
   {
     "id": "earl-grey",
     "label": "Earl Grey",
-    "mode": "light"
+    "mode": "light",
+    "tags": ["true-colors"]
   },
   {
     "id": "earthsong",
     "label": "Earthsong",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": []
   },
   {
     "id": "eclipse",
     "label": "Eclipse",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "ectoplasm",
     "label": "Ectoplasm",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "edo-cha-dark",
+    "label": "Edo Cha (Dark)",
+    "mode": "dark",
+    "tags": ["true-colors"]
+  },
+  {
+    "id": "edo-nezumi-light",
+    "label": "Edo Nezumi (Light)",
+    "mode": "light",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "eight-bright-nights",
+    "label": "Eight Bright Nights",
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "eight-hundred",
     "label": "Eight Hundred",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "electric-mayhem",
+    "label": "Electric Mayhem",
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "electric-voodoo",
     "label": "Electric Voodoo",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "electron-highlighter",
     "label": "Electron Highlighter",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["true-colors"]
   },
   {
     "id": "electron-highlighter-day",
     "label": "Electron Highlighter Day",
-    "mode": "light"
+    "mode": "light",
+    "tags": ["soft", "true-colors"]
   },
   {
     "id": "elegant",
     "label": "Elegant",
-    "mode": "dark"
-  },
-  {
-    "id": "elemental",
-    "label": "Elemental",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["true-colors"]
   },
   {
     "id": "elementary",
     "label": "Elementary",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["soft"]
   },
   {
     "id": "embark",
     "label": "Embark",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["true-colors"]
   },
   {
     "id": "ember",
     "label": "Ember",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "ember-peak",
     "label": "Ember Peak",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "emberglass",
     "label": "Emberglass",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast"]
   },
   {
     "id": "embers-dark",
     "label": "Embers Dark",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["soft"]
+  },
+  {
+    "id": "emerald-encore",
+    "label": "Emerald Encore",
+    "mode": "dark",
+    "tags": ["true-colors"]
   },
   {
     "id": "emerald-synth",
     "label": "Emerald Synth",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "encom",
     "label": "ENCOM",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["soft", "true-colors"]
   },
   {
     "id": "espresso",
     "label": "Espresso",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": []
+  },
+  {
+    "id": "espresso-afterglow",
+    "label": "Espresso Afterglow",
+    "mode": "dark",
+    "tags": ["high-contrast"]
   },
   {
     "id": "espresso-libre",
     "label": "Espresso Libre",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": []
+  },
+  {
+    "id": "evening-iris",
+    "label": "Evening Iris",
+    "mode": "dark",
+    "tags": []
   },
   {
     "id": "eventide",
     "label": "Eventide",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "everblush",
     "label": "Everblush",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "everforest-dark-hard",
     "label": "Everforest Dark Hard",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": []
   },
   {
     "id": "everforest-dark-med",
     "label": "Everforest Dark Med",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": []
   },
   {
     "id": "everforest-dark-soft",
     "label": "Everforest Dark Soft",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": []
   },
   {
     "id": "everforest-light-hard",
     "label": "Everforest Light Hard",
-    "mode": "light"
-  },
-  {
-    "id": "everforest-light-med",
-    "label": "Everforest Light Med",
-    "mode": "light"
-  },
-  {
-    "id": "everforest-light-soft",
-    "label": "Everforest Light Soft",
-    "mode": "light"
+    "mode": "light",
+    "tags": ["soft"]
   },
   {
     "id": "evergreen",
     "label": "Evergreen",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "evergreen-escape",
+    "label": "Evergreen Escape",
+    "mode": "dark",
+    "tags": ["true-colors"]
+  },
+  {
+    "id": "everslate",
+    "label": "everslate",
+    "mode": "dark",
+    "tags": ["high-contrast"]
   },
   {
     "id": "evh-frankentone",
     "label": "EVH FrankenTone",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": []
   },
   {
     "id": "eyesclosed",
     "label": "eyesclosed",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": []
   },
   {
     "id": "fahrenheit",
     "label": "Fahrenheit",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["soft"]
   },
   {
     "id": "fairyfloss",
     "label": "Fairyfloss",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["soft"]
   },
   {
     "id": "farmhouse-dark",
     "label": "Farmhouse Dark",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["soft"]
   },
   {
-    "id": "farmhouse-light",
-    "label": "Farmhouse Light",
-    "mode": "light"
+    "id": "festival-of-bytes",
+    "label": "Festival of Bytes",
+    "mode": "dark",
+    "tags": []
   },
   {
     "id": "fideloper",
     "label": "Fideloper",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["soft"]
   },
   {
     "id": "firefly-traditional",
     "label": "Firefly Traditional",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["true-colors"]
   },
   {
     "id": "firefox-dev",
     "label": "Firefox Dev",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["true-colors"]
+  },
+  {
+    "id": "fireside-feast",
+    "label": "Fireside Feast",
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "firewatch",
     "label": "Firewatch",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": []
+  },
+  {
+    "id": "first-frost",
+    "label": "First Frost",
+    "mode": "light",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "fish-tank",
     "label": "Fish Tank",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": []
   },
   {
     "id": "flat",
     "label": "Flat",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["soft", "true-colors"]
   },
   {
     "id": "flatland",
     "label": "Flatland",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": []
+  },
+  {
+    "id": "fleegle",
+    "label": "Fleegle",
+    "mode": "light",
+    "tags": ["true-colors"]
   },
   {
     "id": "flexoki-dark",
     "label": "Flexoki Dark",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["true-colors"]
   },
   {
     "id": "flexoki-light",
     "label": "Flexoki Light",
-    "mode": "light"
+    "mode": "light",
+    "tags": ["soft", "true-colors"]
   },
   {
     "id": "floraverse",
     "label": "Floraverse",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["soft", "true-colors"]
   },
   {
     "id": "forest-blue",
     "label": "Forest Blue",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["soft"]
   },
   {
     "id": "forge-ember",
     "label": "Forge Ember",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast"]
   },
   {
     "id": "forged-in-steel",
     "label": "Forged in Steel",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast"]
   },
   {
-    "id": "framer",
-    "label": "Framer",
-    "mode": "dark"
+    "id": "freak-show",
+    "label": "Freak Show",
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "fresh-page-pending",
+    "label": "Fresh Page Pending",
+    "mode": "light",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "front-end-delight",
     "label": "Front End Delight",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["soft"]
   },
   {
     "id": "frostbyte",
     "label": "Frostbyte",
-    "mode": "light"
+    "mode": "light",
+    "tags": []
+  },
+  {
+    "id": "frosted-fern",
+    "label": "Frosted Fern",
+    "mode": "light",
+    "tags": ["true-colors"]
   },
   {
     "id": "frostline",
     "label": "Frostline",
-    "mode": "light"
+    "mode": "light",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "frosty-the-snowterminal",
+    "label": "Frosty the Snowterminal",
+    "mode": "light",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "fun-forrest",
     "label": "Fun Forrest",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": []
   },
   {
     "id": "galaxy",
     "label": "Galaxy",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["true-colors"]
   },
   {
     "id": "galizur",
     "label": "Galizur",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["true-colors"]
+  },
+  {
+    "id": "gelt-trip",
+    "label": "Gelt Trip",
+    "mode": "light",
+    "tags": ["true-colors"]
   },
   {
     "id": "ghost-circuit",
     "label": "Ghost Circuit",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "ghostty-default-style-dark",
     "label": "Ghostty Default Style Dark",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["true-colors"]
+  },
+  {
+    "id": "gift-wrap-party",
+    "label": "Gift Wrap Party",
+    "mode": "dark",
+    "tags": ["true-colors"]
+  },
+  {
+    "id": "gilded-porcelain",
+    "label": "Gilded Porcelain",
+    "mode": "light",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "gilded-forest-dark",
     "label": "Gilded-Forest-Dark",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["soft", "true-colors"]
   },
   {
-    "id": "github",
-    "label": "GitHub",
-    "mode": "light"
+    "id": "gingerbread-debugger",
+    "label": "Gingerbread Debugger",
+    "mode": "dark",
+    "tags": ["true-colors"]
   },
   {
     "id": "github-dark",
     "label": "GitHub Dark",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["true-colors"]
   },
   {
     "id": "github-dark-colorblind",
     "label": "GitHub Dark Colorblind",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast"]
   },
   {
     "id": "github-dark-default",
     "label": "GitHub Dark Default",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "github-dark-dimmed",
     "label": "GitHub Dark Dimmed",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "github-dark-high-contrast",
     "label": "GitHub Dark High Contrast",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "github-light-colorblind",
     "label": "GitHub Light Colorblind",
-    "mode": "light"
+    "mode": "light",
+    "tags": []
   },
   {
     "id": "github-light-default",
     "label": "GitHub Light Default",
-    "mode": "light"
+    "mode": "light",
+    "tags": ["true-colors"]
   },
   {
     "id": "github-light-high-contrast",
     "label": "GitHub Light High Contrast",
-    "mode": "light"
+    "mode": "light",
+    "tags": ["true-colors"]
   },
   {
     "id": "gitlab-dark",
     "label": "GitLab Dark",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["true-colors"]
   },
   {
     "id": "gitlab-dark-grey",
     "label": "GitLab Dark Grey",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "gitlab-light",
+    "label": "GitLab Light",
+    "mode": "light",
+    "tags": ["high-contrast"]
   },
   {
     "id": "glacier",
     "label": "Glacier",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["soft"]
+  },
+  {
+    "id": "glacier-mint",
+    "label": "Glacier Mint",
+    "mode": "light",
+    "tags": ["true-colors"]
+  },
+  {
+    "id": "glacier-sorbet",
+    "label": "Glacier Sorbet",
+    "mode": "light",
+    "tags": ["true-colors"]
   },
   {
     "id": "gleam",
     "label": "Gleam",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": []
   },
   {
     "id": "gleam-classic",
     "label": "Gleam Classic",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast"]
+  },
+  {
+    "id": "golden-hush",
+    "label": "Golden Hush",
+    "mode": "light",
+    "tags": ["true-colors"]
   },
   {
     "id": "golden-mischief",
     "label": "Golden Mischief",
-    "mode": "light"
+    "mode": "light",
+    "tags": ["true-colors"]
   },
   {
     "id": "golden-retriever-cream",
     "label": "Golden Retriever Cream",
-    "mode": "light"
-  },
-  {
-    "id": "golden-retriever-honey",
-    "label": "Golden Retriever Honey",
-    "mode": "light"
+    "mode": "light",
+    "tags": ["soft", "true-colors"]
   },
   {
     "id": "golden-retriever-red",
     "label": "Golden Retriever Red",
-    "mode": "light"
+    "mode": "light",
+    "tags": ["soft", "true-colors"]
+  },
+  {
+    "id": "golden-stocking",
+    "label": "Golden Stocking",
+    "mode": "light",
+    "tags": ["true-colors"]
+  },
+  {
+    "id": "gotham-noir-arkham-slate",
+    "label": "Gotham Noir - Arkham Slate",
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "gotham-noir-batcomputer",
+    "label": "Gotham Noir - Batcomputer",
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "gotham-noir-vengeance",
+    "label": "Gotham Noir - Vengeance",
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "gotham-noir-year-one",
+    "label": "Gotham Noir - Year One",
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "grand-terminal",
+    "label": "Grand Terminal",
+    "mode": "dark",
+    "tags": ["high-contrast"]
   },
   {
     "id": "grape",
     "label": "Grape",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": []
   },
   {
     "id": "graphite",
     "label": "Graphite",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast"]
   },
   {
     "id": "grass",
     "label": "Grass",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["soft", "true-colors"]
   },
   {
     "id": "graveyard-shift",
     "label": "Graveyard Shift",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": []
+  },
+  {
+    "id": "gravy",
+    "label": "Gravy",
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "great-hall",
+    "label": "Great Hall",
+    "mode": "dark",
+    "tags": ["high-contrast"]
   },
   {
     "id": "great-pumpkin",
     "label": "Great Pumpkin",
-    "mode": "light"
+    "mode": "light",
+    "tags": ["true-colors"]
+  },
+  {
+    "id": "green-bean-casserole",
+    "label": "Green Bean Casserole",
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "green-phosphor-crt",
     "label": "Green Phosphor CRT",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast"]
   },
   {
     "id": "green-screen",
     "label": "Green Screen",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "grey-green",
     "label": "Grey Green",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["true-colors"]
   },
   {
     "id": "grok-day",
     "label": "Grok Day",
-    "mode": "light"
+    "mode": "light",
+    "tags": ["true-colors"]
   },
   {
     "id": "grok-night",
     "label": "Grok Night",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "gruber-darker",
     "label": "Gruber Darker",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast"]
+  },
+  {
+    "id": "gruber-darker-legacy",
+    "label": "Gruber Darker Legacy",
+    "mode": "dark",
+    "tags": ["high-contrast"]
   },
   {
     "id": "gruvbox-dark",
     "label": "Gruvbox Dark",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": []
   },
   {
     "id": "gruvbox-dark-hard",
     "label": "Gruvbox Dark Hard",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": []
   },
   {
     "id": "gruvbox-light",
     "label": "Gruvbox Light",
-    "mode": "light"
+    "mode": "light",
+    "tags": ["soft"]
   },
   {
     "id": "gruvbox-light-hard",
     "label": "Gruvbox Light Hard",
-    "mode": "light"
+    "mode": "light",
+    "tags": ["soft"]
   },
   {
     "id": "gruvbox-material",
     "label": "Gruvbox Material",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": []
   },
   {
     "id": "gruvbox-material-dark",
     "label": "Gruvbox Material Dark",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": []
   },
   {
     "id": "gruvbox-material-light",
     "label": "Gruvbox Material Light",
-    "mode": "light"
+    "mode": "light",
+    "tags": []
   },
   {
     "id": "guezwhoz",
     "label": "Guezwhoz",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast"]
+  },
+  {
+    "id": "gujarat-navratri-dark",
+    "label": "Gujarat Navratri (Dark)",
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "gujarat-rann-light",
+    "label": "Gujarat Rann (Light)",
+    "mode": "light",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "hacktober",
     "label": "Hacktober",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": []
+  },
+  {
+    "id": "hadal-bloom",
+    "label": "Hadal Bloom",
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "happy-new-year",
+    "label": "Happy New Year",
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "hardcore",
     "label": "Hardcore",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": []
   },
   {
     "id": "harper",
     "label": "Harper",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": []
   },
   {
     "id": "harvest-moon",
     "label": "Harvest Moon",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "harvest-time-moon",
+    "label": "Harvest Time Moon",
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "haunted-house",
     "label": "Haunted House",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "havn-daggry",
     "label": "Havn Daggry",
-    "mode": "light"
+    "mode": "light",
+    "tags": ["soft"]
   },
   {
     "id": "havn-skumring",
     "label": "Havn Skumring",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": []
   },
   {
     "id": "hax0r-blue",
     "label": "HaX0R Blue",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["mono"]
   },
   {
     "id": "hax0r-gr33n",
     "label": "HaX0R Gr33N",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["mono"]
+  },
+  {
+    "id": "hearthside-pages",
+    "label": "Hearthside Pages",
+    "mode": "dark",
+    "tags": []
   },
   {
     "id": "heeler",
     "label": "Heeler",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": []
   },
   {
     "id": "hellfire",
     "label": "Hellfire",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "high-desert-snow",
     "label": "High Desert Snow",
-    "mode": "light"
+    "mode": "light",
+    "tags": ["soft", "true-colors"]
+  },
+  {
+    "id": "high-ocean",
+    "label": "High Ocean",
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "high-voltage-highway",
     "label": "High Voltage Highway",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "highway",
     "label": "Highway",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["soft"]
   },
   {
     "id": "hipster-green",
     "label": "Hipster Green",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["soft", "true-colors"]
   },
   {
     "id": "hivacruz",
     "label": "Hivacruz",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": []
+  },
+  {
+    "id": "hmong-batik-dark",
+    "label": "Hmong Batik (Dark)",
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "hmong-hemp-light",
+    "label": "Hmong Hemp (Light)",
+    "mode": "light",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "hn-after-dark",
     "label": "HN After Dark",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "hn-classic",
     "label": "HN Classic",
-    "mode": "light"
+    "mode": "light",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "hocus-pocus",
     "label": "Hocus Pocus",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "holi-day",
+    "label": "Holi Day",
+    "mode": "light",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "holi-night",
+    "label": "Holi Night",
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "homebrew",
     "label": "Homebrew",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["soft", "true-colors"]
   },
   {
     "id": "hopscotch",
     "label": "Hopscotch",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["soft"]
   },
   {
     "id": "hopscotch-256",
     "label": "Hopscotch.256",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["true-colors"]
   },
   {
     "id": "horizon",
     "label": "Horizon",
-    "mode": "dark"
-  },
-  {
-    "id": "horizon-bright",
-    "label": "Horizon Bright",
-    "mode": "light"
+    "mode": "dark",
+    "tags": ["high-contrast"]
   },
   {
     "id": "horizons",
     "label": "Horizons",
-    "mode": "light"
+    "mode": "light",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "hot-dog-stand-mustard",
     "label": "Hot Dog Stand (Mustard)",
-    "mode": "light"
+    "mode": "light",
+    "tags": []
   },
   {
     "id": "hurtado",
     "label": "Hurtado",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["true-colors"]
   },
   {
     "id": "hybrid",
     "label": "Hybrid",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["soft"]
   },
   {
     "id": "hyper",
     "label": "Hyper",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["soft", "true-colors"]
   },
   {
     "id": "hysterical-frequency",
     "label": "Hysterical Frequency",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "ibm-5153-cga",
     "label": "IBM 5153 CGA",
-    "mode": "dark"
-  },
-  {
-    "id": "ibm-5153-cga-black",
-    "label": "IBM 5153 CGA (Black)",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["soft", "true-colors"]
   },
   {
     "id": "ic-green-ppl",
     "label": "IC Green PPL",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": []
   },
   {
     "id": "ic-orange-ppl",
     "label": "IC Orange PPL",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": []
   },
   {
     "id": "iceberg-dark",
     "label": "Iceberg Dark",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "iceberg-light",
     "label": "Iceberg Light",
-    "mode": "light"
+    "mode": "light",
+    "tags": []
   },
   {
     "id": "icy-glacier",
     "label": "Icy Glacier",
-    "mode": "light"
+    "mode": "light",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "idea",
     "label": "Idea",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["true-colors"]
   },
   {
     "id": "idle-toes",
     "label": "Idle Toes",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": []
   },
   {
     "id": "iglass-dark",
     "label": "iglass Dark",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "iglass-light",
     "label": "iglass Light",
-    "mode": "light"
+    "mode": "light",
+    "tags": ["high-contrast"]
+  },
+  {
+    "id": "imani-dawn",
+    "label": "Imani Dawn",
+    "mode": "light",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "inkstone",
+    "label": "Inkstone",
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "inside-the-cabins",
+    "label": "Inside the Cabins",
+    "mode": "light",
+    "tags": []
   },
   {
     "id": "ir-black",
     "label": "IR Black",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast"]
   },
   {
     "id": "irix-console",
     "label": "IRIX Console",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["true-colors"]
   },
   {
     "id": "irix-terminal",
     "label": "IRIX Terminal",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["soft"]
   },
   {
     "id": "isocon-dark",
     "label": "Isocon Dark",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["true-colors"]
   },
   {
     "id": "isocon-light",
     "label": "Isocon Light",
-    "mode": "light"
+    "mode": "light",
+    "tags": ["true-colors"]
   },
   {
     "id": "iterm2-dark-background",
     "label": "iTerm2 Dark Background",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["soft", "true-colors"]
   },
   {
     "id": "iterm2-default",
     "label": "iTerm2 Default",
-    "mode": "dark"
-  },
-  {
-    "id": "iterm2-light-background",
-    "label": "iTerm2 Light Background",
-    "mode": "light"
+    "mode": "dark",
+    "tags": ["soft", "true-colors"]
   },
   {
     "id": "iterm2-pastel-dark-background",
     "label": "iTerm2 Pastel Dark Background",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast"]
   },
   {
     "id": "iterm2-smoooooth",
     "label": "iTerm2 Smoooooth",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["soft", "true-colors"]
   },
   {
     "id": "iterm2-solarized-dark",
     "label": "iTerm2 Solarized Dark",
-    "mode": "dark"
-  },
-  {
-    "id": "iterm2-solarized-light",
-    "label": "iTerm2 Solarized Light",
-    "mode": "light"
+    "mode": "dark",
+    "tags": []
   },
   {
     "id": "iterm2-tango-dark",
     "label": "iTerm2 Tango Dark",
-    "mode": "dark"
-  },
-  {
-    "id": "iterm2-tango-light",
-    "label": "iTerm2 Tango Light",
-    "mode": "light"
+    "mode": "dark",
+    "tags": ["true-colors"]
   },
   {
     "id": "jack-o-lantern",
     "label": "Jack O' Lantern",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "jackie-brown",
     "label": "Jackie Brown",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["soft", "true-colors"]
   },
   {
     "id": "japanesque",
     "label": "Japanesque",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["soft", "true-colors"]
   },
   {
     "id": "jellybeans",
     "label": "Jellybeans",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "jetbrains-darcula",
     "label": "JetBrains Darcula",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["true-colors"]
   },
   {
     "id": "jetbrains-islands-dark",
     "label": "JetBrains Islands Dark",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": []
   },
   {
     "id": "jetcalm-light",
     "label": "JetCalm Light",
-    "mode": "light"
+    "mode": "light",
+    "tags": []
+  },
+  {
+    "id": "jingle-bells",
+    "label": "Jingle Bells",
+    "mode": "light",
+    "tags": ["true-colors"]
   },
   {
     "id": "jubi",
     "label": "Jubi",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": []
   },
   {
     "id": "jump-start",
     "label": "Jump Start",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "juniper-glass",
+    "label": "Juniper Glass",
+    "mode": "light",
+    "tags": ["true-colors"]
   },
   {
     "id": "jute-espresso",
     "label": "Jute Espresso",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["true-colors"]
+  },
+  {
+    "id": "kalaallisuut-qaqortoq-light",
+    "label": "Kalaallisuut Qaqortoq (Light)",
+    "mode": "light",
+    "tags": ["true-colors"]
+  },
+  {
+    "id": "kalaallisuut-qernertoq-dark",
+    "label": "Kalaallisuut Qernertoq (Dark)",
+    "mode": "dark",
+    "tags": ["true-colors"]
+  },
+  {
+    "id": "kalamkari-cotton-light",
+    "label": "Kalamkari Cotton (Light)",
+    "mode": "light",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "kalamkari-indigo-dark",
+    "label": "Kalamkari Indigo (Dark)",
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "kanagawa-dragon",
     "label": "Kanagawa Dragon",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast"]
   },
   {
     "id": "kanagawa-lotus",
     "label": "Kanagawa Lotus",
-    "mode": "light"
+    "mode": "light",
+    "tags": []
   },
   {
     "id": "kanagawa-wave",
     "label": "Kanagawa Wave",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["true-colors"]
   },
   {
     "id": "kanagawabones",
     "label": "Kanagawabones",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "kanso-ink",
     "label": "Kanso Ink",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast"]
   },
   {
     "id": "kanso-mist",
     "label": "Kanso Mist",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": []
   },
   {
     "id": "kanso-pearl",
     "label": "Kanso Pearl",
-    "mode": "light"
+    "mode": "light",
+    "tags": []
   },
   {
     "id": "kanso-zen",
     "label": "Kanso Zen",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast"]
   },
   {
     "id": "karasu-night",
     "label": "Karasu Night",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "karasu-snow",
     "label": "Karasu Snow",
-    "mode": "light"
+    "mode": "light",
+    "tags": ["true-colors"]
+  },
+  {
+    "id": "karawang-industrial",
+    "label": "Karawang Industrial",
+    "mode": "dark",
+    "tags": ["high-contrast"]
+  },
+  {
+    "id": "karawang-pakisjaya",
+    "label": "Karawang Pakisjaya",
+    "mode": "light",
+    "tags": []
+  },
+  {
+    "id": "karawang-sanggabuana",
+    "label": "Karawang Sanggabuana",
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "karazuri-kami",
+    "label": "Karazuri Kami",
+    "mode": "light",
+    "tags": ["true-colors"]
+  },
+  {
+    "id": "karazuri-umi",
+    "label": "Karazuri Umi",
+    "mode": "dark",
+    "tags": ["high-contrast"]
+  },
+  {
+    "id": "karazuri-yoru",
+    "label": "Karazuri Yoru",
+    "mode": "dark",
+    "tags": ["high-contrast"]
   },
   {
     "id": "karma-dark",
     "label": "Karma Dark",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast"]
   },
   {
     "id": "karma-dark-dimmed",
     "label": "Karma Dark Dimmed",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast"]
   },
   {
     "id": "karma-dark-hc",
     "label": "Karma Dark HC",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast"]
   },
   {
     "id": "karma-light",
     "label": "Karma Light",
-    "mode": "light"
+    "mode": "light",
+    "tags": ["soft", "true-colors"]
   },
   {
     "id": "karma-light-dimmed",
     "label": "Karma Light Dimmed",
-    "mode": "light"
+    "mode": "light",
+    "tags": ["soft", "true-colors"]
   },
   {
     "id": "karma-light-hc",
     "label": "Karma Light HC",
-    "mode": "light"
+    "mode": "light",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "kashmir-nights",
     "label": "Kashmir Nights",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast"]
+  },
+  {
+    "id": "kashubia-nieb-light",
+    "label": "Kashubia Niebò (Light)",
+    "mode": "light",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "kashubia-zemia-dark",
+    "label": "Kashubia Zemia (Dark)",
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "kente-cadence",
+    "label": "Kente Cadence",
+    "mode": "dark",
+    "tags": ["true-colors"]
+  },
+  {
+    "id": "kerala-backwaters-dark",
+    "label": "Kerala Backwaters (Dark)",
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "kerala-kasavu-light",
+    "label": "Kerala Kasavu (Light)",
+    "mode": "light",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "keys-ocean-sunset",
     "label": "Keys Ocean Sunset",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["true-colors"]
   },
   {
     "id": "keys-ocean-sunset-hc",
     "label": "Keys Ocean Sunset HC",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "kibble",
     "label": "Kibble",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["true-colors"]
+  },
+  {
+    "id": "kinara-glow",
+    "label": "Kinara Glow",
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "kitty-default",
     "label": "Kitty Default",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["true-colors"]
   },
   {
     "id": "kitty-low-contrast",
     "label": "Kitty Low Contrast",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["soft", "true-colors"]
+  },
+  {
+    "id": "kizz",
+    "label": "KIZZ",
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "klein-void",
     "label": "Klein Void",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["soft", "true-colors"]
+  },
+  {
+    "id": "knafeh",
+    "label": "Knafeh",
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "knurl-brass-dark",
+    "label": "Knurl Brass Dark",
+    "mode": "dark",
+    "tags": ["high-contrast"]
+  },
+  {
+    "id": "knurl-brass-light",
+    "label": "Knurl Brass Light",
+    "mode": "light",
+    "tags": ["high-contrast"]
+  },
+  {
+    "id": "knurl-enamel-dark",
+    "label": "Knurl Enamel Dark",
+    "mode": "dark",
+    "tags": ["high-contrast"]
+  },
+  {
+    "id": "knurl-enamel-light",
+    "label": "Knurl Enamel Light",
+    "mode": "light",
+    "tags": ["high-contrast"]
+  },
+  {
+    "id": "knurl-patina-dark",
+    "label": "Knurl Patina Dark",
+    "mode": "dark",
+    "tags": ["high-contrast"]
+  },
+  {
+    "id": "knurl-patina-light",
+    "label": "Knurl Patina Light",
+    "mode": "light",
+    "tags": ["high-contrast"]
+  },
+  {
+    "id": "knurl-poster-dark",
+    "label": "Knurl Poster Dark",
+    "mode": "dark",
+    "tags": ["high-contrast"]
+  },
+  {
+    "id": "knurl-poster-light",
+    "label": "Knurl Poster Light",
+    "mode": "light",
+    "tags": ["high-contrast"]
   },
   {
     "id": "kolorit",
     "label": "Kolorit",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
-    "id": "konsolas",
-    "label": "Konsolas",
-    "mode": "dark"
+    "id": "kujichagulia",
+    "label": "Kujichagulia",
+    "mode": "dark",
+    "tags": ["true-colors"]
+  },
+  {
+    "id": "kurayami-original",
+    "label": "Kurayami Original",
+    "mode": "dark",
+    "tags": ["high-contrast"]
   },
   {
     "id": "kurokula",
     "label": "Kurokula",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": []
+  },
+  {
+    "id": "kuumba-canvas",
+    "label": "Kuumba Canvas",
+    "mode": "light",
+    "tags": ["true-colors"]
   },
   {
     "id": "kwyjibo",
     "label": "Kwyjibo",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "lab-fox",
     "label": "Lab Fox",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["soft"]
+  },
+  {
+    "id": "las-posadas-lanterns",
+    "label": "Las Posadas Lanterns",
+    "mode": "dark",
+    "tags": []
   },
   {
     "id": "laser",
     "label": "Laser",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": []
   },
   {
     "id": "last-broadcast",
     "label": "Last Broadcast",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "last-save-of-the-year",
+    "label": "Last Save of the Year",
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "later-this-evening",
     "label": "Later This Evening",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["true-colors"]
   },
   {
-    "id": "lavandula",
-    "label": "Lavandula",
-    "mode": "dark"
+    "id": "latke-break",
+    "label": "Latke Break",
+    "mode": "light",
+    "tags": ["true-colors"]
+  },
+  {
+    "id": "laughing-loon",
+    "label": "Laughing Loon",
+    "mode": "dark",
+    "tags": ["high-contrast"]
+  },
+  {
+    "id": "leftover-sandwich",
+    "label": "Leftover Sandwich",
+    "mode": "light",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "lemon-graphite",
     "label": "Lemon Graphite",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "lemon-linen",
+    "label": "Lemon Linen",
+    "mode": "light",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "letterpress",
     "label": "Letterpress",
-    "mode": "light"
+    "mode": "light",
+    "tags": ["high-contrast"]
   },
   {
     "id": "light-2026",
     "label": "Light 2026",
-    "mode": "light"
+    "mode": "light",
+    "tags": ["soft", "true-colors"]
   },
   {
     "id": "light-owl",
     "label": "Light Owl",
-    "mode": "light"
+    "mode": "light",
+    "tags": ["soft", "true-colors"]
+  },
+  {
+    "id": "lilac-chandelier",
+    "label": "Lilac Chandelier",
+    "mode": "light",
+    "tags": ["true-colors"]
+  },
+  {
+    "id": "lilac-paper",
+    "label": "Lilac Paper",
+    "mode": "light",
+    "tags": ["true-colors"]
   },
   {
     "id": "liquid-carbon",
     "label": "Liquid Carbon",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["true-colors"]
   },
   {
     "id": "liquid-carbon-transparent",
     "label": "Liquid Carbon Transparent",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "lit-cell",
     "label": "Lit Cell",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "lit-cell-light",
     "label": "Lit Cell Light",
-    "mode": "light"
+    "mode": "light",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "london-bonfire-night",
     "label": "London Bonfire Night",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "london-columbia-road",
     "label": "London Columbia Road",
-    "mode": "light"
+    "mode": "light",
+    "tags": ["soft", "true-colors"]
   },
   {
     "id": "london-embankment-dusk",
     "label": "London Embankment Dusk",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": []
   },
   {
     "id": "london-soho-night",
     "label": "London Soho Night",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast"]
+  },
+  {
+    "id": "longest-night",
+    "label": "Longest Night",
+    "mode": "dark",
+    "tags": ["high-contrast"]
   },
   {
     "id": "lovelace",
     "label": "Lovelace",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": []
+  },
+  {
+    "id": "owicz-kodra-light",
+    "label": "Łowicz Kodra (Light)",
+    "mode": "light",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "owicz-wycinanka-dark",
+    "label": "Łowicz Wycinanka (Dark)",
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "lucky-thirteen-hundred",
+    "label": "Lucky Thirteen Hundred",
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "lumina-aurora-dark",
+    "label": "Lumina Aurora Dark",
+    "mode": "dark",
+    "tags": ["high-contrast"]
+  },
+  {
+    "id": "lumina-aurora-light",
+    "label": "Lumina Aurora Light",
+    "mode": "light",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "lumina-canopy-dark",
+    "label": "Lumina Canopy Dark",
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "lumina-canopy-light",
+    "label": "Lumina Canopy Light",
+    "mode": "light",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "lumina-cherenkov-dark",
+    "label": "Lumina Cherenkov Dark",
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "lumina-cherenkov-light",
+    "label": "Lumina Cherenkov Light",
+    "mode": "light",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "lumina-dusk-dark",
+    "label": "Lumina Dusk Dark",
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "lumina-dusk-light",
+    "label": "Lumina Dusk Light",
+    "mode": "light",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "lumina-ember-dark",
+    "label": "Lumina Ember Dark",
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "lumina-ember-light",
+    "label": "Lumina Ember Light",
+    "mode": "light",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "lumina-espresso-dark",
+    "label": "Lumina Espresso Dark",
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "lumina-espresso-light",
+    "label": "Lumina Espresso Light",
+    "mode": "light",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "lumina-harbor-dark",
+    "label": "Lumina Harbor Dark",
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "lumina-harbor-light",
+    "label": "Lumina Harbor Light",
+    "mode": "light",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "lumina-lagoon-dark",
+    "label": "Lumina Lagoon Dark",
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "lumina-lagoon-light",
+    "label": "Lumina Lagoon Light",
+    "mode": "light",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "lumina-nebula-dark",
+    "label": "Lumina Nebula Dark",
+    "mode": "dark",
+    "tags": ["high-contrast"]
+  },
+  {
+    "id": "lumina-nebula-light",
+    "label": "Lumina Nebula Light",
+    "mode": "light",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "lumina-olive-dark",
+    "label": "Lumina Olive Dark",
+    "mode": "dark",
+    "tags": ["high-contrast"]
+  },
+  {
+    "id": "lumina-olive-light",
+    "label": "Lumina Olive Light",
+    "mode": "light",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "lumina-oxblood-dark",
+    "label": "Lumina Oxblood Dark",
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "lumina-oxblood-light",
+    "label": "Lumina Oxblood Light",
+    "mode": "light",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "lumina-parchment-dark",
+    "label": "Lumina Parchment Dark",
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "lumina-parchment-light",
+    "label": "Lumina Parchment Light",
+    "mode": "light",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "lumina-polaire-dark",
+    "label": "Lumina Polaire Dark",
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "lumina-polaire-light",
+    "label": "Lumina Polaire Light",
+    "mode": "light",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "lumina-quartz-dark",
+    "label": "Lumina Quartz Dark",
+    "mode": "dark",
+    "tags": ["high-contrast"]
+  },
+  {
+    "id": "lumina-quartz-light",
+    "label": "Lumina Quartz Light",
+    "mode": "light",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "lumina-rayleigh-dark",
+    "label": "Lumina Rayleigh Dark",
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "lumina-rayleigh-light",
+    "label": "Lumina Rayleigh Light",
+    "mode": "light",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "lumina-vitrail-dark",
+    "label": "Lumina Vitrail Dark",
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "lumina-vitrail-light",
+    "label": "Lumina Vitrail Light",
+    "mode": "light",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "lunar-dust",
     "label": "Lunar Dust",
-    "mode": "light"
+    "mode": "light",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "madman-s-diary",
     "label": "Madman's Diary",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["soft"]
   },
   {
-    "id": "man-page",
-    "label": "Man Page",
-    "mode": "light"
+    "id": "malachite-moon",
+    "label": "Malachite Moon",
+    "mode": "dark",
+    "tags": ["true-colors"]
+  },
+  {
+    "id": "maple-glaze",
+    "label": "Maple Glaze",
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "maple-jute",
     "label": "Maple Jute",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["true-colors"]
+  },
+  {
+    "id": "maramure-c-nep-light",
+    "label": "Maramureș Cânepă (Light)",
+    "mode": "light",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "maramure-zadie-dark",
+    "label": "Maramureș Zadie (Dark)",
+    "mode": "dark",
+    "tags": ["true-colors"]
   },
   {
     "id": "mariana",
     "label": "Mariana",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["true-colors"]
+  },
+  {
+    "id": "mashed-potatoes",
+    "label": "Mashed Potatoes",
+    "mode": "light",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "matcha-zen",
     "label": "Matcha Zen",
-    "mode": "light"
+    "mode": "light",
+    "tags": []
   },
   {
     "id": "material",
     "label": "Material",
-    "mode": "light"
-  },
-  {
-    "id": "material-dark",
-    "label": "Material Dark",
-    "mode": "dark"
+    "mode": "light",
+    "tags": ["soft", "true-colors"]
   },
   {
     "id": "material-darker",
     "label": "Material Darker",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "material-design-colors",
     "label": "Material Design Colors",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["true-colors"]
+  },
+  {
+    "id": "material-ocean",
+    "label": "Material Ocean",
+    "mode": "dark",
+    "tags": ["true-colors"]
   },
   {
     "id": "mathias",
     "label": "Mathias",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": []
   },
   {
     "id": "matte-black",
     "label": "Matte Black",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["soft"]
+  },
+  {
+    "id": "mauve-mirage",
+    "label": "Mauve Mirage",
+    "mode": "light",
+    "tags": ["true-colors"]
+  },
+  {
+    "id": "maya-corte-dark",
+    "label": "Maya Corte (Dark)",
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "maya-huipil-light",
+    "label": "Maya Huipil (Light)",
+    "mode": "light",
+    "tags": ["true-colors"]
+  },
+  {
+    "id": "mayflower",
+    "label": "Mayflower",
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "mazao-morning",
+    "label": "Mazao Morning",
+    "mode": "light",
+    "tags": ["true-colors"]
   },
   {
     "id": "medallion",
     "label": "Medallion",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": []
   },
   {
     "id": "melange-dark",
     "label": "Melange Dark",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast"]
   },
   {
     "id": "melange-light",
     "label": "Melange Light",
-    "mode": "light"
+    "mode": "light",
+    "tags": []
   },
   {
     "id": "mellifluous",
     "label": "Mellifluous",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["mono"]
   },
   {
     "id": "mellow",
     "label": "Mellow",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast"]
+  },
+  {
+    "id": "merino-dark",
+    "label": "Merino Dark",
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "merino-light",
+    "label": "Merino Light",
+    "mode": "light",
+    "tags": ["true-colors"]
   },
   {
     "id": "mesa-blue",
     "label": "Mesa Blue",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": []
   },
   {
     "id": "mesa-twilight",
     "label": "Mesa Twilight",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "mesila-one",
     "label": "Mesila One",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": []
   },
   {
     "id": "miami-heat",
     "label": "Miami Heat",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast"]
   },
   {
     "id": "miasma",
     "label": "Miasma",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["soft"]
+  },
+  {
+    "id": "micro-ventures",
+    "label": "Micro Ventures",
+    "mode": "dark",
+    "tags": []
   },
   {
     "id": "midnight-arcade",
     "label": "Midnight Arcade",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "midnight-commit",
+    "label": "Midnight Commit",
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "midnight-in-mojave",
     "label": "Midnight In Mojave",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "midnight-rambler",
     "label": "Midnight Rambler",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "midnight-tundra",
+    "label": "Midnight Tundra",
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "midwinter-moss",
+    "label": "Midwinter Moss",
+    "mode": "dark",
+    "tags": []
   },
   {
     "id": "mindcrime",
     "label": "Mindcrime",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast"]
   },
   {
     "id": "mirage",
     "label": "Mirage",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": []
   },
   {
     "id": "misterioso",
     "label": "Misterioso",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["soft"]
+  },
+  {
+    "id": "mistletoe-mode",
+    "label": "Mistletoe Mode",
+    "mode": "light",
+    "tags": ["true-colors"]
+  },
+  {
+    "id": "mistpine",
+    "label": "mistpine",
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "modus-operandi",
     "label": "Modus Operandi",
-    "mode": "light"
+    "mode": "light",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "modus-operandi-deuteranopia",
     "label": "Modus Operandi Deuteranopia",
-    "mode": "light"
+    "mode": "light",
+    "tags": ["high-contrast"]
   },
   {
     "id": "modus-operandi-tinted",
     "label": "Modus Operandi Tinted",
-    "mode": "light"
+    "mode": "light",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "modus-operandi-tritanopia",
     "label": "Modus Operandi Tritanopia",
-    "mode": "light"
+    "mode": "light",
+    "tags": ["high-contrast"]
   },
   {
     "id": "modus-vivendi",
     "label": "Modus Vivendi",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "modus-vivendi-deuteranopia",
     "label": "Modus Vivendi Deuteranopia",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "modus-vivendi-tinted",
     "label": "Modus Vivendi Tinted",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "modus-vivendi-tritanopia",
     "label": "Modus Vivendi Tritanopia",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "molokai",
     "label": "Molokai",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["true-colors"]
   },
   {
     "id": "molten-core",
     "label": "Molten Core",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "mona-lisa",
     "label": "Mona Lisa",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["soft"]
+  },
+  {
+    "id": "monet-brume",
+    "label": "Monet — Brume",
+    "mode": "dark",
+    "tags": []
+  },
+  {
+    "id": "monet-cr-puscule",
+    "label": "Monet — Crépuscule",
+    "mode": "dark",
+    "tags": ["high-contrast"]
+  },
+  {
+    "id": "monet-effet-du-matin",
+    "label": "Monet — Effet du Matin",
+    "mode": "dark",
+    "tags": ["true-colors"]
+  },
+  {
+    "id": "monet-lumi-re-dor-e",
+    "label": "Monet — Lumière Dorée",
+    "mode": "light",
+    "tags": ["true-colors"]
+  },
+  {
+    "id": "monet-nymph-as",
+    "label": "Monet — Nymphéas",
+    "mode": "dark",
+    "tags": ["true-colors"]
+  },
+  {
+    "id": "monet-plein-soleil",
+    "label": "Monet — Plein Soleil",
+    "mode": "light",
+    "tags": ["soft", "true-colors"]
+  },
+  {
+    "id": "monet-soleil-couchant",
+    "label": "Monet — Soleil Couchant",
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "monokai-classic",
     "label": "Monokai Classic",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": []
   },
   {
     "id": "monokai-pro",
     "label": "Monokai Pro",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast"]
   },
   {
     "id": "monokai-pro-light",
     "label": "Monokai Pro Light",
-    "mode": "light"
+    "mode": "light",
+    "tags": []
   },
   {
     "id": "monokai-pro-light-sun",
     "label": "Monokai Pro Light Sun",
-    "mode": "light"
+    "mode": "light",
+    "tags": []
   },
   {
     "id": "monokai-pro-machine",
     "label": "Monokai Pro Machine",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast"]
   },
   {
     "id": "monokai-pro-octagon",
     "label": "Monokai Pro Octagon",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast"]
   },
   {
     "id": "monokai-pro-ristretto",
     "label": "Monokai Pro Ristretto",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast"]
   },
   {
     "id": "monokai-pro-spectrum",
     "label": "Monokai Pro Spectrum",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast"]
   },
   {
     "id": "monokai-remastered",
     "label": "Monokai Remastered",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast"]
   },
   {
     "id": "monokai-soda",
     "label": "Monokai Soda",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": []
   },
   {
     "id": "monokai-sublimetext",
     "label": "Monokai SublimeText",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["true-colors"]
   },
   {
     "id": "monokai-vivid",
     "label": "Monokai Vivid",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["true-colors"]
   },
   {
     "id": "monospace-dark",
     "label": "Monospace Dark",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["true-colors"]
   },
   {
     "id": "monospace-light",
     "label": "Monospace Light",
-    "mode": "light"
+    "mode": "light",
+    "tags": []
   },
   {
     "id": "monsoon-mesa",
     "label": "Monsoon Mesa",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["true-colors"]
   },
   {
     "id": "monster-mash",
     "label": "Monster Mash",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "moonfly",
     "label": "Moonfly",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast"]
+  },
+  {
+    "id": "moonlit-graphite",
+    "label": "Moonlit Graphite",
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "moonwalk",
     "label": "Moonwalk",
-    "mode": "light"
+    "mode": "light",
+    "tags": ["high-contrast"]
+  },
+  {
+    "id": "morocco-majorelle-dark",
+    "label": "Morocco Majorelle (Dark)",
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "morocco-marrakech-dark",
+    "label": "Morocco Marrakech (Dark)",
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "morocco-zellige-dark",
+    "label": "Morocco Zellige (Dark)",
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "morpheus",
+    "label": "Morpheus",
+    "mode": "dark",
+    "tags": ["high-contrast"]
+  },
+  {
+    "id": "moss-ember",
+    "label": "Moss & Ember",
+    "mode": "dark",
+    "tags": ["high-contrast"]
+  },
+  {
+    "id": "moss-rose",
+    "label": "Moss Rose",
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "moss-rose-light",
+    "label": "Moss Rose Light",
+    "mode": "light",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "mosslight",
+    "label": "Mosslight",
+    "mode": "dark",
+    "tags": []
   },
   {
     "id": "motel-vacancy",
     "label": "Motel Vacancy",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "mouse",
+    "label": "Mouse",
+    "mode": "dark",
+    "tags": []
   },
   {
     "id": "moving-signals",
     "label": "Moving Signals",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast"]
+  },
+  {
+    "id": "mudhif-qasab-light",
+    "label": "Mudhif Qasab (Light)",
+    "mode": "light",
+    "tags": ["true-colors"]
+  },
+  {
+    "id": "mudhif-qir-dark",
+    "label": "Mudhif Qir (Dark)",
+    "mode": "dark",
+    "tags": ["true-colors"]
+  },
+  {
+    "id": "mughal-night",
+    "label": "Mughal Night",
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "mughal-wasli-light",
+    "label": "Mughal Wasli (Light)",
+    "mode": "light",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "mulberry-room",
+    "label": "Mulberry Room",
+    "mode": "dark",
+    "tags": []
+  },
+  {
+    "id": "mulberry-static",
+    "label": "Mulberry Static",
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "n0tch2k",
     "label": "N0Tch2K",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": []
   },
   {
     "id": "nachtschicht",
     "label": "Nachtschicht",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["true-colors"]
+  },
+  {
+    "id": "ndebele-mhlophe-light",
+    "label": "Ndebele Mhlophe (Light)",
+    "mode": "light",
+    "tags": ["true-colors"]
+  },
+  {
+    "id": "ndebele-nzima-dark",
+    "label": "Ndebele Nzima (Dark)",
+    "mode": "dark",
+    "tags": ["true-colors"]
+  },
+  {
+    "id": "nebuchadnezzar",
+    "label": "Nebuchadnezzar",
+    "mode": "dark",
+    "tags": ["high-contrast"]
   },
   {
     "id": "nebula-drift",
     "label": "Nebula Drift",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast"]
+  },
+  {
+    "id": "neo",
+    "label": "Neo",
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "neobones-dark",
     "label": "Neobones Dark",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast"]
   },
   {
     "id": "neobones-light",
     "label": "Neobones Light",
-    "mode": "light"
+    "mode": "light",
+    "tags": []
   },
   {
     "id": "neon",
     "label": "Neon",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["soft", "true-colors"]
   },
   {
     "id": "neon-analog",
     "label": "Neon Analog",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast"]
+  },
+  {
+    "id": "neon-arcade",
+    "label": "Neon Arcade",
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "neon-purple",
     "label": "Neon Purple",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": []
+  },
+  {
+    "id": "neon-raincheck",
+    "label": "Neon Raincheck",
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "neon-raincheck-after-hours",
+    "label": "Neon Raincheck: After Hours",
+    "mode": "dark",
+    "tags": ["true-colors"]
   },
   {
     "id": "neopolitan",
     "label": "Neopolitan",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["soft", "true-colors"]
+  },
+  {
+    "id": "nephrite-forest",
+    "label": "Nephrite Forest",
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "nephrite-jade",
+    "label": "Nephrite Jade",
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "nephrite-mint",
+    "label": "Nephrite Mint",
+    "mode": "light",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "neutron",
     "label": "Neutron",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["true-colors"]
+  },
+  {
+    "id": "newsprint-fog",
+    "label": "Newsprint Fog",
+    "mode": "light",
+    "tags": ["true-colors"]
+  },
+  {
+    "id": "nia-by-night",
+    "label": "Nia by Night",
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "night-lion-v1",
     "label": "Night Lion V1",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["true-colors"]
   },
   {
     "id": "night-lion-v2",
     "label": "Night Lion V2",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["true-colors"]
   },
   {
     "id": "night-owl",
     "label": "Night Owl",
-    "mode": "dark"
-  },
-  {
-    "id": "night-owlish-light",
-    "label": "Night Owlish Light",
-    "mode": "light"
+    "mode": "dark",
+    "tags": ["high-contrast"]
   },
   {
     "id": "night-pharmacy",
     "label": "Night Pharmacy",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "nightfall",
     "label": "Nightfall",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "nightfox",
     "label": "Nightfox",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["true-colors"]
+  },
+  {
+    "id": "nightjar",
+    "label": "Nightjar",
+    "mode": "dark",
+    "tags": ["high-contrast"]
   },
   {
     "id": "niji",
     "label": "Niji",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": []
   },
   {
     "id": "no-clown-fiesta",
     "label": "No Clown Fiesta",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast"]
   },
   {
     "id": "no-clown-fiesta-light",
     "label": "No Clown Fiesta Light",
-    "mode": "light"
+    "mode": "light",
+    "tags": ["soft"]
   },
   {
     "id": "noctis",
     "label": "Noctis",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["true-colors"]
   },
   {
     "id": "noctis-azureus",
     "label": "Noctis Azureus",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["true-colors"]
   },
   {
     "id": "noctis-bordo",
     "label": "Noctis Bordo",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["true-colors"]
   },
   {
     "id": "noctis-hibernus",
     "label": "Noctis Hibernus",
-    "mode": "light"
-  },
-  {
-    "id": "noctis-lilac",
-    "label": "Noctis Lilac",
-    "mode": "light"
+    "mode": "light",
+    "tags": ["soft", "true-colors"]
   },
   {
     "id": "noctis-lux",
     "label": "Noctis Lux",
-    "mode": "light"
+    "mode": "light",
+    "tags": ["soft", "true-colors"]
   },
   {
     "id": "noctis-minimus",
     "label": "Noctis Minimus",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["true-colors"]
   },
   {
     "id": "noctis-obscuro",
     "label": "Noctis Obscuro",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "noctis-sereno",
     "label": "Noctis Sereno",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["true-colors"]
   },
   {
     "id": "noctis-uva",
     "label": "Noctis Uva",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["true-colors"]
   },
   {
     "id": "noctis-viola",
     "label": "Noctis Viola",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["true-colors"]
   },
   {
     "id": "nocturnal-winter",
     "label": "Nocturnal Winter",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast"]
   },
   {
     "id": "nord",
     "label": "Nord",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["true-colors"]
   },
   {
     "id": "nord-light",
     "label": "Nord Light",
-    "mode": "light"
+    "mode": "light",
+    "tags": ["soft", "true-colors"]
   },
   {
     "id": "nord-wave",
     "label": "Nord Wave",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["true-colors"]
   },
   {
     "id": "nordfox",
     "label": "Nordfox",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["true-colors"]
+  },
+  {
+    "id": "north-pole-post-office",
+    "label": "North Pole Post Office",
+    "mode": "light",
+    "tags": ["true-colors"]
+  },
+  {
+    "id": "north-woods",
+    "label": "North Woods",
+    "mode": "light",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "northstar",
     "label": "Northstar",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "nott-dagr",
+    "label": "NOTT Dagr",
+    "mode": "light",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "nott-n-tt",
+    "label": "NOTT Nótt",
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "nott-r-kkr",
+    "label": "NOTT Rökkr",
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "novel",
     "label": "Novel",
-    "mode": "light"
+    "mode": "light",
+    "tags": []
+  },
+  {
+    "id": "november-night",
+    "label": "November Night",
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "novmbr",
     "label": "novmbr",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": []
+  },
+  {
+    "id": "nudisia",
+    "label": "Nudisia",
+    "mode": "light",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "numbers-station",
     "label": "Numbers Station",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "numix-dark",
+    "label": "Numix Dark",
+    "mode": "dark",
+    "tags": ["soft", "true-colors"]
   },
   {
     "id": "nvim-dark",
     "label": "Nvim Dark",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "nvim-light",
     "label": "Nvim Light",
-    "mode": "light"
+    "mode": "light",
+    "tags": ["true-colors"]
+  },
+  {
+    "id": "oatmilk",
+    "label": "Oatmilk",
+    "mode": "light",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "obsidian",
     "label": "Obsidian",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["soft", "true-colors"]
+  },
+  {
+    "id": "obsidian-afterhours",
+    "label": "Obsidian Afterhours",
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "obsurdian",
     "label": "Obsurdian",
-    "mode": "dark"
-  },
-  {
-    "id": "ocean",
-    "label": "Ocean",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "oceanic-material",
     "label": "Oceanic Material",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["soft", "true-colors"]
   },
   {
     "id": "oceanic-next",
     "label": "Oceanic Next",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["true-colors"]
   },
   {
     "id": "ocotillo",
     "label": "Ocotillo",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["true-colors"]
+  },
+  {
+    "id": "olive-grove",
+    "label": "Olive Grove",
+    "mode": "dark",
+    "tags": []
   },
   {
     "id": "ollie",
     "label": "Ollie",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["soft"]
+  },
+  {
+    "id": "misoka-quiet",
+    "label": "Ōmisoka Quiet",
+    "mode": "dark",
+    "tags": []
+  },
+  {
+    "id": "one-dark-classic-cool",
+    "label": "One Dark Classic - Cool",
+    "mode": "dark",
+    "tags": ["true-colors"]
+  },
+  {
+    "id": "one-dark-classic-cool-light",
+    "label": "One Dark Classic - Cool Light",
+    "mode": "light",
+    "tags": ["true-colors"]
+  },
+  {
+    "id": "one-dark-classic-dark",
+    "label": "One Dark Classic - Dark",
+    "mode": "dark",
+    "tags": ["true-colors"]
+  },
+  {
+    "id": "one-dark-classic-darker",
+    "label": "One Dark Classic - Darker",
+    "mode": "dark",
+    "tags": ["true-colors"]
+  },
+  {
+    "id": "one-dark-classic-darker-light",
+    "label": "One Dark Classic - Darker Light",
+    "mode": "light",
+    "tags": ["true-colors"]
+  },
+  {
+    "id": "one-dark-classic-deep",
+    "label": "One Dark Classic - Deep",
+    "mode": "dark",
+    "tags": ["true-colors"]
+  },
+  {
+    "id": "one-dark-classic-deep-light",
+    "label": "One Dark Classic - Deep Light",
+    "mode": "light",
+    "tags": ["true-colors"]
+  },
+  {
+    "id": "one-dark-classic-light",
+    "label": "One Dark Classic - Light",
+    "mode": "light",
+    "tags": ["true-colors"]
+  },
+  {
+    "id": "one-dark-classic-warm",
+    "label": "One Dark Classic - Warm",
+    "mode": "dark",
+    "tags": ["true-colors"]
+  },
+  {
+    "id": "one-dark-classic-warm-light",
+    "label": "One Dark Classic - Warm Light",
+    "mode": "light",
+    "tags": ["true-colors"]
+  },
+  {
+    "id": "one-dark-classic-warmer",
+    "label": "One Dark Classic - Warmer",
+    "mode": "dark",
+    "tags": ["true-colors"]
+  },
+  {
+    "id": "one-dark-classic-warmer-light",
+    "label": "One Dark Classic - Warmer Light",
+    "mode": "light",
+    "tags": ["true-colors"]
   },
   {
     "id": "one-dark-two",
     "label": "One Dark Two",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "one-double-dark",
     "label": "One Double Dark",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "one-double-light",
     "label": "One Double Light",
-    "mode": "light"
+    "mode": "light",
+    "tags": ["soft", "true-colors"]
   },
   {
     "id": "one-half-dark",
     "label": "One Half Dark",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["true-colors"]
   },
   {
     "id": "one-half-light",
     "label": "One Half Light",
-    "mode": "light"
+    "mode": "light",
+    "tags": ["soft", "true-colors"]
+  },
+  {
+    "id": "one-more-candle",
+    "label": "One More Candle",
+    "mode": "light",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "onedark-pro",
+    "label": "OneDark-Pro",
+    "mode": "dark",
+    "tags": ["true-colors"]
   },
   {
     "id": "onenord",
     "label": "Onenord",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["true-colors"]
   },
   {
     "id": "onenord-light",
     "label": "Onenord Light",
-    "mode": "light"
+    "mode": "light",
+    "tags": ["soft"]
   },
   {
     "id": "opaline",
     "label": "Opaline",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast"]
+  },
+  {
+    "id": "opaline-hour",
+    "label": "Opaline Hour",
+    "mode": "light",
+    "tags": ["true-colors"]
+  },
+  {
+    "id": "open-sky",
+    "label": "Open Sky",
+    "mode": "light",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "opencode-dark",
+    "label": "OpenCode Dark",
+    "mode": "dark",
+    "tags": ["high-contrast"]
+  },
+  {
+    "id": "opencode-light",
+    "label": "OpenCode Light",
+    "mode": "light",
+    "tags": ["true-colors"]
   },
   {
     "id": "operator-mono-dark",
     "label": "Operator Mono Dark",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["true-colors"]
   },
   {
     "id": "outrun-electric",
     "label": "Outrun Electric",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["true-colors"]
   },
   {
     "id": "overnight-slumber",
     "label": "Overnight Slumber",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast"]
+  },
+  {
+    "id": "overprint-night",
+    "label": "Overprint Night",
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "owl",
     "label": "owl",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["soft", "mono"]
   },
   {
     "id": "oxblood",
     "label": "Oxblood",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": []
   },
   {
     "id": "oxide",
     "label": "Oxide",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "oxocarbon",
     "label": "Oxocarbon",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast"]
   },
   {
-    "id": "ozz-s-blizzard",
-    "label": "Ozz's Blizzard",
-    "mode": "dark"
+    "id": "oxocarbon-grey",
+    "label": "Oxocarbon Grey",
+    "mode": "dark",
+    "tags": ["high-contrast"]
   },
   {
     "id": "painted-desert",
     "label": "Painted Desert",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["true-colors"]
   },
   {
     "id": "pale-night-hc",
     "label": "Pale Night Hc",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["true-colors"]
   },
   {
     "id": "pandora",
     "label": "Pandora",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": []
+  },
+  {
+    "id": "paper-crane",
+    "label": "Paper Crane",
+    "mode": "light",
+    "tags": ["true-colors"]
+  },
+  {
+    "id": "paper-crane-midnight-ink",
+    "label": "Paper Crane: Midnight Ink",
+    "mode": "dark",
+    "tags": ["true-colors"]
   },
   {
     "id": "paper-tiger",
     "label": "Paper Tiger",
-    "mode": "light"
+    "mode": "light",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "paraiso-dark",
     "label": "Paraiso Dark",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["true-colors"]
   },
   {
     "id": "paranoid-circuit",
     "label": "Paranoid Circuit",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast"]
   },
   {
     "id": "parchment",
     "label": "Parchment",
-    "mode": "light"
+    "mode": "light",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "patina",
     "label": "Patina",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast"]
   },
   {
     "id": "patina-dark",
     "label": "Patina Dark",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast"]
   },
   {
     "id": "patina-dark-soft",
     "label": "Patina Dark Soft",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast"]
   },
   {
     "id": "patina-lichen",
     "label": "Patina Lichen",
-    "mode": "light"
+    "mode": "light",
+    "tags": []
   },
   {
     "id": "patina-light",
     "label": "Patina Light",
-    "mode": "light"
+    "mode": "light",
+    "tags": []
   },
   {
     "id": "patina-moss",
     "label": "Patina Moss",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast"]
   },
   {
     "id": "patina-stellar",
     "label": "Patina Stellar",
-    "mode": "light"
+    "mode": "light",
+    "tags": ["high-contrast"]
   },
   {
     "id": "paul-millr",
     "label": "Paul Millr",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["true-colors"]
+  },
+  {
+    "id": "peach-parasol",
+    "label": "Peach Parasol",
+    "mode": "light",
+    "tags": ["true-colors"]
+  },
+  {
+    "id": "peacock-soir-e",
+    "label": "Peacock Soirée",
+    "mode": "dark",
+    "tags": ["true-colors"]
+  },
+  {
+    "id": "pecan-pie",
+    "label": "Pecan Pie",
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "pelton-ahmi-in-egypt",
+    "label": "Pelton — Ahmi in Egypt",
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "pelton-messengers",
+    "label": "Pelton — Messengers",
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "pelton-orbits",
+    "label": "Pelton — Orbits",
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "pelton-sea-change",
+    "label": "Pelton — Sea Change",
+    "mode": "dark",
+    "tags": ["high-contrast"]
+  },
+  {
+    "id": "pelton-tall-ginger",
+    "label": "Pelton — Tall Ginger",
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "pelton-the-fountains",
+    "label": "Pelton — The Fountains",
+    "mode": "light",
+    "tags": ["true-colors"]
+  },
+  {
+    "id": "pelton-winter",
+    "label": "Pelton — Winter",
+    "mode": "light",
+    "tags": ["true-colors"]
   },
   {
     "id": "pencil-dark",
     "label": "Pencil Dark",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["soft", "true-colors"]
   },
   {
     "id": "pencil-light",
     "label": "Pencil Light",
-    "mode": "light"
+    "mode": "light",
+    "tags": ["soft", "true-colors"]
+  },
+  {
+    "id": "penumbra-dark-plus",
+    "label": "Penumbra Dark+",
+    "mode": "dark",
+    "tags": ["true-colors"]
+  },
+  {
+    "id": "penumbra-dark-plus-semantic-6",
+    "label": "Penumbra Dark+ (Semantic 6)",
+    "mode": "dark",
+    "tags": ["true-colors"]
+  },
+  {
+    "id": "penumbra-dark-plus-plus",
+    "label": "Penumbra Dark++",
+    "mode": "dark",
+    "tags": ["true-colors"]
+  },
+  {
+    "id": "penumbra-dark-plus-plus-semantic-6",
+    "label": "Penumbra Dark++ (Semantic 6)",
+    "mode": "dark",
+    "tags": ["true-colors"]
   },
   {
     "id": "peppermint",
     "label": "Peppermint",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "peppermint-plot",
+    "label": "Peppermint Plot",
+    "mode": "light",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "periwinkle-postscript",
+    "label": "Periwinkle Postscript",
+    "mode": "light",
+    "tags": ["true-colors"]
+  },
+  {
+    "id": "peru-kulli-dark",
+    "label": "Peru Kulli (Dark)",
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "peru-puka-dark",
+    "label": "Peru Puka (Dark)",
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "petrified",
     "label": "Petrified",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "petrol-hours",
+    "label": "Petrol Hours",
+    "mode": "dark",
+    "tags": ["true-colors"]
+  },
+  {
+    "id": "petrol-lagoon",
+    "label": "Petrol Lagoon",
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "phala-green-dark",
     "label": "Phala Green Dark",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["soft", "true-colors"]
   },
   {
     "id": "pharaoh-s-voltage",
     "label": "Pharaoh's Voltage",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "phosglow",
+    "label": "Phosglow",
+    "mode": "dark",
+    "tags": []
   },
   {
     "id": "piatto-light",
     "label": "Piatto Light",
-    "mode": "light"
+    "mode": "light",
+    "tags": []
   },
   {
     "id": "pierre-dark",
     "label": "Pierre Dark",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "pierre-light",
     "label": "Pierre Light",
-    "mode": "light"
+    "mode": "light",
+    "tags": ["soft", "true-colors"]
+  },
+  {
+    "id": "pigment-ink",
+    "label": "Pigment Ink",
+    "mode": "dark",
+    "tags": ["high-contrast"]
+  },
+  {
+    "id": "pigment-paper",
+    "label": "Pigment Paper",
+    "mode": "light",
+    "tags": ["high-contrast"]
+  },
+  {
+    "id": "pilgrim-hat",
+    "label": "Pilgrim Hat",
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "pilgrim-linen",
+    "label": "Pilgrim Linen",
+    "mode": "light",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "pissed-off-pancakes",
     "label": "Pissed Off Pancakes",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "pistachio-prive",
+    "label": "Pistachio Prive",
+    "mode": "light",
+    "tags": ["true-colors"]
   },
   {
     "id": "pnevma",
     "label": "Pnevma",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": []
+  },
+  {
+    "id": "podhale-k-obuk-dark",
+    "label": "Podhale Kłobuk (Dark)",
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "podhale-sukno-light",
+    "label": "Podhale Sukno (Light)",
+    "mode": "light",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "poimandres",
     "label": "Poimandres",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": []
   },
   {
     "id": "poimandres-darker",
     "label": "Poimandres Darker",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": []
   },
   {
     "id": "poimandres-storm",
     "label": "Poimandres Storm",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["true-colors"]
   },
   {
     "id": "poison-apple",
     "label": "Poison Apple",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "poltergeist",
     "label": "Poltergeist",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "pomelo-terrace",
+    "label": "Pomelo Terrace",
+    "mode": "light",
+    "tags": ["true-colors"]
   },
   {
     "id": "popping-and-locking",
     "label": "Popping And Locking",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": []
   },
   {
     "id": "porcelain",
     "label": "Porcelain",
-    "mode": "light"
+    "mode": "light",
+    "tags": ["high-contrast"]
+  },
+  {
+    "id": "porcelain-field",
+    "label": "Porcelain Field",
+    "mode": "light",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "possessed-toaster",
     "label": "Possessed Toaster",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "powershell",
     "label": "Powershell",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["soft", "true-colors"]
+  },
+  {
+    "id": "precious-pupp",
+    "label": "Precious Pupp",
+    "mode": "light",
+    "tags": ["true-colors"]
+  },
+  {
+    "id": "presents-tense",
+    "label": "Presents Tense",
+    "mode": "dark",
+    "tags": ["true-colors"]
   },
   {
     "id": "prickly-pear",
     "label": "Prickly Pear",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "primary",
     "label": "Primary",
-    "mode": "light"
+    "mode": "light",
+    "tags": ["soft"]
   },
   {
     "id": "prince-of-barkness",
     "label": "Prince of Barkness",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "prince-of-darkness",
     "label": "Prince of Darkness",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": []
   },
   {
     "id": "prism",
     "label": "Prism",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast"]
   },
   {
     "id": "prismatica",
     "label": "Prismatica",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "pro",
     "label": "Pro",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["soft", "true-colors"]
   },
   {
     "id": "pro-light",
     "label": "Pro Light",
-    "mode": "light"
+    "mode": "light",
+    "tags": ["soft", "true-colors"]
   },
   {
     "id": "pueblo-night",
     "label": "Pueblo Night",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["true-colors"]
   },
   {
     "id": "pumpkin-patch",
     "label": "Pumpkin Patch",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "pumpkin-pie",
+    "label": "Pumpkin Pie",
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "pumpkin-spice",
     "label": "Pumpkin Spice",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["mono"]
+  },
+  {
+    "id": "punjab-basant-light",
+    "label": "Punjab Basant (Light)",
+    "mode": "light",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "punjab-phulkari-dark",
+    "label": "Punjab Phulkari (Dark)",
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "puppet-s-master",
     "label": "Puppet's Master",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "purple-portal",
     "label": "Purple Portal",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": []
   },
   {
     "id": "purple-rain",
     "label": "Purple Rain",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["true-colors"]
   },
   {
     "id": "purplepeter",
     "label": "Purplepeter",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast"]
   },
   {
     "id": "pyrokai",
     "label": "Pyrokai",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "pyrokai-light",
     "label": "Pyrokai Light",
-    "mode": "light"
+    "mode": "light",
+    "tags": ["true-colors"]
+  },
+  {
+    "id": "quiet-momentum",
+    "label": "Quiet Momentum",
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "quiet-momentum-lavender",
+    "label": "Quiet Momentum Lavender",
+    "mode": "light",
+    "tags": ["true-colors"]
+  },
+  {
+    "id": "quiet-sage",
+    "label": "Quiet Sage",
+    "mode": "light",
+    "tags": ["true-colors"]
   },
   {
     "id": "radicalreborn",
     "label": "RadicalReborn",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": []
+  },
+  {
+    "id": "rain-on-zinc",
+    "label": "Rain on Zinc",
+    "mode": "dark",
+    "tags": []
+  },
+  {
+    "id": "rainbows-and-unicorns",
+    "label": "Rainbows and Unicorns",
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "rainbows-and-unicorns-arcade",
+    "label": "Rainbows and Unicorns Arcade",
+    "mode": "dark",
+    "tags": ["high-contrast"]
+  },
+  {
+    "id": "rainbows-and-unicorns-den",
+    "label": "Rainbows and Unicorns Den",
+    "mode": "dark",
+    "tags": ["high-contrast"]
+  },
+  {
+    "id": "rainbows-and-unicorns-ega-85",
+    "label": "Rainbows and Unicorns EGA 85",
+    "mode": "dark",
+    "tags": ["true-colors"]
+  },
+  {
+    "id": "rainbows-and-unicorns-mane",
+    "label": "Rainbows and Unicorns Mane",
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "rainbows-and-unicorns-miami",
+    "label": "Rainbows and Unicorns Miami",
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "rainbows-and-unicorns-paper-white",
+    "label": "Rainbows and Unicorns Paper White",
+    "mode": "light",
+    "tags": ["true-colors"]
+  },
+  {
+    "id": "rainbows-and-unicorns-sorbet",
+    "label": "Rainbows and Unicorns Sorbet",
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "rainbows-and-unicorns-vhs",
+    "label": "Rainbows and Unicorns VHS",
+    "mode": "dark",
+    "tags": ["high-contrast"]
+  },
+  {
+    "id": "rainbows-and-unicorns-workbench",
+    "label": "Rainbows and Unicorns Workbench",
+    "mode": "dark",
+    "tags": []
+  },
+  {
+    "id": "rajasthan-blue-city-dark",
+    "label": "Rajasthan Blue City (Dark)",
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "rajasthan-pink-city-light",
+    "label": "Rajasthan Pink City (Light)",
+    "mode": "light",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "rapture",
     "label": "Rapture",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "raycast-dark",
     "label": "Raycast Dark",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["true-colors"]
   },
   {
     "id": "raycast-light",
     "label": "Raycast Light",
-    "mode": "light"
+    "mode": "light",
+    "tags": ["soft", "true-colors"]
   },
   {
     "id": "rebecca",
     "label": "Rebecca",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "red-alert",
     "label": "Red Alert",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["soft", "true-colors"]
+  },
+  {
+    "id": "red-pill",
+    "label": "Red Pill",
+    "mode": "dark",
+    "tags": []
   },
   {
     "id": "red-planet",
     "label": "Red Planet",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["soft"]
   },
   {
     "id": "red-rock",
     "label": "Red Rock",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["true-colors"]
   },
   {
     "id": "red-sands",
     "label": "Red Sands",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["soft", "true-colors"]
   },
   {
     "id": "redacted",
     "label": "Redacted",
-    "mode": "light"
+    "mode": "light",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "relaxed",
     "label": "Relaxed",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["soft"]
   },
   {
     "id": "retro",
     "label": "Retro",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["mono"]
   },
   {
     "id": "retro-legends",
     "label": "Retro Legends",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["true-colors"]
   },
   {
-    "id": "rhoads-concord",
-    "label": "Rhoads Concord",
-    "mode": "light"
+    "id": "returning-light",
+    "label": "Returning Light",
+    "mode": "light",
+    "tags": ["true-colors"]
   },
   {
     "id": "rhoads-insipired",
     "label": "Rhoads Insipired",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "rhoads-legacy",
     "label": "Rhoads Legacy",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": []
   },
   {
     "id": "rhoads-lp",
     "label": "Rhoads LP",
-    "mode": "light"
+    "mode": "light",
+    "tags": ["soft", "true-colors"]
   },
   {
     "id": "rhoads-rr-black",
     "label": "Rhoads RR Black",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["true-colors"]
   },
   {
     "id": "rhoads-tribute",
     "label": "Rhoads Tribute",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "ribbon-return",
+    "label": "Ribbon & Return",
+    "mode": "dark",
+    "tags": ["true-colors"]
   },
   {
     "id": "ride-the-current",
     "label": "Ride the Current",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "riley-cataract",
+    "label": "Riley — Cataract",
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "riley-fall",
+    "label": "Riley — Fall",
+    "mode": "dark",
+    "tags": ["high-contrast", "mono"]
+  },
+  {
+    "id": "riley-ka",
+    "label": "Riley — Ka",
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "riley-late-morning",
+    "label": "Riley — Late Morning",
+    "mode": "light",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "riley-nataraja",
+    "label": "Riley — Nataraja",
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "riley-red-with-red-1",
+    "label": "Riley — Red with Red 1",
+    "mode": "light",
+    "tags": ["true-colors"]
+  },
+  {
+    "id": "riley-to-a-summer-s-day",
+    "label": "Riley — To a Summer's Day",
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "rippedcasts",
     "label": "Rippedcasts",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["soft"]
+  },
+  {
+    "id": "roast-turkey",
+    "label": "Roast Turkey",
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "rose-pine",
     "label": "Rose Pine",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": []
   },
   {
     "id": "rose-pine-dawn",
     "label": "Rose Pine Dawn",
-    "mode": "light"
+    "mode": "light",
+    "tags": ["soft"]
   },
   {
     "id": "rose-pine-moon",
     "label": "Rose Pine Moon",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": []
+  },
+  {
+    "id": "rose-quartz-fizz",
+    "label": "Rose Quartz Fizz",
+    "mode": "light",
+    "tags": ["true-colors"]
+  },
+  {
+    "id": "rosewater",
+    "label": "Rosewater",
+    "mode": "light",
+    "tags": ["true-colors"]
+  },
+  {
+    "id": "rosewood-ink",
+    "label": "Rosewood Ink",
+    "mode": "dark",
+    "tags": ["high-contrast"]
+  },
+  {
+    "id": "rothko-black-and-gray",
+    "label": "Rothko — Black and Gray",
+    "mode": "dark",
+    "tags": ["mono"]
+  },
+  {
+    "id": "rothko-blue-and-gray",
+    "label": "Rothko — Blue and Gray",
+    "mode": "dark",
+    "tags": ["high-contrast"]
+  },
+  {
+    "id": "rothko-blue-divided-by-blue",
+    "label": "Rothko — Blue Divided by Blue",
+    "mode": "dark",
+    "tags": ["mono"]
+  },
+  {
+    "id": "rothko-four-darks-in-red",
+    "label": "Rothko — Four Darks in Red",
+    "mode": "dark",
+    "tags": ["high-contrast"]
+  },
+  {
+    "id": "rothko-no-4",
+    "label": "Rothko — No. 4",
+    "mode": "dark",
+    "tags": ["high-contrast", "mono"]
+  },
+  {
+    "id": "rothko-untitled-1957",
+    "label": "Rothko — Untitled 1957",
+    "mode": "dark",
+    "tags": []
+  },
+  {
+    "id": "rothko-untitled-1969",
+    "label": "Rothko — Untitled 1969",
+    "mode": "dark",
+    "tags": ["high-contrast", "mono"]
   },
   {
     "id": "rouge-2",
     "label": "Rouge 2",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["soft"]
   },
   {
     "id": "royal-rhapsody",
     "label": "Royal Rhapsody",
-    "mode": "light"
+    "mode": "light",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "rudolph-the-red-nosed-renderer",
+    "label": "Rudolph the Red-Nosed Renderer",
+    "mode": "dark",
+    "tags": ["true-colors"]
   },
   {
     "id": "ryuuko",
     "label": "Ryuuko",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["soft", "mono"]
   },
   {
     "id": "safety-glass",
     "label": "Safety Glass",
-    "mode": "light"
+    "mode": "light",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "saffron-nightfall",
+    "label": "Saffron Nightfall",
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "sage-stuffing",
+    "label": "Sage Stuffing",
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "saguaro",
     "label": "Saguaro",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast"]
+  },
+  {
+    "id": "saint-lucia-morning",
+    "label": "Saint Lucia Morning",
+    "mode": "light",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "sakura",
     "label": "Sakura",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": []
   },
   {
     "id": "salem",
     "label": "Salem",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "sandstone",
+    "label": "Sandstone",
+    "mode": "light",
+    "tags": ["true-colors"]
   },
   {
     "id": "sandstone-classic",
     "label": "Sandstone Classic",
-    "mode": "light"
+    "mode": "light",
+    "tags": []
   },
   {
     "id": "sandstone-ink",
     "label": "Sandstone Ink",
-    "mode": "light"
+    "mode": "light",
+    "tags": ["high-contrast"]
   },
   {
     "id": "sandstone-warm",
     "label": "Sandstone Warm",
-    "mode": "light"
+    "mode": "light",
+    "tags": ["high-contrast"]
   },
   {
-    "id": "sauber",
-    "label": "Sauber",
-    "mode": "light"
+    "id": "santa-syntax",
+    "label": "Santa Syntax",
+    "mode": "dark",
+    "tags": []
+  },
+  {
+    "id": "sapphire-marquee",
+    "label": "Sapphire Marquee",
+    "mode": "dark",
+    "tags": ["true-colors"]
+  },
+  {
+    "id": "sardinia-camisa-light",
+    "label": "Sardinia Camisa (Light)",
+    "mode": "light",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "sardinia-orbace-dark",
+    "label": "Sardinia Orbace (Dark)",
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "scabos-sand",
     "label": "Scabos Sand",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": []
   },
   {
-    "id": "scarlet-protocol",
-    "label": "Scarlet Protocol",
-    "mode": "dark"
+    "id": "sea-glass",
+    "label": "Sea Glass",
+    "mode": "light",
+    "tags": ["true-colors"]
   },
   {
     "id": "sea-shells",
     "label": "Sea Shells",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["soft"]
   },
   {
     "id": "seafoam-pastel",
     "label": "Seafoam Pastel",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["soft"]
   },
   {
     "id": "seance",
     "label": "Seance",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast"]
+  },
+  {
+    "id": "secret-squirrel",
+    "label": "Secret Squirrel",
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "sedona",
     "label": "Sedona",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "seedflip-abyss",
     "label": "SeedFlip Abyss",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "seedflip-amethyst",
     "label": "SeedFlip Amethyst",
-    "mode": "light"
+    "mode": "light",
+    "tags": ["soft", "true-colors"]
   },
   {
     "id": "seedflip-canopy",
     "label": "SeedFlip Canopy",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "seedflip-carbon",
     "label": "SeedFlip Carbon",
-    "mode": "light"
-  },
-  {
-    "id": "seedflip-coral",
-    "label": "SeedFlip Coral",
-    "mode": "light"
+    "mode": "light",
+    "tags": ["soft", "true-colors"]
   },
   {
     "id": "seedflip-ember",
     "label": "SeedFlip Ember",
-    "mode": "dark"
-  },
-  {
-    "id": "seedflip-glacier",
-    "label": "SeedFlip Glacier",
-    "mode": "light"
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "seedflip-inkwell",
     "label": "SeedFlip Inkwell",
-    "mode": "dark"
-  },
-  {
-    "id": "seedflip-ivory",
-    "label": "SeedFlip Ivory",
-    "mode": "light"
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "seedflip-nightfall",
     "label": "SeedFlip Nightfall",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "seedflip-phosphor",
     "label": "SeedFlip Phosphor",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "seedflip-pulse",
     "label": "SeedFlip Pulse",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "seedflip-ultraviolet",
     "label": "SeedFlip Ultraviolet",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "seedflip-voltage",
     "label": "SeedFlip Voltage",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "seedflip-wavelength",
     "label": "SeedFlip Wavelength",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "selenized-black",
     "label": "Selenized Black",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["true-colors"]
   },
   {
     "id": "selenized-dark",
     "label": "Selenized Dark",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["true-colors"]
   },
   {
     "id": "selenized-light",
     "label": "Selenized Light",
-    "mode": "light"
+    "mode": "light",
+    "tags": ["true-colors"]
   },
   {
     "id": "seoulbones-dark",
     "label": "Seoulbones Dark",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["true-colors"]
   },
   {
     "id": "seoulbones-light",
     "label": "Seoulbones Light",
-    "mode": "light"
+    "mode": "light",
+    "tags": ["soft"]
   },
   {
     "id": "sequoia-monochrome-dark",
     "label": "Sequoia Monochrome Dark",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["mono"]
   },
   {
     "id": "sequoia-monochrome-light",
     "label": "Sequoia Monochrome Light",
-    "mode": "light"
+    "mode": "light",
+    "tags": ["high-contrast", "mono"]
   },
   {
     "id": "sequoia-moonlight-dark",
     "label": "Sequoia Moonlight Dark",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": []
   },
   {
     "id": "sequoia-moonlight-light",
     "label": "Sequoia Moonlight Light",
-    "mode": "light"
+    "mode": "light",
+    "tags": ["soft"]
   },
   {
     "id": "sequoia-retro-dark",
     "label": "Sequoia Retro Dark",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": []
   },
   {
     "id": "sequoia-retro-light",
     "label": "Sequoia Retro Light",
-    "mode": "light"
+    "mode": "light",
+    "tags": ["soft"]
   },
   {
     "id": "serendipity-midnight",
     "label": "Serendipity Midnight",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast"]
   },
   {
     "id": "serendipity-morning",
     "label": "Serendipity Morning",
-    "mode": "light"
+    "mode": "light",
+    "tags": ["soft"]
   },
   {
     "id": "serendipity-sunset",
     "label": "Serendipity Sunset",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast"]
   },
   {
     "id": "seti",
     "label": "Seti",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": []
   },
   {
     "id": "shades-of-purple",
     "label": "Shades Of Purple",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["true-colors"]
+  },
+  {
+    "id": "shaker-plaster-light",
+    "label": "Shaker Plaster (Light)",
+    "mode": "light",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "shaker-prussian-dark",
+    "label": "Shaker Prussian (Dark)",
+    "mode": "dark",
+    "tags": ["true-colors"]
+  },
+  {
+    "id": "shirley-s-shop",
+    "label": "Shirley's Shop",
+    "mode": "light",
+    "tags": []
   },
   {
     "id": "shokunin",
     "label": "Shokunin",
-    "mode": "light"
+    "mode": "light",
+    "tags": ["true-colors"]
+  },
+  {
+    "id": "shuimo-day",
+    "label": "Shuimo Day",
+    "mode": "light",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "shuimo-night",
+    "label": "Shuimo Night",
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "sierra-gold",
     "label": "Sierra Gold",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "signal-ghost",
     "label": "Signal Ghost",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "silent-empire",
     "label": "Silent Empire",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "silent-night-shift",
+    "label": "Silent Night Shift",
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "silkcircuit-dawn",
     "label": "SilkCircuit Dawn",
-    "mode": "light"
+    "mode": "light",
+    "tags": ["true-colors"]
   },
   {
     "id": "silkcircuit-glow",
     "label": "SilkCircuit Glow",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "silkcircuit-neon",
     "label": "SilkCircuit Neon",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "silkcircuit-soft",
     "label": "SilkCircuit Soft",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "silkcircuit-vibrant",
     "label": "SilkCircuit Vibrant",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "silver-shamash",
+    "label": "Silver Shamash",
+    "mode": "light",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "skylark",
+    "label": "Skylark",
+    "mode": "light",
+    "tags": ["true-colors"]
   },
   {
     "id": "slate",
     "label": "Slate",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["soft"]
   },
   {
     "id": "sleepy-hollow",
     "label": "Sleepy Hollow",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": []
+  },
+  {
+    "id": "sleigh-ride",
+    "label": "Sleigh Ride",
+    "mode": "dark",
+    "tags": ["true-colors"]
   },
   {
     "id": "slomp",
     "label": "SLOMP",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["soft"]
+  },
+  {
+    "id": "smartphone",
+    "label": "Smartphone",
+    "mode": "light",
+    "tags": ["true-colors"]
   },
   {
     "id": "smoke-on-the-terminal",
     "label": "Smoke on the Terminal",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "smyck",
     "label": "Smyck",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["true-colors"]
   },
   {
     "id": "snazzy",
     "label": "Snazzy",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "snazzy-soft",
     "label": "Snazzy Soft",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "snipe",
+    "label": "Snipe",
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "snorky",
+    "label": "Snorky",
+    "mode": "light",
+    "tags": ["true-colors"]
+  },
+  {
+    "id": "snowglobe-stories",
+    "label": "Snowglobe Stories",
+    "mode": "light",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "soft-server",
     "label": "Soft Server",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": []
   },
   {
     "id": "solar-flare",
     "label": "Solar Flare",
-    "mode": "light"
+    "mode": "light",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "solarized-darcula",
     "label": "Solarized Darcula",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["soft"]
   },
   {
     "id": "solarized-dark-higher-contrast",
     "label": "Solarized Dark Higher Contrast",
-    "mode": "dark"
-  },
-  {
-    "id": "solarized-dark-patched",
-    "label": "Solarized Dark Patched",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["true-colors"]
   },
   {
     "id": "solarized-osaka-night",
     "label": "Solarized Osaka Night",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "sonokai",
     "label": "Sonokai",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast"]
+  },
+  {
+    "id": "sonoran-afterglow",
+    "label": "Sonoran Afterglow",
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "sonoran-blue-hour",
+    "label": "Sonoran Blue Hour",
+    "mode": "dark",
+    "tags": ["high-contrast"]
   },
   {
     "id": "sonoran-dusk",
     "label": "Sonoran Dusk",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "sour-grapes",
+    "label": "Sour Grapes",
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "spacedust",
     "label": "Spacedust",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["soft"]
   },
   {
     "id": "spacegray",
     "label": "Spacegray",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": []
   },
   {
     "id": "spacegray-bright",
     "label": "Spacegray Bright",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["true-colors"]
   },
   {
     "id": "spacegray-eighties",
     "label": "Spacegray Eighties",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["true-colors"]
   },
   {
     "id": "spacegray-eighties-dull",
     "label": "Spacegray Eighties Dull",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": []
   },
   {
     "id": "spiderman",
     "label": "Spiderman",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["soft"]
+  },
+  {
+    "id": "splits-clubhouse",
+    "label": "Splits Clubhouse",
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "spring",
     "label": "Spring",
-    "mode": "light"
+    "mode": "light",
+    "tags": ["soft"]
   },
   {
     "id": "springfield-resident",
     "label": "Springfield Resident",
-    "mode": "light"
+    "mode": "light",
+    "tags": ["true-colors"]
   },
   {
     "id": "springfield-resident-hight-contrast",
     "label": "Springfield Resident Hight Contrast",
-    "mode": "light"
+    "mode": "light",
+    "tags": ["true-colors"]
   },
   {
     "id": "square",
     "label": "Square",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": []
   },
   {
     "id": "squintless",
     "label": "Squintless",
-    "mode": "light"
+    "mode": "light",
+    "tags": []
   },
   {
     "id": "squirrelsong-dark",
     "label": "Squirrelsong Dark",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["true-colors"]
   },
   {
     "id": "srcery",
     "label": "Srcery",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["true-colors"]
+  },
+  {
+    "id": "stag-dark",
+    "label": "Stag Dark",
+    "mode": "dark",
+    "tags": []
   },
   {
     "id": "stairway-skies",
     "label": "Stairway Skies",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast"]
   },
   {
     "id": "stardust-voltage",
     "label": "Stardust Voltage",
-    "mode": "light"
+    "mode": "light",
+    "tags": ["true-colors"]
   },
   {
     "id": "starlight",
     "label": "Starlight",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["true-colors"]
   },
   {
     "id": "static-memory",
     "label": "Static Memory",
-    "mode": "light"
+    "mode": "light",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "static-noir",
+    "label": "Static Noir",
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "stillwater",
+    "label": "Stillwater",
+    "mode": "dark",
+    "tags": ["true-colors"]
+  },
+  {
+    "id": "stone",
+    "label": "Stone",
+    "mode": "dark",
+    "tags": ["mono"]
+  },
+  {
+    "id": "stranger-theme-dimension-x",
+    "label": "Stranger Theme Dimension X",
+    "mode": "dark",
+    "tags": ["high-contrast"]
+  },
+  {
+    "id": "stranger-theme-hawkins",
+    "label": "Stranger Theme Hawkins",
+    "mode": "dark",
+    "tags": ["true-colors"]
+  },
+  {
+    "id": "stranger-theme-starcourt",
+    "label": "Stranger Theme Starcourt",
+    "mode": "dark",
+    "tags": []
+  },
+  {
+    "id": "stranger-theme-the-lab",
+    "label": "Stranger Theme The Lab",
+    "mode": "dark",
+    "tags": []
+  },
+  {
+    "id": "stranger-theme-tigers",
+    "label": "Stranger Theme Tigers",
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "stranger-theme-upside-down",
+    "label": "Stranger Theme Upside Down",
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "sublette",
     "label": "Sublette",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": []
+  },
+  {
+    "id": "subliminal",
+    "label": "Subliminal",
+    "mode": "dark",
+    "tags": ["true-colors"]
   },
   {
     "id": "sugarplum",
     "label": "Sugarplum",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": []
+  },
+  {
+    "id": "sugarplum-syntax",
+    "label": "Sugarplum Syntax",
+    "mode": "dark",
+    "tags": ["true-colors"]
+  },
+  {
+    "id": "sumi-ink",
+    "label": "Sumi Ink",
+    "mode": "dark",
+    "tags": ["true-colors"]
   },
   {
     "id": "sumi-linen",
     "label": "Sumi Linen",
-    "mode": "light"
+    "mode": "light",
+    "tags": ["soft", "true-colors"]
   },
   {
     "id": "sumi-phosphor",
     "label": "Sumi Phosphor",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["true-colors"]
   },
   {
     "id": "sun-bleached",
     "label": "Sun Bleached",
-    "mode": "light"
+    "mode": "light",
+    "tags": ["true-colors"]
   },
   {
     "id": "sundried",
     "label": "Sundried",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["soft"]
   },
   {
     "id": "sunset-copper-relay",
     "label": "Sunset Copper Relay",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "sunset-drive",
     "label": "Sunset Drive",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "sunset-strip",
     "label": "Sunset Strip",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "sweet-emotion",
     "label": "Sweet Emotion",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "sweet-potato-casserole",
+    "label": "Sweet Potato Casserole",
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "switch",
+    "label": "Switch",
+    "mode": "light",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "symfonic",
     "label": "Symfonic",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": []
   },
   {
     "id": "syncopation",
     "label": "Syncopation",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "synthwave",
     "label": "Synthwave",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast"]
   },
   {
     "id": "synthwave-alpha",
     "label": "Synthwave Alpha",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["soft"]
   },
   {
     "id": "synthwave-everything",
     "label": "Synthwave Everything",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": []
   },
   {
     "id": "tailwind-dark",
     "label": "Tailwind Dark",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "tailwind-light",
     "label": "Tailwind Light",
-    "mode": "light"
+    "mode": "light",
+    "tags": ["true-colors"]
   },
   {
-    "id": "tango-adapted",
-    "label": "Tango Adapted",
-    "mode": "light"
+    "id": "tamil-kolam-dark",
+    "label": "Tamil Kolam (Dark)",
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
-    "id": "tango-half-adapted",
-    "label": "Tango Half Adapted",
-    "mode": "light"
+    "id": "tamil-olai-light",
+    "label": "Tamil Olai (Light)",
+    "mode": "light",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "tanaka-electric-dress",
+    "label": "Tanaka — Electric Dress",
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "tanaka-gate-of-hell",
+    "label": "Tanaka — Gate of Hell",
+    "mode": "dark",
+    "tags": ["high-contrast"]
+  },
+  {
+    "id": "tanaka-late-clarity",
+    "label": "Tanaka — Late Clarity",
+    "mode": "light",
+    "tags": ["soft", "true-colors"]
+  },
+  {
+    "id": "tanaka-red-and-black",
+    "label": "Tanaka — Red and Black",
+    "mode": "light",
+    "tags": ["soft"]
+  },
+  {
+    "id": "tanaka-thanks-sam",
+    "label": "Tanaka — Thanks Sam",
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "tanaka-the-void",
+    "label": "Tanaka — The Void",
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "tank",
+    "label": "Tank",
+    "mode": "dark",
+    "tags": ["high-contrast"]
   },
   {
     "id": "tearout",
     "label": "Tearout",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": []
   },
   {
     "id": "teerb",
     "label": "Teerb",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": []
   },
   {
     "id": "terafox",
     "label": "Terafox",
-    "mode": "dark"
-  },
-  {
-    "id": "terminal-basic",
-    "label": "Terminal Basic",
-    "mode": "light"
+    "mode": "dark",
+    "tags": []
   },
   {
     "id": "terminal-basic-dark",
     "label": "Terminal Basic Dark",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": []
   },
   {
     "id": "terminal-green-1999",
     "label": "Terminal Green 1999",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast"]
+  },
+  {
+    "id": "termius-dark",
+    "label": "Termius Dark",
+    "mode": "dark",
+    "tags": ["true-colors"]
+  },
+  {
+    "id": "terracotta-radio",
+    "label": "Terracotta Radio",
+    "mode": "light",
+    "tags": ["true-colors"]
+  },
+  {
+    "id": "thankful-twilight",
+    "label": "Thankful Twilight",
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "thayer-bright",
     "label": "Thayer Bright",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["true-colors"]
+  },
+  {
+    "id": "the-adventures-of-gulliver",
+    "label": "The Adventures of Gulliver",
+    "mode": "dark",
+    "tags": ["true-colors"]
+  },
+  {
+    "id": "the-construct",
+    "label": "The Construct",
+    "mode": "light",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "the-fog",
     "label": "The Fog",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["true-colors"]
+  },
+  {
+    "id": "the-great-road",
+    "label": "The Great Road",
+    "mode": "light",
+    "tags": []
+  },
+  {
+    "id": "the-hillbilly-bears",
+    "label": "The Hillbilly Bears",
+    "mode": "dark",
+    "tags": ["true-colors"]
   },
   {
     "id": "the-hulk",
     "label": "The Hulk",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["soft"]
+  },
+  {
+    "id": "the-matrix",
+    "label": "The Matrix",
+    "mode": "dark",
+    "tags": ["high-contrast"]
+  },
+  {
+    "id": "the-new-adventures-of-huckleberry-finn",
+    "label": "The New Adventures of Huckleberry Finn",
+    "mode": "light",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "the-oracle",
+    "label": "The Oracle",
+    "mode": "light",
+    "tags": ["true-colors"]
+  },
+  {
+    "id": "the-three-musketeers",
+    "label": "The Three Musketeers",
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "the-waterfront",
+    "label": "The Waterfront",
+    "mode": "dark",
+    "tags": ["high-contrast"]
   },
   {
     "id": "thermal-receipt",
     "label": "Thermal Receipt",
-    "mode": "light"
+    "mode": "light",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "thirteen",
     "label": "Thirteen",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast"]
+  },
+  {
+    "id": "this-one-goes-to-11",
+    "label": "This One Goes to 11",
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "tideglass",
+    "label": "Tideglass",
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "tinacious-design-dark",
     "label": "Tinacious Design Dark",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "tinacious-design-light",
     "label": "Tinacious Design Light",
-    "mode": "light"
+    "mode": "light",
+    "tags": ["soft", "true-colors"]
+  },
+  {
+    "id": "tinsel-town",
+    "label": "Tinsel Town",
+    "mode": "dark",
+    "tags": []
   },
   {
     "id": "token-dark",
     "label": "Token Dark",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "token-light",
     "label": "Token Light",
-    "mode": "light"
+    "mode": "light",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "tokyonight",
     "label": "TokyoNight",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "tokyonight-day",
     "label": "TokyoNight Day",
-    "mode": "light"
+    "mode": "light",
+    "tags": ["true-colors"]
   },
   {
     "id": "tokyonight-moon",
     "label": "TokyoNight Moon",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "tokyonight-night",
     "label": "TokyoNight Night",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "tokyonight-storm",
     "label": "TokyoNight Storm",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["true-colors"]
   },
   {
     "id": "tomorrow",
     "label": "Tomorrow",
-    "mode": "light"
+    "mode": "light",
+    "tags": ["soft", "true-colors"]
   },
   {
     "id": "tomorrow-night",
     "label": "Tomorrow Night",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["true-colors"]
   },
   {
     "id": "tomorrow-night-blue",
     "label": "Tomorrow Night Blue",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "tomorrow-night-bright",
     "label": "Tomorrow Night Bright",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "tomorrow-night-burns",
     "label": "Tomorrow Night Burns",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["soft"]
   },
   {
     "id": "tomorrow-night-eighties",
     "label": "Tomorrow Night Eighties",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["true-colors"]
+  },
+  {
+    "id": "towering-pines",
+    "label": "Towering Pines",
+    "mode": "dark",
+    "tags": []
   },
   {
     "id": "toy-chest",
     "label": "Toy Chest",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["soft", "true-colors"]
+  },
+  {
+    "id": "tra-la-la",
+    "label": "Tra La La",
+    "mode": "light",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "traffic",
     "label": "traffic",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["soft"]
   },
   {
     "id": "trapped-in-amber",
     "label": "Trapped in Amber",
-    "mode": "dark"
-  },
-  {
-    "id": "treehouse",
-    "label": "Treehouse",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": []
   },
   {
     "id": "trick-or-treat",
     "label": "Trick or Treat",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "trinity",
+    "label": "Trinity",
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "tumbling-stones",
     "label": "Tumbling Stones",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast"]
+  },
+  {
+    "id": "turkey-trot",
+    "label": "Turkey Trot",
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "turquoise-trail",
     "label": "Turquoise Trail",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": []
   },
   {
     "id": "twilight",
     "label": "Twilight",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["soft"]
+  },
+  {
+    "id": "u-s-air-force",
+    "label": "U.S. Air Force",
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "u-s-army",
+    "label": "U.S. Army",
+    "mode": "dark",
+    "tags": []
+  },
+  {
+    "id": "u-s-coast-guard",
+    "label": "U.S. Coast Guard",
+    "mode": "light",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "u-s-marine-corps",
+    "label": "U.S. Marine Corps",
+    "mode": "dark",
+    "tags": []
+  },
+  {
+    "id": "u-s-navy",
+    "label": "U.S. Navy",
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "u-s-space-force",
+    "label": "U.S. Space Force",
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "ubuntu",
     "label": "Ubuntu",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["true-colors"]
+  },
+  {
+    "id": "ujamaa-market",
+    "label": "Ujamaa Market",
+    "mode": "light",
+    "tags": ["true-colors"]
+  },
+  {
+    "id": "ujima-workshop",
+    "label": "Ujima Workshop",
+    "mode": "dark",
+    "tags": ["mono"]
   },
   {
     "id": "ultra-dark",
     "label": "Ultra Dark",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "ultra-violent",
     "label": "Ultra Violent",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["true-colors"]
+  },
+  {
+    "id": "umoja-afterglow",
+    "label": "Umoja Afterglow",
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "unalive-em-all",
     "label": "Unalive 'Em All",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "undead",
     "label": "Undead",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": []
   },
   {
     "id": "under-the-sea",
     "label": "Under The Sea",
-    "mode": "dark"
-  },
-  {
-    "id": "unikitty",
-    "label": "Unikitty",
-    "mode": "light"
+    "mode": "dark",
+    "tags": []
   },
   {
     "id": "urban",
     "label": "urban",
-    "mode": "dark"
-  },
-  {
-    "id": "urple",
-    "label": "Urple",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["soft"]
   },
   {
     "id": "vacuum-tube",
     "label": "Vacuum Tube",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "vague",
     "label": "Vague",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast"]
   },
   {
     "id": "vaporwave-sunset",
     "label": "Vaporwave Sunset",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast"]
   },
   {
     "id": "vaughn",
     "label": "Vaughn",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["soft", "true-colors"]
   },
   {
     "id": "velvet-court",
     "label": "Velvet Court",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast"]
+  },
+  {
+    "id": "velvet-noel",
+    "label": "Velvet Noel",
+    "mode": "dark",
+    "tags": ["true-colors"]
+  },
+  {
+    "id": "velvet-slate",
+    "label": "Velvet Slate",
+    "mode": "dark",
+    "tags": ["high-contrast"]
+  },
+  {
+    "id": "velvet-undertow",
+    "label": "Velvet Undertow",
+    "mode": "dark",
+    "tags": ["true-colors"]
   },
   {
     "id": "vercel",
     "label": "Vercel",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "vercel-light",
+    "label": "Vercel Light",
+    "mode": "light",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "verdigris",
     "label": "Verdigris",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast"]
   },
   {
     "id": "vesper",
     "label": "Vesper",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast"]
   },
   {
     "id": "vibrant-ink",
     "label": "Vibrant Ink",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["soft", "true-colors"]
   },
   {
     "id": "vimbones",
     "label": "Vimbones",
-    "mode": "light"
-  },
-  {
-    "id": "violet-dark",
-    "label": "Violet Dark",
-    "mode": "dark"
+    "mode": "light",
+    "tags": []
   },
   {
     "id": "violet-light",
     "label": "Violet Light",
-    "mode": "light"
+    "mode": "light",
+    "tags": ["true-colors"]
   },
   {
     "id": "violite",
     "label": "Violite",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast"]
+  },
+  {
+    "id": "wake-up-bell",
+    "label": "Wake Up Bell",
+    "mode": "light",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "warm-burnout-dark",
     "label": "Warm Burnout Dark",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["true-colors"]
   },
   {
     "id": "warm-burnout-light",
     "label": "Warm Burnout Light",
-    "mode": "light"
+    "mode": "light",
+    "tags": ["true-colors"]
   },
   {
     "id": "warm-neon",
     "label": "Warm Neon",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["soft", "true-colors"]
+  },
+  {
+    "id": "wasteland-terminal",
+    "label": "Wasteland Terminal",
+    "mode": "dark",
+    "tags": ["high-contrast"]
   },
   {
     "id": "wez",
     "label": "Wez",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["true-colors"]
+  },
+  {
+    "id": "whimsy",
+    "label": "Whimsy",
+    "mode": "dark",
+    "tags": ["true-colors"]
   },
   {
     "id": "white-sands",
     "label": "White Sands",
-    "mode": "light"
+    "mode": "light",
+    "tags": ["true-colors"]
+  },
+  {
+    "id": "wild-charm-dark",
+    "label": "Wild Charm Dark",
+    "mode": "dark",
+    "tags": ["true-colors"]
+  },
+  {
+    "id": "wild-charm-light",
+    "label": "Wild Charm Light",
+    "mode": "light",
+    "tags": ["true-colors"]
   },
   {
     "id": "wild-cherry",
     "label": "Wild Cherry",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": []
   },
   {
     "id": "willow-grove",
     "label": "Willow Grove",
-    "mode": "light"
+    "mode": "light",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "wilmersdorf",
     "label": "Wilmersdorf",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": []
+  },
+  {
+    "id": "wishbone",
+    "label": "Wishbone",
+    "mode": "light",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "wisteria-waltz",
+    "label": "Wisteria Waltz",
+    "mode": "light",
+    "tags": ["true-colors"]
   },
   {
     "id": "witches-brew",
     "label": "Witches' Brew",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "witching-hour",
     "label": "Witching Hour",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "wix-rika-haramara-dark",
+    "label": "Wixárika Haramara (Dark)",
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "wix-rika-wirikuta-light",
+    "label": "Wixárika Wirikuta (Light)",
+    "mode": "light",
+    "tags": ["true-colors"]
   },
   {
     "id": "wombat",
     "label": "Wombat",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "wryan",
     "label": "Wryan",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["soft"]
+  },
+  {
+    "id": "wuxing-day",
+    "label": "Wuxing Day",
+    "mode": "light",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "wuxing-night",
+    "label": "Wuxing Night",
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "x",
     "label": "X",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast"]
   },
   {
     "id": "x-berlin",
     "label": "X Berlin",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast", "mono"]
   },
   {
     "id": "x-bogota",
     "label": "X Bogota",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast"]
   },
   {
     "id": "x-helsinki",
     "label": "X Helsinki",
-    "mode": "light"
+    "mode": "light",
+    "tags": []
   },
   {
     "id": "x-lahabana",
     "label": "X Lahabana",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast"]
   },
   {
     "id": "x-london",
     "label": "X London",
-    "mode": "light"
+    "mode": "light",
+    "tags": ["mono"]
   },
   {
     "id": "x-madrid",
     "label": "X Madrid",
-    "mode": "light"
+    "mode": "light",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "x-miami",
     "label": "X Miami",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast"]
   },
   {
     "id": "x-oslo",
     "label": "X Oslo",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["true-colors"]
   },
   {
     "id": "x-paris",
     "label": "X Paris",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast"]
   },
   {
     "id": "x-praha",
     "label": "X Praha",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast"]
   },
   {
     "id": "x-tokio",
     "label": "X Tokio",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast"]
   },
   {
     "id": "xcode-dark",
     "label": "Xcode Dark",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast"]
   },
   {
     "id": "xcode-dark-hc",
     "label": "Xcode Dark hc",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast"]
   },
   {
     "id": "xcode-light",
     "label": "Xcode Light",
-    "mode": "light"
+    "mode": "light",
+    "tags": ["high-contrast"]
   },
   {
     "id": "xcode-light-hc",
     "label": "Xcode Light hc",
-    "mode": "light"
+    "mode": "light",
+    "tags": ["high-contrast"]
   },
   {
     "id": "xcode-wwdc",
     "label": "Xcode WWDC",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["soft", "true-colors"]
   },
   {
     "id": "y2k-chrome",
     "label": "Y2K Chrome",
-    "mode": "light"
+    "mode": "light",
+    "tags": []
   },
   {
     "id": "yngwie-s-strat",
     "label": "Yngwie's Strat",
-    "mode": "light"
+    "mode": "light",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "yol-u-galawu-dark",
+    "label": "Yolŋu Galawu (Dark)",
+    "mode": "dark",
+    "tags": ["true-colors"]
+  },
+  {
+    "id": "yol-u-gapa-light",
+    "label": "Yolŋu Gapaṉ (Light)",
+    "mode": "light",
+    "tags": ["true-colors"]
+  },
+  {
+    "id": "yule-log-on",
+    "label": "Yule Log On",
+    "mode": "dark",
+    "tags": ["high-contrast"]
   },
   {
     "id": "zacess-cream",
     "label": "Zacess Cream",
-    "mode": "light"
+    "mode": "light",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "zacess-dark",
     "label": "Zacess Dark",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "zacess-deep-contrast-dark",
+    "label": "Zacess Deep Contrast Dark",
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "zacess-deep-contrast-light",
+    "label": "Zacess Deep Contrast Light",
+    "mode": "light",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "zacess-high-contrast-dark",
+    "label": "Zacess High Contrast Dark",
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "zacess-high-contrast-light",
+    "label": "Zacess High Contrast Light",
+    "mode": "light",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "zacess-light",
     "label": "Zacess Light",
-    "mode": "light"
+    "mode": "light",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "zacess-warm-dark",
+    "label": "Zacess Warm Dark",
+    "mode": "dark",
+    "tags": ["high-contrast"]
+  },
+  {
+    "id": "zacess-warm-light",
+    "label": "Zacess Warm Light",
+    "mode": "light",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "zacess-yellow-on-black",
     "label": "Zacess Yellow on Black",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "zalipie-sadza-dark",
+    "label": "Zalipie Sadza (Dark)",
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "zalipie-wapno-light",
+    "label": "Zalipie Wapno (Light)",
+    "mode": "light",
+    "tags": ["high-contrast", "true-colors"]
   },
   {
     "id": "zenbones",
     "label": "Zenbones",
-    "mode": "light"
+    "mode": "light",
+    "tags": []
   },
   {
     "id": "zenbones-dark",
     "label": "Zenbones Dark",
-    "mode": "dark"
-  },
-  {
-    "id": "zenbones-light",
-    "label": "Zenbones Light",
-    "mode": "light"
+    "mode": "dark",
+    "tags": []
   },
   {
     "id": "zenburn",
     "label": "Zenburn",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": ["soft"]
   },
   {
     "id": "zenburned",
     "label": "Zenburned",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": []
   },
   {
     "id": "zenwritten-dark",
     "label": "Zenwritten Dark",
-    "mode": "dark"
+    "mode": "dark",
+    "tags": []
   },
   {
     "id": "zenwritten-light",
     "label": "Zenwritten Light",
-    "mode": "light"
+    "mode": "light",
+    "tags": []
+  },
+  {
+    "id": "z-otnica-aksamit-dark",
+    "label": "Złotnica Aksamit (Dark)",
+    "mode": "dark",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "z-otnica-p-tno-light",
+    "label": "Złotnica Płótno (Light)",
+    "mode": "light",
+    "tags": ["high-contrast", "true-colors"]
+  },
+  {
+    "id": "zoomie",
+    "label": "Zoomie",
+    "mode": "dark",
+    "tags": ["true-colors"]
   }
 ]

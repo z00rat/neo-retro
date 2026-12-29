@@ -1984,9 +1984,9 @@
         "background-pattern",
         "badge",
         "button",
-        "button-group",
         "dialog",
-        "input-group"
+        "input-group",
+        "toggle-group"
       ],
       "devDependencies": [
         "mode-watcher"

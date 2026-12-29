@@ -3,7 +3,8 @@ import { mode, setMode, setTheme } from 'mode-watcher';
 import { FavoriteThemes } from './favorite-themes.ts';
 import themesData from './themes.json';
 
-export type ThemeOption = { id: string; label: string; mode: 'light' | 'dark' };
+export type ThemeTag = 'high-contrast' | 'soft' | 'true-colors' | 'mono';
+export type ThemeOption = { id: string; label: string; mode: 'light' | 'dark'; tags: ThemeTag[] };
 
 export const Themes: ThemeOption[] = themesData as ThemeOption[];
 

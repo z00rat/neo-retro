@@ -7,4 +7,10 @@ export const FavoriteThemes: string[] = [
   'sequoia-monochrome-dark',
   'x',
   'hax0r-gr33n',
+  'catppuccin-latte',
+  'modus-operandi',
+  'sequoia-monochrome-light',
+  'gruvbox-dark',
+  'gruvbox-light',
+  'seedflip-abyss',
 ];

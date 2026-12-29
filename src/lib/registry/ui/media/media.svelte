@@ -534,8 +534,8 @@
   {...rest}
 >
   <svelte:element this={mediaTag} bind:this={playerEl} class="block w-full">
-    <media-container class="bg-black text-white relative block w-full overflow-hidden">
-      <header class="neoretro-border-b gap-2 bg-black p-4 font-bold text-white flex w-full items-center">
+    <media-container class="bg-black text-on-black relative block w-full overflow-hidden">
+      <header class="neoretro-border-b gap-2 bg-black p-4 font-bold text-on-black flex w-full items-center">
         <span class="min-w-0 text-lg truncate">{title ?? ''}</span>
         {#if live}<span class="rounded neoretro-border bg-red px-2 py-1 text-xs font-bold text-on-red uppercase">
             Live
@@ -622,7 +622,7 @@
                 ></div>{/each}
             </div>
           {:else}
-            <p class="text-sm font-bold text-white">Loading audio adapter…</p>
+            <p class="text-sm font-bold text-on-black">Loading audio adapter…</p>
           {/if}
         </div>
       {:else}
@@ -667,7 +667,7 @@
               <Play class="size-5" /> Load video
             </button>
           {:else}
-            <p class="text-sm font-bold text-white">Loading video adapter…</p>
+            <p class="text-sm font-bold text-on-black">Loading video adapter…</p>
           {/if}
         </div>
       {/if}
@@ -711,7 +711,7 @@
         </div>
       {/if}
 
-      <footer class="neoretro-border-t gap-2 bg-black px-4 py-3 text-white flex w-full flex-col">
+      <footer class="neoretro-border-t gap-2 bg-black px-4 py-3 text-on-black flex w-full flex-col">
         {#if viewType === 'video' && !live && loaded}
           <media-time-slider
             class="group mx-0 py-2 relative flex w-full cursor-pointer touch-none items-center outline-none select-none"
@@ -942,7 +942,7 @@
             {/if}
           </div>
         </div>
-        {#if actionError}<p class="text-sm font-bold text-yellow" role="status">{actionError}</p>{/if}
+        {#if actionError}<p class="text-sm font-bold text-on-black" role="status">{actionError}</p>{/if}
       </footer>
     </media-container>
   </svelte:element>

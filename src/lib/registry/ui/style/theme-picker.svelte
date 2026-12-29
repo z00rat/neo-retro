@@ -2,15 +2,15 @@
   import PaintbrushIcon from '@lucide/svelte/icons/paintbrush';
   import SearchIcon from '@lucide/svelte/icons/search';
   import { Badge } from '#lib/registry/ui/badge/index.js';
-  import * as ButtonGroup from '#lib/registry/ui/button-group/index.js';
   import { Button } from '#lib/registry/ui/button/index.js';
   import * as Dialog from '#lib/registry/ui/dialog/index.js';
   import * as InputGroup from '#lib/registry/ui/input-group/index.js';
+  import * as ToggleGroup from '#lib/registry/ui/toggle-group/index.js';
   import type { Color } from '#lib/utils.ts';
   import { theme } from 'mode-watcher';
 
   import { FavoriteThemes } from './favorite-themes.ts';
-  import { applyTheme, resetToDefaultTheme, Themes } from './themes.ts';
+  import { applyTheme, resetToDefaultTheme, Themes, type ThemeTag } from './themes.ts';
 
   let {
     class: className = '',
@@ -21,12 +21,19 @@
   } = $props();
   let searchQuery = $state('');
   let modeFilter = $state<'all' | 'light' | 'dark'>('all');
+  let tagFilter = $state<ThemeTag | ''>('');
   let query = $derived(searchQuery.trim().toLowerCase());
 
   const modeOptions = [
     { value: 'all', label: 'All' },
     { value: 'dark', label: 'Dark' },
     { value: 'light', label: 'Light' },
+  ] as const;
+  const tagOptions = [
+    { value: 'high-contrast', label: 'High contrast' },
+    { value: 'soft', label: 'Soft' },
+    { value: 'true-colors', label: 'True colors' },
+    { value: 'mono', label: 'Mono' },
   ] as const;
   const favoriteIndex = new Map(FavoriteThemes.map((id, index) => [id, index]));
   function fuzzyScore(value: string, query: string): number | null {
@@ -49,7 +56,9 @@
   }
 
   let scoredThemes = $derived(
-    Themes.filter((item) => modeFilter === 'all' || item.mode === modeFilter).flatMap((item) => {
+    Themes.filter(
+      (item) => (modeFilter === 'all' || item.mode === modeFilter) && (!tagFilter || item.tags.includes(tagFilter)),
+    ).flatMap((item) => {
       const score = Math.max(
         fuzzyScore(item.label.toLowerCase(), query) ?? -Infinity,
         fuzzyScore(item.id, query) ?? -Infinity,
@@ -96,8 +105,8 @@
       </Dialog.Description>
     </Dialog.Header>
 
-    <div class="mt-4 gap-2 relative z-10 flex flex-wrap items-center">
-      <InputGroup.Root class="min-w-56 flex-1">
+    <div class="mt-4 relative z-10">
+      <InputGroup.Root class="w-full">
         <InputGroup.Text><SearchIcon class="mx-4 size-4" /></InputGroup.Text>
         <InputGroup.Input
           type="text"
@@ -108,18 +117,25 @@
           }}
         />
       </InputGroup.Root>
-      <ButtonGroup.Root aria-label="Filter by theme mode">
+    </div>
+
+    <div class="mt-3 gap-3 relative z-10 flex flex-wrap items-center">
+      <ToggleGroup.Root
+        type="single"
+        color="blue"
+        size="sm"
+        aria-label="Filter by theme mode"
+        bind:value={() => modeFilter, (value) => (modeFilter = (value || 'all') as typeof modeFilter)}
+      >
         {#each modeOptions as option (option.value)}
-          <Button
-            size="sm"
-            color={modeFilter === option.value ? 'blue' : 'white'}
-            aria-pressed={modeFilter === option.value}
-            onclick={() => (modeFilter = option.value)}
-          >
-            {option.label}
-          </Button>
+          <ToggleGroup.Item value={option.value}>{option.label}</ToggleGroup.Item>
         {/each}
-      </ButtonGroup.Root>
+      </ToggleGroup.Root>
+      <ToggleGroup.Root type="single" color="blue" size="sm" aria-label="Filter by theme style" bind:value={tagFilter}>
+        {#each tagOptions as option (option.value)}
+          <ToggleGroup.Item value={option.value}>{option.label}</ToggleGroup.Item>
+        {/each}
+      </ToggleGroup.Root>
       <Button color="magenta" size="sm" onclick={shuffleTheme}>Shuffle</Button>
     </div>
 
