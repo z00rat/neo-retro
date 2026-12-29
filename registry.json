@@ -1984,8 +1984,10 @@
         "background-pattern",
         "badge",
         "button",
+        "card",
         "dialog",
         "input-group",
+        "slider",
         "toggle-group"
       ],
       "devDependencies": [
@@ -2010,6 +2012,10 @@
         },
         {
           "path": "src/lib/registry/ui/style/theme-init.svelte",
+          "type": "registry:file"
+        },
+        {
+          "path": "src/lib/registry/ui/style/theme-preview.svelte",
           "type": "registry:file"
         },
         {

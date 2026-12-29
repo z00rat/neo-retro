@@ -1,16 +1,19 @@
 <script lang="ts">
   import PaintbrushIcon from '@lucide/svelte/icons/paintbrush';
   import SearchIcon from '@lucide/svelte/icons/search';
-  import { Badge } from '#lib/registry/ui/badge/index.js';
+  import ShuffleIcon from '@lucide/svelte/icons/shuffle';
+  import StarIcon from '@lucide/svelte/icons/star';
   import { Button } from '#lib/registry/ui/button/index.js';
   import * as Dialog from '#lib/registry/ui/dialog/index.js';
   import * as InputGroup from '#lib/registry/ui/input-group/index.js';
   import * as ToggleGroup from '#lib/registry/ui/toggle-group/index.js';
   import type { Color } from '#lib/utils.ts';
   import { theme } from 'mode-watcher';
+  import { onMount } from 'svelte';
 
   import { FavoriteThemes } from './favorite-themes.ts';
-  import { applyTheme, resetToDefaultTheme, Themes, type ThemeTag } from './themes.ts';
+  import ThemePreview from './theme-preview.svelte';
+  import { applyTheme, resetToDefaultTheme, themeMap, Themes, type ThemeOption, type ThemeTag } from './themes.ts';
 
   let {
     class: className = '',
@@ -21,7 +24,7 @@
   } = $props();
   let searchQuery = $state('');
   let modeFilter = $state<'all' | 'light' | 'dark'>('all');
-  let tagFilter = $state<ThemeTag | ''>('');
+  let tagFilter = $state<ThemeTag | 'all'>('all');
   let query = $derived(searchQuery.trim().toLowerCase());
 
   const modeOptions = [
@@ -30,12 +33,36 @@
     { value: 'light', label: 'Light' },
   ] as const;
   const tagOptions = [
+    { value: 'all', label: 'All' },
     { value: 'high-contrast', label: 'High contrast' },
     { value: 'soft', label: 'Soft' },
     { value: 'true-colors', label: 'True colors' },
     { value: 'mono', label: 'Mono' },
   ] as const;
-  const favoriteIndex = new Map(FavoriteThemes.map((id, index) => [id, index]));
+  const dots = ['red', 'yellow', 'green', 'cyan', 'blue', 'magenta'];
+  const storageKey = 'neoretro-favorite-themes';
+  // Starts as the built-in list; a user's own stars replace it.
+  let favorites = $state<string[]>([...FavoriteThemes]);
+  let highlightedId = $state<string | null>(null);
+  let list = $state<HTMLDivElement | null>(null);
+
+  onMount(() => {
+    try {
+      const saved: unknown = JSON.parse(localStorage.getItem(storageKey) ?? 'null');
+      if (Array.isArray(saved)) favorites = saved.filter((id) => typeof id === 'string');
+    } catch {
+      // Unreadable or blocked storage: keep the built-in favourites.
+    }
+  });
+
+  function toggleFavorite(id: string) {
+    favorites = favorites.includes(id) ? favorites.filter((favorite) => favorite !== id) : [...favorites, id];
+    try {
+      localStorage.setItem(storageKey, JSON.stringify(favorites));
+    } catch {
+      // Storage is full or blocked: the star still works until reload.
+    }
+  }
   function fuzzyScore(value: string, query: string): number | null {
     let score = 0;
     let nextIndex = 0;
@@ -57,7 +84,8 @@
 
   let scoredThemes = $derived(
     Themes.filter(
-      (item) => (modeFilter === 'all' || item.mode === modeFilter) && (!tagFilter || item.tags.includes(tagFilter)),
+      (item) =>
+        (modeFilter === 'all' || item.mode === modeFilter) && (tagFilter === 'all' || item.tags.includes(tagFilter)),
     ).flatMap((item) => {
       const score = Math.max(
         fuzzyScore(item.label.toLowerCase(), query) ?? -Infinity,
@@ -66,23 +94,46 @@
       return Number.isFinite(score) ? [{ item, score }] : [];
     }),
   );
-  let visibleThemes = $derived(scoredThemes.map(({ item }) => item));
-  let paletteThemes = $derived(
-    scoredThemes
-      .toSorted((a, b) => {
-        const aFavorite = favoriteIndex.get(a.item.id);
-        const bFavorite = favoriteIndex.get(b.item.id);
-        if (aFavorite !== undefined && bFavorite !== undefined) return aFavorite - bFavorite;
-        if (aFavorite !== undefined) return -1;
-        if (bFavorite !== undefined) return 1;
-        return b.score - a.score || a.item.label.localeCompare(b.item.label);
-      })
-      .map(({ item }) => item),
+  let rankedThemes = $derived(
+    scoredThemes.toSorted((a, b) => b.score - a.score || a.item.label.localeCompare(b.item.label)),
+  );
+  let sections = $derived.by(() => {
+    const matches = new Map(rankedThemes.map(({ item }) => [item.id, item]));
+    const starred = favorites.flatMap((id) => matches.get(id) ?? []);
+    const others = rankedThemes.map(({ item }) => item).filter((item) => !favorites.includes(item.id));
+    return [
+      { title: 'Favourites', items: starred },
+      { title: 'All themes', items: others },
+    ].filter((section) => section.items.length > 0);
+  });
+  let orderedThemes = $derived(sections.flatMap((section) => section.items));
+  let previewTheme = $derived<ThemeOption>(
+    themeMap.get(highlightedId ?? theme.current ?? '') ?? orderedThemes[0] ?? Themes[0],
   );
 
+  function choose(id: string) {
+    highlightedId = null;
+    applyTheme(id);
+  }
+
+  function handleKeys(event: KeyboardEvent) {
+    const index = orderedThemes.findIndex((item) => item.id === previewTheme.id);
+    if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+      event.preventDefault();
+      const step = event.key === 'ArrowDown' ? 1 : -1;
+      const next = orderedThemes[Math.min(Math.max(index + step, 0), orderedThemes.length - 1)];
+      if (!next) return;
+      highlightedId = next.id;
+      list?.querySelector(`[data-row="${next.id}"]`)?.scrollIntoView({ block: 'nearest' });
+    } else if (event.key === 'Enter') {
+      const target = index === -1 ? orderedThemes[0] : orderedThemes[index];
+      if (target) choose(target.id);
+    }
+  }
+
   function shuffleTheme() {
-    const choices = visibleThemes.filter((item) => item.id !== theme.current);
-    if (choices.length) applyTheme(choices[Math.floor(Math.random() * choices.length)].id);
+    const choices = orderedThemes.filter((item) => item.id !== theme.current);
+    if (choices.length) choose(choices[Math.floor(Math.random() * choices.length)].id);
   }
 </script>
 
@@ -95,82 +146,118 @@
       </Button>
     {/snippet}
   </Dialog.Trigger>
-  <Dialog.Content color={backgroundColor} class="sm:max-w-4xl @container">
+  <Dialog.Content
+    color={backgroundColor}
+    class="gap-3 p-4 sm:max-w-4xl sm:p-6 max-sm:h-dvh max-sm:max-w-full max-sm:rounded-none flex flex-col"
+  >
     <Dialog.Header class="relative z-10">
       <Dialog.Title>Choose a theme</Dialog.Title>
-      <Dialog.Description class="gap-2 flex flex-wrap items-center">
-        <span>{paletteThemes.length} themes shown</span>
-        <span>Current:</span>
-        <Badge color="bright-black">{Themes.find((item) => item.id === theme.current)?.label ?? 'Unknown'}</Badge>
-      </Dialog.Description>
+      <Dialog.Description>{orderedThemes.length} themes shown</Dialog.Description>
     </Dialog.Header>
 
-    <div class="mt-4 relative z-10">
-      <InputGroup.Root class="w-full">
-        <InputGroup.Text><SearchIcon class="mx-4 size-4" /></InputGroup.Text>
-        <InputGroup.Input
-          type="text"
-          placeholder="Search themes..."
-          bind:value={searchQuery}
-          onkeydown={(event) => {
-            if (event.key === 'Enter' && paletteThemes.length > 0) applyTheme(paletteThemes[0].id);
-          }}
-        />
-      </InputGroup.Root>
-    </div>
+    <InputGroup.Root class="relative z-10 w-full shrink-0">
+      <InputGroup.Text><SearchIcon class="mx-4 size-4" /></InputGroup.Text>
+      <InputGroup.Input
+        type="text"
+        placeholder="Search themes..."
+        aria-label="Search themes"
+        bind:value={searchQuery}
+        oninput={() => (highlightedId = null)}
+        onkeydown={handleKeys}
+      />
+    </InputGroup.Root>
 
-    <div class="mt-3 gap-3 relative z-10 flex flex-wrap items-center">
-      <ToggleGroup.Root
-        type="single"
-        color="blue"
-        size="sm"
-        aria-label="Filter by theme mode"
-        bind:value={() => modeFilter, (value) => (modeFilter = (value || 'all') as typeof modeFilter)}
-      >
-        {#each modeOptions as option (option.value)}
-          <ToggleGroup.Item value={option.value}>{option.label}</ToggleGroup.Item>
-        {/each}
-      </ToggleGroup.Root>
-      <ToggleGroup.Root type="single" color="blue" size="sm" aria-label="Filter by theme style" bind:value={tagFilter}>
-        {#each tagOptions as option (option.value)}
-          <ToggleGroup.Item value={option.value}>{option.label}</ToggleGroup.Item>
-        {/each}
-      </ToggleGroup.Root>
-      <Button color="magenta" size="sm" onclick={shuffleTheme}>Shuffle</Button>
-    </div>
-
-    <div class="mt-4 p-1 relative z-10 max-h-[min(52vh,420px)] overflow-y-auto">
-      {#if paletteThemes.length === 0}
-        <p class="py-8 text-sm text-center">No matching themes found.</p>
-      {:else}
-        <div class="gap-2 @sm:grid-cols-3 @md:grid-cols-4 @lg:grid-cols-5 grid grid-cols-2">
-          {#each paletteThemes as item (item.id)}
-            <button
-              data-theme={item.id}
-              aria-label={`Apply ${item.label} theme`}
-              title={`${item.label} · ${item.mode}`}
-              class={`neoretro-border neoretro-shadow neoretro-focus rounded p-2 text-left ${item.id === theme.current ? 'ring-foreground ring-2' : ''}`}
-              style="background-color:var(--primary-background);color:var(--primary-foreground);"
-              onclick={() => applyTheme(item.id)}
-            >
-              <span class="text-xs font-bold block truncate">{item.label}</span>
-              <span class="mt-2 h-5 rounded flex overflow-hidden">
-                {#each ['--black', '--red', '--green', '--yellow', '--blue', '--magenta', '--cyan', '--white'] as color (color)}
-                  <span class="min-w-0 flex-1" style={`background-color:var(${color});`}></span>
-                {/each}
-              </span>
-            </button>
+    <!-- One row that swipes sideways on narrow screens; the padding keeps shadows from being clipped. -->
+    <div class="relative z-10 shrink-0 overflow-x-auto">
+      <div class="gap-3 p-1 md:flex-wrap md:w-auto flex w-max max-w-none items-center">
+        <ToggleGroup.Root
+          type="single"
+          color="blue"
+          size="sm"
+          aria-label="Filter by theme mode"
+          bind:value={() => modeFilter, (value) => (modeFilter = (value || 'all') as typeof modeFilter)}
+        >
+          {#each modeOptions as option (option.value)}
+            <ToggleGroup.Item value={option.value}>{option.label}</ToggleGroup.Item>
           {/each}
-        </div>
-      {/if}
+        </ToggleGroup.Root>
+        <ToggleGroup.Root
+          type="single"
+          color="blue"
+          size="sm"
+          aria-label="Filter by theme style"
+          bind:value={() => tagFilter, (value) => (tagFilter = (value || 'all') as typeof tagFilter)}
+        >
+          {#each tagOptions as option (option.value)}
+            <ToggleGroup.Item value={option.value}>{option.label}</ToggleGroup.Item>
+          {/each}
+        </ToggleGroup.Root>
+        <Button color="magenta" size="sm" onclick={shuffleTheme} aria-label="Shuffle theme">
+          <ShuffleIcon />
+          <span class="sm:inline hidden">Shuffle</span>
+        </Button>
+      </div>
     </div>
 
-    <Dialog.Footer class="relative z-10" showCloseButton closeColor="red">
+    <div class="gap-3 min-h-0 md:flex-none md:flex-row md:h-[min(52vh,420px)] relative z-10 flex flex-1 flex-col">
+      <div class="md:order-2 md:flex-1 md:min-w-0 md:overflow-y-auto shrink-0">
+        <ThemePreview item={previewTheme} />
+      </div>
+
+      <div bind:this={list} class="min-h-0 p-1 md:w-72 md:flex-none flex-1 overflow-y-auto">
+        {#if orderedThemes.length === 0}
+          <p class="py-8 text-sm text-center">No matching themes found.</p>
+        {/if}
+        {#each sections as section (section.title)}
+          <p class="py-1 text-xs font-black uppercase">{section.title}</p>
+          <ul class="gap-2 pb-2 flex flex-col">
+            {#each section.items as item (item.id)}
+              <li
+                data-row={item.id}
+                data-theme={item.id}
+                class={`neoretro-border rounded flex shrink-0 items-center [contain-intrinsic-size:auto_48px] [content-visibility:auto] ${item.id === previewTheme.id ? 'ring-foreground ring-2' : ''}`}
+                style="background-color:var(--primary-background);color:var(--primary-foreground);"
+              >
+                <button
+                  type="button"
+                  aria-label={`Apply ${item.label} theme`}
+                  aria-current={item.id === theme.current ? 'true' : undefined}
+                  class="neoretro-focus min-h-11 min-w-0 gap-2 px-2 flex flex-1 items-center justify-between text-left"
+                  onpointerenter={(event) => {
+                    if (event.pointerType === 'mouse') highlightedId = item.id;
+                  }}
+                  onclick={() => choose(item.id)}
+                  onkeydown={(event) => {
+                    if (event.key !== 'Enter') handleKeys(event);
+                  }}
+                >
+                  <span class="text-sm font-bold truncate">{item.label}</span>
+                  <span class="gap-1 flex shrink-0">
+                    {#each dots as color (color)}
+                      <span class="size-2.5 rounded-full" style={`background-color:var(--${color});`}></span>
+                    {/each}
+                  </span>
+                </button>
+                <button
+                  type="button"
+                  aria-label={`Favourite ${item.label}`}
+                  aria-pressed={favorites.includes(item.id)}
+                  class="neoretro-focus size-11 flex shrink-0 items-center justify-center"
+                  onclick={() => toggleFavorite(item.id)}
+                >
+                  <StarIcon class={`size-4 ${favorites.includes(item.id) ? 'fill-current' : ''}`} />
+                </button>
+              </li>
+            {/each}
+          </ul>
+        {/each}
+      </div>
+    </div>
+
+    <Dialog.Footer class="relative z-10 flex-row justify-end" showCloseButton closeColor="red">
       <Dialog.Close>
         {#snippet child({ props })}
-          <Button {...props} color="magenta" class="sm:w-auto w-full" onclick={() => resetToDefaultTheme()}>
-            Reset
-          </Button>
+          <Button {...props} color="magenta" onclick={() => resetToDefaultTheme()}>Reset</Button>
         {/snippet}
       </Dialog.Close>
     </Dialog.Footer>
