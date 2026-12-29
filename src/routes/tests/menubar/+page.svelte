@@ -1,9 +1,9 @@
 <script lang="ts">
   import * as Menubar from '#lib/registry/ui/menubar/index.js';
 
-  let showToolbar = false;
-  let showFullUrls = true;
-  let panel = 'top';
+  let showToolbar = $state(false);
+  let showFullUrls = $state(true);
+  let panel = $state('top');
 
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const colors: any[] = [

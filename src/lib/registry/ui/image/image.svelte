@@ -11,6 +11,7 @@
   import * as DropdownMenu from '#lib/registry/ui/dropdown-menu/index.js';
   import { cn, type Color, type WithElementRef } from '#lib/utils.ts';
   import type { Snippet } from 'svelte';
+  import type { Attachment } from 'svelte/attachments';
   import type { HTMLAttributes } from 'svelte/elements';
   import { MediaQuery, SvelteSet } from 'svelte/reactivity';
   import { fly } from 'svelte/transition';
@@ -119,63 +120,64 @@
   let panzoomApi: PanZoomAPI | undefined = $state();
   let currentScale = $state(1);
 
-  function swipe(
-    node: HTMLElement,
-    params: { onSwipeLeft: () => void; onSwipeRight: () => void; isAtDefaultZoom: () => boolean },
-  ) {
-    let startX = 0;
-    let startY = 0;
-    const activePointers = new SvelteSet<number>();
-    let isMultiTouch = false;
+  function swipe(params: {
+    onSwipeLeft: () => void;
+    onSwipeRight: () => void;
+    isAtDefaultZoom: () => boolean;
+  }): Attachment<HTMLElement> {
+    return (node) => {
+      let startX = 0;
+      let startY = 0;
+      const activePointers = new SvelteSet<number>();
+      let isMultiTouch = false;
 
-    function onPointerDown(e: PointerEvent) {
-      if (e.pointerType === 'touch') {
-        activePointers.add(e.pointerId);
-        if (activePointers.size > 1) {
-          isMultiTouch = true;
-        }
-        if (activePointers.size === 1) {
-          startX = e.clientX;
-          startY = e.clientY;
-          isMultiTouch = false;
+      function onPointerDown(e: PointerEvent) {
+        if (e.pointerType === 'touch') {
+          activePointers.add(e.pointerId);
+          if (activePointers.size > 1) {
+            isMultiTouch = true;
+          }
+          if (activePointers.size === 1) {
+            startX = e.clientX;
+            startY = e.clientY;
+            isMultiTouch = false;
+          }
         }
       }
-    }
 
-    function onPointerUp(e: PointerEvent) {
-      if (e.pointerType === 'touch') {
-        activePointers.delete(e.pointerId);
+      function onPointerUp(e: PointerEvent) {
+        if (e.pointerType === 'touch') {
+          activePointers.delete(e.pointerId);
 
-        if (activePointers.size === 0) {
-          if (!isMultiTouch && params.isAtDefaultZoom()) {
-            const endX = e.clientX;
-            const endY = e.clientY;
-            const dx = endX - startX;
-            const dy = endY - startY;
+          if (activePointers.size === 0) {
+            if (!isMultiTouch && params.isAtDefaultZoom()) {
+              const endX = e.clientX;
+              const endY = e.clientY;
+              const dx = endX - startX;
+              const dy = endY - startY;
 
-            if (Math.abs(dx) >= 50 && Math.abs(dy) <= Math.abs(dx) * 0.5) {
-              if (dx > 0) {
-                params.onSwipeRight();
-              } else {
-                params.onSwipeLeft();
+              if (Math.abs(dx) >= 50 && Math.abs(dy) <= Math.abs(dx) * 0.5) {
+                if (dx > 0) {
+                  params.onSwipeRight();
+                } else {
+                  params.onSwipeLeft();
+                }
               }
             }
+            isMultiTouch = false;
           }
-          isMultiTouch = false;
         }
       }
-    }
 
-    node.addEventListener('pointerdown', onPointerDown, { passive: true });
-    node.addEventListener('pointerup', onPointerUp, { passive: true });
-    node.addEventListener('pointercancel', onPointerUp, { passive: true });
+      node.addEventListener('pointerdown', onPointerDown, { passive: true });
+      node.addEventListener('pointerup', onPointerUp, { passive: true });
+      node.addEventListener('pointercancel', onPointerUp, { passive: true });
 
-    return {
-      destroy() {
+      return () => {
         node.removeEventListener('pointerdown', onPointerDown);
         node.removeEventListener('pointerup', onPointerUp);
         node.removeEventListener('pointercancel', onPointerUp);
-      },
+      };
     };
   }
 
@@ -231,7 +233,7 @@
       },
     });
     panzoomApi = api;
-    return api;
+    return () => api.destroy();
   }
 
   function prev() {
@@ -621,12 +623,12 @@
             {#key currentIndex}
               <div
                 class="size-full touch-none"
-                use:bindPanzoom
-                use:swipe={{
+                {@attach bindPanzoom}
+                {@attach swipe({
                   onSwipeLeft: next,
                   onSwipeRight: prev,
                   isAtDefaultZoom: () => currentScale <= 1.01,
-                }}
+                })}
                 in:fly={{ x: 160 * slideDir, duration: 180 }}
                 out:fly={{ x: -160 * slideDir, duration: 180 }}
               >

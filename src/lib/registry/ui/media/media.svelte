@@ -739,10 +739,7 @@
               data-color={seekButtonColor}
             ></media-slider-thumb>
             {#if thumbnails || showSliderValue}
-              <div
-                class="media-video-scrub-preview"
-                class:media-video-scrub-preview-with-thumbnail={Boolean(thumbnails)}
-              >
+              <div class={['media-video-scrub-preview', thumbnails && 'media-video-scrub-preview-with-thumbnail']}>
                 {#if thumbnails}<media-slider-thumbnail
                     class="aspect-video w-32 rounded neoretro-border neoretro-shadow bg-black block overflow-hidden"
                   ></media-slider-thumbnail>{/if}
