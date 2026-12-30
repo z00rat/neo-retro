@@ -1,6 +1,6 @@
 <script lang="ts">
   import { cn, type Color, type WithoutChildrenOrChild } from '#lib/utils.ts';
-  import { Slider as SliderPrimitive } from 'bits-ui';
+  import { getBitsConfig, Slider as SliderPrimitive } from 'bits-ui';
   import type { Snippet } from 'svelte';
 
   let {
@@ -36,10 +36,16 @@
     children?: Snippet<[number]>;
   } = $props();
 
+  const bitsConfig = getBitsConfig();
+  // Same precedence as bits-ui: the `dir` prop, then BitsConfig
+  const isRtl = $derived((restProps.dir ?? bitsConfig.dir.current) === 'rtl');
+
   let isHovering = $state(false);
   let hoverPercent = $state(0);
   let hoverValue = $derived.by(() => {
-    const snapped = min + Math.round(((hoverPercent / 100) * (max - min)) / step) * step;
+    // In rtl, bits-ui puts `min` on the right (horizontal) or at the top (vertical)
+    const percent = isRtl ? 100 - hoverPercent : hoverPercent;
+    const snapped = min + Math.round(((percent / 100) * (max - min)) / step) * step;
     // toFixed drops float noise such as 0.30000000000000004
     return Math.max(min, Math.min(max, Number(snapped.toFixed(10))));
   });

@@ -14,6 +14,9 @@
       "name": "accordion",
       "type": "registry:ui",
       "registryDependencies": [],
+      "devDependencies": [
+        "@lucide/svelte"
+      ],
       "files": [
         {
           "path": "src/lib/registry/ui/accordion/accordion-content.svelte",
@@ -217,6 +220,9 @@
       "name": "breadcrumb",
       "type": "registry:ui",
       "registryDependencies": [],
+      "devDependencies": [
+        "@lucide/svelte"
+      ],
       "files": [
         {
           "path": "src/lib/registry/ui/breadcrumb/breadcrumb-ellipsis.svelte",
@@ -300,7 +306,8 @@
         "select"
       ],
       "devDependencies": [
-        "@internationalized/date"
+        "@internationalized/date",
+        "@lucide/svelte"
       ],
       "files": [
         {
@@ -427,6 +434,7 @@
         "button"
       ],
       "devDependencies": [
+        "@lucide/svelte",
         "embla-carousel-svelte"
       ],
       "files": [
@@ -515,6 +523,7 @@
         "spinner"
       ],
       "devDependencies": [
+        "@lucide/svelte",
         "@shikijs/magic-move",
         "mode-watcher",
         "shiki"
@@ -578,6 +587,9 @@
       "type": "registry:ui",
       "registryDependencies": [
         "dialog"
+      ],
+      "devDependencies": [
+        "@lucide/svelte"
       ],
       "files": [
         {
@@ -647,6 +659,9 @@
       "name": "context-menu",
       "type": "registry:ui",
       "registryDependencies": [],
+      "devDependencies": [
+        "@lucide/svelte"
+      ],
       "files": [
         {
           "path": "src/lib/registry/ui/context-menu/context-menu-checkbox-item.svelte",
@@ -723,6 +738,9 @@
       "type": "registry:block",
       "registryDependencies": [
         "button"
+      ],
+      "devDependencies": [
+        "@lucide/svelte"
       ],
       "files": [
         {
@@ -803,6 +821,9 @@
       "name": "dropdown-menu",
       "type": "registry:ui",
       "registryDependencies": [],
+      "devDependencies": [
+        "@lucide/svelte"
+      ],
       "files": [
         {
           "path": "src/lib/registry/ui/dropdown-menu/dropdown-menu-checkbox-group.svelte",
@@ -882,6 +903,9 @@
       "name": "errors",
       "type": "registry:ui",
       "registryDependencies": [],
+      "devDependencies": [
+        "@lucide/svelte"
+      ],
       "files": [
         {
           "path": "src/lib/registry/ui/errors/errors.svelte",
@@ -984,6 +1008,7 @@
         "dropdown-menu"
       ],
       "devDependencies": [
+        "@lucide/svelte",
         "@panzoom/panzoom",
         "sharp",
         "thumbhash"
@@ -1090,6 +1115,9 @@
       "name": "input-otp",
       "type": "registry:ui",
       "registryDependencies": [],
+      "devDependencies": [
+        "@lucide/svelte"
+      ],
       "files": [
         {
           "path": "src/lib/registry/ui/input-otp/index.ts",
@@ -1215,9 +1243,13 @@
       "name": "media",
       "type": "registry:ui",
       "registryDependencies": [
+        "alert",
+        "badge",
+        "button",
         "select"
       ],
       "devDependencies": [
+        "@lucide/svelte",
         "@videojs/cloudflare-video",
         "@videojs/dash-video",
         "@videojs/hlsjs-video",
@@ -1268,6 +1300,9 @@
       "name": "menubar",
       "type": "registry:ui",
       "registryDependencies": [],
+      "devDependencies": [
+        "@lucide/svelte"
+      ],
       "files": [
         {
           "path": "src/lib/registry/ui/menubar/index.ts",
@@ -1347,6 +1382,9 @@
       "name": "navigation-menu",
       "type": "registry:ui",
       "registryDependencies": [],
+      "devDependencies": [
+        "@lucide/svelte"
+      ],
       "files": [
         {
           "path": "src/lib/registry/ui/navigation-menu/index.ts",
@@ -1391,6 +1429,9 @@
       "type": "registry:ui",
       "registryDependencies": [
         "button"
+      ],
+      "devDependencies": [
+        "@lucide/svelte"
       ],
       "files": [
         {
@@ -1543,7 +1584,8 @@
         "select"
       ],
       "devDependencies": [
-        "@internationalized/date"
+        "@internationalized/date",
+        "@lucide/svelte"
       ],
       "files": [
         {
@@ -1629,6 +1671,7 @@
       "type": "registry:ui",
       "registryDependencies": [],
       "devDependencies": [
+        "@lucide/svelte",
         "paneforge"
       ],
       "files": [
@@ -1670,6 +1713,9 @@
       "type": "registry:ui",
       "registryDependencies": [
         "separator"
+      ],
+      "devDependencies": [
+        "@lucide/svelte"
       ],
       "files": [
         {
@@ -1805,6 +1851,9 @@
         "sheet",
         "skeleton",
         "tooltip"
+      ],
+      "devDependencies": [
+        "@lucide/svelte"
       ],
       "files": [
         {
@@ -1948,6 +1997,7 @@
       "type": "registry:ui",
       "registryDependencies": [],
       "devDependencies": [
+        "@lucide/svelte",
         "mode-watcher",
         "svelte-sonner"
       ],
@@ -1966,6 +2016,9 @@
       "name": "spinner",
       "type": "registry:ui",
       "registryDependencies": [],
+      "devDependencies": [
+        "@lucide/svelte"
+      ],
       "files": [
         {
           "path": "src/lib/registry/ui/spinner/index.ts",
@@ -1991,6 +2044,7 @@
         "toggle-group"
       ],
       "devDependencies": [
+        "@lucide/svelte",
         "mode-watcher"
       ],
       "files": [

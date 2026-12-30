@@ -12,7 +12,6 @@
 
 <span
   bind:this={ref}
-  aria-hidden="true"
   data-slot="pagination-ellipsis"
   class={cn('size-10 flex items-center justify-center', className)}
   {...restProps}

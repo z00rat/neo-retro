@@ -58,7 +58,21 @@
   50% {
     transform: translateY(calc(-1 * (var(--spacing-boxShadowY) / 3)));
     box-shadow: calc(var(--spacing-boxShadowX) - (var(--spacing-boxShadowX) / 3))
-      calc(var(--spacing-boxShadowY) - (var(--spacing-boxShadowY) / 3)) 0 0 var(--border);
+      calc(var(--spacing-boxShadowY) - (var(--spacing-boxShadowY) / 3)) 0 0 #000;
+  }
+}
+
+@utility neoretro-progress-indeterminate {
+  animation: neoretro-progress-indeterminate 1.5s ease-in-out infinite;
+}
+
+/* Sweeps a 30%-wide bar across its track */
+@keyframes neoretro-progress-indeterminate {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(334%);
   }
 }
 

@@ -13,8 +13,6 @@
 <span
   bind:this={ref}
   data-slot="breadcrumb-ellipsis"
-  role="presentation"
-  aria-hidden="true"
   class={cn('size-6 flex items-center justify-center', className)}
   {...restProps}
 >

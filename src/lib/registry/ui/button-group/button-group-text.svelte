@@ -1,7 +1,10 @@
 <script lang="ts">
   import { cn, type Color, type WithElementRef } from '#lib/utils.ts';
   import type { Snippet } from 'svelte';
+  import { createAttachmentKey } from 'svelte/attachments';
   import type { HTMLAttributes } from 'svelte/elements';
+
+  const refAttachmentKey = createAttachmentKey();
 
   let {
     ref = $bindable(null),
@@ -20,6 +23,12 @@
   {@render child({
     props: {
       ...restProps,
+      [refAttachmentKey]: (node: HTMLDivElement) => {
+        ref = node;
+        return () => {
+          ref = null;
+        };
+      },
       class: cn(
         "rounded neoretro-shadow neoretro-border neoretro-clr flex items-center gap-2 px-4 text-sm font-medium [&_svg:not([class*='size-'])]:size-4 [&_svg]:pointer-events-none",
         className,

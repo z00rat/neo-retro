@@ -18,8 +18,10 @@
 
   const sidebarColor = getContext<() => SidebarColorContext>('sidebarColor');
 
-  // Random width between 50% and 90%
-  const width = `${Math.floor(Math.random() * 40) + 50}%`;
+  // Width between 50% and 89%, derived from the id so server and client render the same value
+  const id = $props.id();
+  const hash = Array.from(id).reduce((h, c) => Math.imul(h ^ c.charCodeAt(0), 2654435761) >>> 0, 0);
+  const width = `${50 + ((hash >>> 16) % 40)}%`;
 </script>
 
 <div

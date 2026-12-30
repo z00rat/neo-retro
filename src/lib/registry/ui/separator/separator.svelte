@@ -28,10 +28,11 @@
   export type SeparatorThickness = VariantProps<typeof separatorVariants>['thickness'];
   export type SeparatorStyle = VariantProps<typeof separatorVariants>['style'];
 
-  export type SeparatorProps = Omit<SeparatorPrimitive.RootProps, 'color'> & {
+  export type SeparatorProps = Omit<SeparatorPrimitive.RootProps, 'color' | 'style'> & {
     color?: Color;
     thickness?: SeparatorThickness;
-    style?: SeparatorStyle;
+    /** A line style, or any other value to set as the element's CSS `style`. */
+    style?: SeparatorStyle | SeparatorPrimitive.RootProps['style'];
     children?: Snippet;
   };
 </script>
@@ -44,12 +45,15 @@
     class: className,
     color = 'black',
     thickness,
-    style = 'solid',
+    style,
     orientation = 'horizontal',
     children,
     'data-slot': dataSlot = 'separator',
     ...restProps
   }: SeparatorProps = $props();
+
+  const isLineStyle = $derived(style === 'solid' || style === 'dashed' || style === 'dotted');
+  const lineStyle = $derived(isLineStyle ? (style as SeparatorStyle) : 'solid');
 
   const containerClasses = $derived(
     cn(
@@ -63,17 +67,18 @@
 <SeparatorPrimitive.Root
   bind:ref
   {orientation}
+  style={isLineStyle ? undefined : style}
   data-slot={dataSlot}
   data-color={color}
   class={children
     ? containerClasses
-    : cn(separatorVariants({ thickness, style }), color ? 'border-clr' : 'border-border', className)}
+    : cn(separatorVariants({ thickness, style: lineStyle }), color ? 'border-clr' : 'border-border', className)}
   {...restProps}
 >
   {#if children}
     <div
       data-color={color}
-      class={cn('flex-1', separatorVariants({ thickness, style }), color ? 'border-clr' : 'border-border')}
+      class={cn('flex-1', separatorVariants({ thickness, style: lineStyle }), color ? 'border-clr' : 'border-border')}
       data-orientation={orientation}
     ></div>
 
@@ -83,7 +88,7 @@
 
     <div
       data-color={color}
-      class={cn('flex-1', separatorVariants({ thickness, style }), color ? 'border-clr' : 'border-border')}
+      class={cn('flex-1', separatorVariants({ thickness, style: lineStyle }), color ? 'border-clr' : 'border-border')}
       data-orientation={orientation}
     ></div>
   {/if}

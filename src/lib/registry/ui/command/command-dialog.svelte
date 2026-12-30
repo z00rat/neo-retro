@@ -1,7 +1,6 @@
 <script lang="ts">
   import * as Dialog from '#lib/registry/ui/dialog/index.ts';
-  import type { WithoutChildrenOrChild } from '#lib/utils.ts';
-  import { type Color } from '#lib/utils.ts';
+  import { cn, type Color, type WithoutChildrenOrChild } from '#lib/utils.ts';
   import type { Command as CommandPrimitive, Dialog as DialogPrimitive } from 'bits-ui';
   import type { Snippet } from 'svelte';
 
@@ -16,6 +15,7 @@
     description = 'Search for a command to run',
     portalProps,
     children,
+    class: className,
     ...restProps
   }: WithoutChildrenOrChild<DialogPrimitive.RootProps> &
     WithoutChildrenOrChild<CommandPrimitive.RootProps> & {
@@ -35,7 +35,10 @@
     </Dialog.Header>
     <Command
       {color}
-      class="**:data-command-group:px-2 **:data-command-input:h-10 sm:**:data-command-input:h-12 **:data-command-item:px-2 **:data-command-item:py-2.5 sm:**:data-command-item:py-3 **:data-[slot=command-input-wrapper]:h-10 sm:**:data-[slot=command-input-wrapper]:h-12 [&_[data-command-group]:not([hidden])_~[data-command-group]]:pt-0 [&_[data-slot=command-input-wrapper]_svg]:size-4 sm:[&_[data-slot=command-input-wrapper]_svg]:size-5 [&_[data-command-item]_svg]:size-4 sm:[&_[data-command-item]_svg]:size-5"
+      class={cn(
+        '**:data-command-group:px-2 **:data-command-input:h-10 sm:**:data-command-input:h-12 **:data-command-item:px-2 **:data-command-item:py-2.5 sm:**:data-command-item:py-3 **:data-[slot=command-input-wrapper]:h-10 sm:**:data-[slot=command-input-wrapper]:h-12 [&_[data-command-group]:not([hidden])_~[data-command-group]]:pt-0 [&_[data-slot=command-input-wrapper]_svg]:size-4 sm:[&_[data-slot=command-input-wrapper]_svg]:size-5 [&_[data-command-item]_svg]:size-4 sm:[&_[data-command-item]_svg]:size-5',
+        className,
+      )}
       {...restProps}
       bind:value
       bind:ref

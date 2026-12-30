@@ -18,10 +18,7 @@
   data-slot="table-row"
   data-color={getRowColor()}
   data-hover-color={getRowColor()}
-  class={cn(
-    'border-border neoretro-clr neoretro-hover border-b-2 transition-colors in-data-table-body:hover:cursor-pointer in-data-table-body:hover:bg-none',
-    className,
-  )}
+  class={cn('border-border neoretro-clr neoretro-hover border-b-2 transition-colors', className)}
   {...restProps}
 >
   {@render children?.()}

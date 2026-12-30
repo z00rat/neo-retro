@@ -42,12 +42,12 @@
       onclick={() => history.back()}
       class="group rounded neoretro-focus bg-black neoretro-border p-4 md:p-6 flex max-w-[95vw] cursor-pointer appearance-none flex-col items-center justify-center border-none font-[inherit]"
     >
-      <h1
-        class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black font-mono text-on-black mb-0 tracking-wide truncate text-center leading-none uppercase"
+      <span
+        class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black font-mono text-on-black mb-0 tracking-wide block truncate text-center leading-none uppercase"
       >
         <span class="inline-block group-hover:hidden group-focus-visible:hidden">{message}</span>
         <ArrowLeft class="size-16 hidden align-middle group-hover:inline-block group-focus-visible:inline-block" />
-      </h1>
+      </span>
       <span class="sr-only">Go back</span>
     </button>
   </div>

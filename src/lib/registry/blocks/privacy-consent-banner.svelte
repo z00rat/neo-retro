@@ -30,6 +30,8 @@
 
   function handleDecline() {
     onDecline?.();
+    // Close first: an in-app back navigation does not unload the page
+    open = false;
 
     if (window.history.length > 2) {
       window.history.back();

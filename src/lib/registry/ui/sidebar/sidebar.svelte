@@ -38,6 +38,7 @@
 {:else if sidebar.isMobile}
   <Sheet.Root bind:open={() => sidebar.openMobile, (v) => sidebar.setOpenMobile(v)}>
     <Sheet.Content
+      {...restProps as Record<string, unknown>}
       bind:ref
       data-sidebar="sidebar"
       data-slot="sidebar"
@@ -45,14 +46,14 @@
       color={sidebarColor().color}
       data-color={sidebarColor().color}
       class={cn('neoretro-clr p-0 w-(--sidebar-width) [&>button]:hidden', className)}
-      style="--sidebar-width: {SIDEBAR_WIDTH_MOBILE};"
+      style={`--sidebar-width: ${SIDEBAR_WIDTH_MOBILE}; ${restProps.style ?? ''}`}
       {side}
     >
       <Sheet.Header class="sr-only">
         <Sheet.Title>Sidebar</Sheet.Title>
         <Sheet.Description>Displays the mobile sidebar.</Sheet.Description>
       </Sheet.Header>
-      <div class="flex size-full flex-col" {...restProps}>
+      <div class="flex size-full flex-col">
         {@render children?.()}
       </div>
     </Sheet.Content>

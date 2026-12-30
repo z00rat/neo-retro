@@ -13,7 +13,7 @@
     portalProps,
     children,
     ...restProps
-  }: WithoutChildrenOrChild<DialogPrimitive.ContentProps> & {
+  }: WithoutChildrenOrChild<Omit<DialogPrimitive.ContentProps, 'restoreScrollDelay'>> & {
     color: Color;
     portalProps?: DialogPrimitive.PortalProps;
     noShadow?: boolean;

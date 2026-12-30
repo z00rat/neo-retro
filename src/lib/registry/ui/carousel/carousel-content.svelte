@@ -32,7 +32,13 @@
 >
   <div
     bind:this={ref}
-    class={cn('flex flex-1', emblaCtx.orientation === 'horizontal' ? '-ml-4' : '-mt-4 flex-col', className)}
+    class={cn(
+      'flex flex-1',
+      emblaCtx.orientation === 'horizontal'
+        ? '-ml-4 touch-pan-y touch-pinch-zoom'
+        : '-mt-4 touch-pan-x touch-pinch-zoom flex-col',
+      className,
+    )}
     data-embla-container=""
     {...restProps}
   >

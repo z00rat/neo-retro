@@ -88,7 +88,10 @@
     if (token.color) styles.push(`color:${token.color}`);
     if ((token.fontStyle ?? 0) & 1) styles.push('font-style:italic');
     if ((token.fontStyle ?? 0) & 2) styles.push('font-weight:700');
-    if ((token.fontStyle ?? 0) & 4) styles.push('text-decoration:underline');
+    const decorations = [];
+    if ((token.fontStyle ?? 0) & 4) decorations.push('underline');
+    if ((token.fontStyle ?? 0) & 8) decorations.push('line-through');
+    if (decorations.length) styles.push(`text-decoration:${decorations.join(' ')}`);
     return styles.join(';');
   }
 

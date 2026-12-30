@@ -53,6 +53,7 @@
     src: MediaSource | MediaSource[];
     poster?: string;
     thumbnails?: string;
+    crossorigin?: 'anonymous' | 'use-credentials';
     viewType?: 'video' | 'audio';
     title?: string;
     tracks?: MediaTrack[];
@@ -84,6 +85,7 @@
     src,
     poster,
     thumbnails,
+    crossorigin,
     viewType = 'video',
     title,
     tracks = [],
@@ -157,6 +159,8 @@
   const providerProps = $derived(
     provider
       ? {
+          // Before src, so the first request is already CORS-enabled.
+          crossorigin,
           src: provider.src,
           type: provider.type,
           source: provider.source,
@@ -221,7 +225,8 @@
       type === 'application/vnd.apple.mpegurl' ||
       type === 'application/x-mpegurl'
     )
-      return { tag: 'hlsjs-video', src: source.src, type: source.type };
+      // hlsjs-video reads the type hint from `source` only.
+      return { tag: 'hlsjs-video', source: { src: source.src, type: source.type } };
     if (
       (url?.pathname ?? source.src.split(/[?#]/, 1)[0]).toLowerCase().endsWith('.mpd') ||
       type === 'application/dash+xml'
@@ -294,7 +299,10 @@
     if (clipEndTime > start && (time?.currentTime ?? 0) >= clipEndTime && !clipFinished) {
       clipFinished = true;
       if (loop) {
-        void time?.seek(start).then(() => playback?.play());
+        void time
+          ?.seek(start)
+          .then(() => playback?.play())
+          .catch(() => (actionError = 'Your browser blocked playback. Press play to try again.'));
       } else {
         playback?.pause();
         void time?.seek(start);
@@ -597,7 +605,7 @@
             {/key}
             <media-time-slider
               class="group mx-0 h-20 relative flex w-full cursor-pointer touch-none items-center justify-center outline-none select-none"
-              aria-label="Seek audio"
+              label="Seek audio"
             >
               <div
                 class="inset-x-0 h-14 gap-0 pointer-events-none absolute top-1/2 flex -translate-y-1/2 items-center"
@@ -625,7 +633,6 @@
                   thumbFocus,
                 ]}
                 data-color={waveformColor}
-                aria-hidden="true"
               ></media-slider-thumb>
               {#if showSliderValue}<media-slider-preview
                   class="mb-4 rounded neoretro-border neoretro-shadow bg-background px-2 py-1 text-xs text-foreground absolute bottom-full"
@@ -724,7 +731,7 @@
         {#if viewType === 'video' && !live && loaded}
           <media-time-slider
             class="group mx-0 py-2 relative flex w-full cursor-pointer touch-none items-center outline-none select-none"
-            aria-label="Seek video"
+            label="Seek video"
           >
             <div
               class="media-control-track-shadow rounded neoretro-shadow left-0 pointer-events-none absolute top-1/2 z-0 w-full -translate-y-1/2"
@@ -774,7 +781,7 @@
                 class={controlClass}
                 data-pressable
                 data-color={seekButtonColor}
-                aria-label={`Rewind ${seekStep} seconds`}
+                label={`Rewind ${seekStep} seconds`}
               >
                 <Rewind class="size-4" />
               </media-seek-button>{/if}
@@ -802,7 +809,7 @@
                 class={controlClass}
                 data-pressable
                 data-color={seekButtonColor}
-                aria-label={`Seek forward ${seekStep} seconds`}
+                label={`Seek forward ${seekStep} seconds`}
               >
                 <FastForward class="size-4" />
               </media-seek-button>{/if}
@@ -815,7 +822,7 @@
             <media-volume-slider
               class="group h-8 w-24 mr-2 relative flex shrink-0 cursor-pointer touch-none items-center outline-none select-none"
               thumb-alignment="edge"
-              aria-label="Volume"
+              label="Volume"
             >
               <div
                 class="media-control-track-shadow rounded neoretro-shadow left-0 pointer-events-none absolute top-1/2 z-0 w-full -translate-y-1/2"
@@ -923,7 +930,7 @@
                       type="single"
                       color={selectorColor}
                       value={text.textTrackList.find((item) => item.mode === 'showing')?.id ?? 'off'}
-                      onValueChange={(value) => text?.selectSubtitlesTrack(value === 'off' ? 'off' : value)}
+                      onValueChange={(value) => text?.selectSubtitlesTrack(value === 'off' ? null : value)}
                     >
                       <Select.Trigger>
                         {text.textTrackList.find((item) => item.mode === 'showing')?.label ?? 'Off'}
@@ -942,12 +949,7 @@
               </div>
             </details>
             {#if viewType === 'video'}
-              <media-pip-button
-                class={controlClass}
-                data-pressable
-                data-color={controlButtonColor}
-                aria-label="Picture in picture"
-              >
+              <media-pip-button class={controlClass} data-pressable data-color={controlButtonColor}>
                 <PictureInPicture2 class="size-4" />
               </media-pip-button>
               <media-fullscreen-button class={controlClass} data-pressable data-color={controlButtonColor}>

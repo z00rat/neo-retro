@@ -66,11 +66,17 @@
     if (typeof style === 'string') {
       const loader = styleLoaders[style as DiceBearStyle];
       if (loader) {
-        loader().then((mod) => {
-          if (active) {
-            resolvedStyleSchema = mod.default as Record<string, unknown>;
-          }
-        });
+        loader()
+          .then((mod) => {
+            if (active) {
+              resolvedStyleSchema = mod.default as Record<string, unknown>;
+            }
+          })
+          .catch(() => {
+            if (active) {
+              resolvedStyleSchema = null;
+            }
+          });
       } else {
         resolvedStyleSchema = null;
       }

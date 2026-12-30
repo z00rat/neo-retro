@@ -99,7 +99,7 @@
               <Calendar.GridRow class="select-none">
                 {#each weekdays as weekday, i (i)}
                   <Calendar.HeadCell>
-                    {weekday.slice(0, 2)}
+                    {weekdayFormat === 'short' ? weekday.slice(0, 2) : weekday}
                   </Calendar.HeadCell>
                 {/each}
               </Calendar.GridRow>

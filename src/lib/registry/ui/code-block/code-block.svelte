@@ -90,10 +90,14 @@
     actions?: Snippet;
   } = $props();
 
-  const themes = $derived(shiki?.themes ?? themesProp ?? []);
+  const listedThemes = $derived(shiki?.themes ?? themesProp ?? []);
   const langs = $derived(shiki?.langs ?? langsProp ?? []);
   const resolvedLightTheme = $derived(lightTheme ?? shiki?.lightTheme);
   const resolvedDarkTheme = $derived(darkTheme ?? shiki?.darkTheme);
+  // Themes named by a prop are loaded too, so they are never swapped for a listed one.
+  const themes = $derived(
+    [...listedThemes, theme, resolvedLightTheme, resolvedDarkTheme].filter((name): name is string => !!name),
+  );
   const showDownload = $derived(download !== undefined && download !== false);
   const downloadFilename = $derived(typeof download === 'string' ? download : title || `code.${lang || 'txt'}`);
   const variants = $derived(variantInputs.map(normalizeVariant));
@@ -106,6 +110,7 @@
   let hasExpanded = $state(false);
   let copied = $state(false);
   let copyTimer: ReturnType<typeof setTimeout> | undefined;
+  let htmlText = $state('');
 
   const activeMode = $derived.by((): 'light' | 'dark' => {
     const derived = mode.current;
@@ -138,7 +143,9 @@
   const themeKey = $derived(`${activeMode}:${resolvedTheme}`);
   const activeVariantLabel = $derived(activeVariant?.label ?? 'Variant');
   const languageLabel = $derived(!title ? lang : undefined);
-  const totalLines = $derived(activeCode ? activeCode.split('\n').length : 0);
+  // Source for copy, download and line counting. Falls back to the text of `html`.
+  const plainText = $derived(activeCode || htmlText);
+  const totalLines = $derived(plainText ? plainText.split('\n').length : 0);
   const lineLimit = $derived(effectiveLineLimit(viewMode, lines));
   const truncated = $derived(hasTruncatedLines(viewMode, lines, totalLines));
   const bodyVisible = $derived(showBodyContent(viewMode, hasContent));
@@ -176,6 +183,16 @@
       mutations.disconnect();
     };
   });
+
+  // DOMParser is browser-only and does not run scripts or load resources.
+  $effect(() => {
+    const parsed = preHighlightedHtml
+      ? new DOMParser().parseFromString(preHighlightedHtml, 'text/html').body.textContent
+      : '';
+    htmlText = parsed?.replace(/\n$/, '') ?? '';
+  });
+
+  $effect(() => () => clearTimeout(copyTimer));
 
   function normalizeVariant(input: CodeBlockVariant): Variant {
     return { value: input.value, label: input.label ?? input.value, code: input.code };
@@ -234,9 +251,9 @@
   });
 
   async function handleCopy() {
-    if (!navigator.clipboard || !activeCode) return;
+    if (!navigator.clipboard || !plainText) return;
     try {
-      await navigator.clipboard.writeText(activeCode);
+      await navigator.clipboard.writeText(plainText);
       copied = true;
       if (copyTimer) clearTimeout(copyTimer);
       copyTimer = setTimeout(() => {
@@ -248,8 +265,8 @@
   }
 
   function handleDownload() {
-    if (!activeCode) return;
-    const blob = new Blob([activeCode], { type: 'text/plain' });
+    if (!plainText) return;
+    const blob = new Blob([plainText], { type: 'text/plain' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
@@ -386,13 +403,13 @@
           </Button>
         {/if}
 
-        {#if showDownload}
+        {#if showDownload && plainText}
           <Button {color} size="icon-sm" onclick={handleDownload} aria-label="Download code">
             <DownloadIcon class="size-4" />
           </Button>
         {/if}
 
-        {#if copy}
+        {#if copy && plainText}
           <Button {color} size="icon-sm" onclick={handleCopy} aria-label={copied ? 'Copied' : 'Copy code'}>
             {#if copied}
               <CheckIcon class="size-4" />
@@ -420,16 +437,8 @@
           style:tab-size={tabSize}
         >
           {#if preHighlightedHtml}
-            {#if truncated}
-              {@render limitedBody(preHtml)}
-            {:else}
-              <pre class={codePreClass}>
-                <code>
-                  <!-- eslint-disable-next-line svelte/no-at-html-tags -->
-                  {@html preHighlightedHtml}
-                </code>
-              </pre>
-            {/if}
+            <!-- Always measured: the line count of `html` cannot size the body. -->
+            {@render limitedBody(preHtml)}
           {:else if activeCode && normalizedLang && resolvedTheme}
             {#key themeKey}
               {@render limitedBody(highlightedCode)}
@@ -452,12 +461,9 @@
 </div>
 
 {#snippet preHtml()}
-  <pre class={codePreClass}>
-    <code>
-      <!-- eslint-disable-next-line svelte/no-at-html-tags -->
-      {@html preHighlightedHtml}
-    </code>
-  </pre>
+  <!-- One line: whitespace inside <pre> is rendered. -->
+  <!-- eslint-disable-next-line svelte/no-at-html-tags -->
+  <pre class={codePreClass}><code>{@html preHighlightedHtml}</code></pre>
 {/snippet}
 
 {#snippet plainBody()}

@@ -1,7 +1,10 @@
 <script lang="ts">
   import { cn, type Color, type WithElementRef } from '#lib/utils.ts';
   import type { Snippet } from 'svelte';
+  import { createAttachmentKey } from 'svelte/attachments';
   import type { HTMLAttributes } from 'svelte/elements';
+
+  const refAttachmentKey = createAttachmentKey();
 
   // Never add an `xs` size, including when syncing with upstream shadcn-svelte.
   let {
@@ -27,6 +30,12 @@
   {@render child({
     props: {
       ...restProps,
+      [refAttachmentKey]: (node: HTMLDivElement) => {
+        ref = node;
+        return () => {
+          ref = null;
+        };
+      },
       class: cn(
         'group/item neoretro-focus mb-2 flex flex-wrap items-center rounded text-sm outline-none transition-colors duration-100 neoretro-border neoretro-clr',
         !noShadow && 'neoretro-shadow',

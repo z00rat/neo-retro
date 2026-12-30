@@ -22,6 +22,8 @@
   let copied = $state(false);
   let timer: ReturnType<typeof setTimeout> | undefined;
 
+  $effect(() => () => clearTimeout(timer));
+
   async function copy(event: MouseEvent) {
     onclick?.(event as Parameters<NonNullable<typeof onclick>>[0]);
     if (event.defaultPrevented) return;

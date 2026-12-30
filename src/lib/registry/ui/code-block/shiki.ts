@@ -69,7 +69,7 @@ export function resolveCodeTheme({
   mode?: 'light' | 'dark';
   loadedThemes?: readonly string[];
 }): string {
-  const themes = loadedThemes;
+  const themes = loadedThemes.map(resolveThemeAlias);
   const preferredTheme = theme ?? (mode === 'light' ? lightTheme : darkTheme) ?? themes[0];
   const preferred = preferredTheme ? resolveThemeAlias(preferredTheme) : '';
   if (themes.includes(preferred)) return preferred;
@@ -92,7 +92,10 @@ export async function getHighlighter(userThemes?: string[], userLangs?: string[]
   let highlighter = highlighters.get(key);
 
   if (!highlighter) {
-    highlighter = createHighlighter({ themes, langs });
+    highlighter = createHighlighter({ themes, langs }).catch((error: unknown) => {
+      highlighters.delete(key);
+      throw error;
+    });
     highlighters.set(key, highlighter);
   }
 
@@ -166,5 +169,6 @@ function normalizeToken(token: ThemedToken): CodeToken {
 }
 
 function normalizeColor(color?: string): string | undefined {
-  return color?.replace(/FF$/i, '');
+  // Drop the alpha only from opaque #RRGGBBFF; 6-digit colors can end in FF too.
+  return color?.replace(/^(#[\da-f]{6})FF$/i, '$1');
 }

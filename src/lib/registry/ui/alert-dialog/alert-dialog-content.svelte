@@ -13,7 +13,7 @@
     noShadow = false,
     portalProps,
     ...restProps
-  }: WithoutChild<AlertDialogPrimitive.ContentProps> & {
+  }: WithoutChild<Omit<AlertDialogPrimitive.ContentProps, 'restoreScrollDelay'>> & {
     portalProps?: WithoutChildrenOrChild<ComponentProps<typeof AlertDialogPortal>>;
     noShadow?: boolean;
   } = $props();

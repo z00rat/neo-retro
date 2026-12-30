@@ -13,8 +13,6 @@
 <span
   bind:this={ref}
   data-slot="breadcrumb-page"
-  role="link"
-  aria-disabled="true"
   aria-current="page"
   class={cn('font-black tracking-wide', className)}
   {...restProps}

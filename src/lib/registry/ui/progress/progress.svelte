@@ -38,7 +38,12 @@
   <div
     data-slot="progress-indicator"
     data-color={indicatorColor}
-    class={cn('inset-0 rounded neoretro-clr absolute transition-all')}
-    style="transform: translateX(-{100 - percent}%)"
+    class={cn(
+      'rounded neoretro-clr absolute transition-all',
+      value === null
+        ? 'inset-y-0 left-0 neoretro-progress-indeterminate w-[30%] motion-reduce:animate-none'
+        : 'inset-0',
+    )}
+    style={value === null ? undefined : `transform: translateX(-${100 - percent}%)`}
   ></div>
 </ProgressPrimitive.Root>

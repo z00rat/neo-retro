@@ -24,8 +24,8 @@
     noShadow ? '' : 'neoretro-shadow',
     className,
   )}
-  {...restProps}
   role="alert"
+  {...restProps}
 >
   {@render children?.()}
 </div>

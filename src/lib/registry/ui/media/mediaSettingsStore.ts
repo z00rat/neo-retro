@@ -60,7 +60,9 @@ function readQuality() {
 function readSettings(): MediaSettings {
   return {
     volume: readNumber(VOLUME_KEY, DEFAULT_VOLUME, clampVolume),
-    playbackRate: readNumber(PLAYBACK_RATE_KEY, DEFAULT_PLAYBACK_RATE),
+    playbackRate: readNumber(PLAYBACK_RATE_KEY, DEFAULT_PLAYBACK_RATE, (value) =>
+      value > 0 ? value : DEFAULT_PLAYBACK_RATE,
+    ),
     textTrackLabel: readString(TEXT_TRACK_KEY),
     quality: readQuality(),
   };

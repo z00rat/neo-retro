@@ -7,17 +7,10 @@ import { rgbaToThumbHash } from 'thumbhash';
 const SUPPORTED_EXTS = ['.jpg', '.jpeg', '.png', '.gif', '.webp'];
 
 function getUrlPrefix(assetsDir: string): string {
-  const normalized = resolve(assetsDir).replace(/\\/g, '/');
-  const idx = normalized.lastIndexOf('/static');
-  if (idx !== -1) {
-    let prefix = normalized.slice(idx + 7);
-    if (!prefix.endsWith('/')) prefix += '/';
-    if (!prefix.startsWith('/')) prefix = '/' + prefix;
-    return prefix;
-  }
-  let prefix = '/' + normalized.split('/').pop();
-  if (!prefix.endsWith('/')) prefix += '/';
-  return prefix;
+  const segments = resolve(assetsDir).replace(/\\/g, '/').split('/').filter(Boolean);
+  const idx = segments.lastIndexOf('static');
+  const publicSegments = idx === -1 ? segments.slice(-1) : segments.slice(idx + 1);
+  return ['', ...publicSegments, ''].join('/');
 }
 
 function shortHash(buffer: Buffer): string {
@@ -39,7 +32,8 @@ interface ExistingMeta {
   description: string | null;
 }
 
-function readExistingMeta(jsPath: string): ExistingMeta {
+/** Returns null when the file exists but cannot be read back, so it must not be overwritten. */
+function readExistingMeta(jsPath: string): ExistingMeta | null {
   if (!existsSync(jsPath)) return { kv: null, description: null };
   try {
     const content = readFileSync(jsPath, 'utf-8');
@@ -52,9 +46,9 @@ function readExistingMeta(jsPath: string): ExistingMeta {
       };
     }
   } catch {
-    /* empty */
+    /* reported by the caller */
   }
-  return { kv: null, description: null };
+  return null;
 }
 
 async function processImage(sourcePath: string, assetsDir: string, metaDir: string): Promise<void> {
@@ -64,11 +58,25 @@ async function processImage(sourcePath: string, assetsDir: string, metaDir: stri
     return;
   }
 
-  const raw = readFileSync(sourcePath);
-  const hash = shortHash(raw);
   const name = stem(sourcePath);
-  const image = sharp(raw);
-  const info = await image.metadata();
+  const jsPath = join(metaDir, `${name}.js`);
+
+  // Preserve user-edited metadata
+  const existing = readExistingMeta(jsPath);
+  if (!existing) {
+    console.error(`  ✗ ${jsPath} is not \`export default <JSON>\`; fix or remove it. Skipping.`);
+    process.exitCode = 1;
+    return;
+  }
+
+  const raw = readFileSync(sourcePath);
+  const image = sharp(raw).autoOrient();
+  const metadata = await image.metadata();
+  // Dimensions as displayed, after EXIF orientation.
+  const info = metadata.autoOrient;
+  // Oriented images get their own hash, so variants encoded without rotation are not reused.
+  const oriented = (metadata.orientation ?? 1) > 1;
+  const hash = shortHash(oriented ? Buffer.concat([raw, Buffer.from('oriented')]) : raw);
   if (!info.width || !info.height) {
     console.log(`  Skipping: no dimensions for ${sourcePath}`);
     return;
@@ -81,7 +89,6 @@ async function processImage(sourcePath: string, assetsDir: string, metaDir: stri
   const webpPath = join(assetsDir, webpFile);
   const avifPath = join(assetsDir, avifFile);
   const origPath = join(assetsDir, origFile);
-  const jsPath = join(metaDir, `${name}.js`);
 
   const webpNeeded = !existsSync(webpPath);
   const avifNeeded = !existsSync(avifPath);
@@ -139,9 +146,6 @@ async function processImage(sourcePath: string, assetsDir: string, metaDir: stri
   const origStat = statSync(origPath);
   const webpStat = statSync(webpPath);
   const avifStat = statSync(avifPath);
-
-  // Preserve user-edited metadata
-  const existing = readExistingMeta(jsPath);
 
   const meta = {
     id: name,

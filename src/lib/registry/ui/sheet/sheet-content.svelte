@@ -14,7 +14,7 @@
     portalProps,
     children,
     ...restProps
-  }: WithoutChildrenOrChild<SheetPrimitive.ContentProps> & {
+  }: WithoutChildrenOrChild<Omit<SheetPrimitive.ContentProps, 'restoreScrollDelay'>> & {
     color: Color;
     portalProps?: SheetPrimitive.PortalProps;
     side?: 'top' | 'right' | 'bottom' | 'left';

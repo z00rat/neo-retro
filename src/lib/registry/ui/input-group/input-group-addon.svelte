@@ -7,6 +7,7 @@
     class: className,
     children,
     align = 'inline-start',
+    onclick,
     ...restProps
   }: WithElementRef<HTMLAttributes<HTMLDivElement>> & {
     align?: 'inline-start' | 'inline-end' | 'block-start' | 'block-end';
@@ -29,6 +30,10 @@
     className,
   )}
   onclick={(e) => {
+    onclick?.(e);
+    if (e.defaultPrevented) {
+      return;
+    }
     if ((e.target as HTMLElement).closest('button')) {
       return;
     }
