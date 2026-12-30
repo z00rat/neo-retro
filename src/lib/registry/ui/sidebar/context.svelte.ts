@@ -7,8 +7,8 @@ import { SIDEBAR_KEYBOARD_SHORTCUT } from './constants.ts';
 type Getter<T> = () => T;
 
 export type SidebarColorContext = {
-  color: 'black' | 'bright-black' | Color;
-  activeColor: 'black' | 'bright-black' | Color;
+  color: Color;
+  activeColor: Color;
 };
 
 export type SidebarStateProps = {
@@ -49,7 +49,13 @@ class SidebarState {
 
   // Event handler to apply to the `<svelte:window>`
   handleShortcutKeydown = (e: KeyboardEvent) => {
-    if (e.key === SIDEBAR_KEYBOARD_SHORTCUT && (e.metaKey || e.ctrlKey)) {
+    // Leave the shortcut to editors and fields, where Ctrl/Cmd+B means bold or cursor movement.
+    const target = e.target;
+    if (e.defaultPrevented || e.repeat || e.altKey || e.shiftKey) return;
+    if (target instanceof HTMLElement && (target.isContentEditable || target.closest('input, textarea, select')))
+      return;
+
+    if (e.key.toLowerCase() === SIDEBAR_KEYBOARD_SHORTCUT && (e.metaKey || e.ctrlKey)) {
       e.preventDefault();
       this.toggle();
     }

@@ -1,30 +1,45 @@
 # Tokens and styling
 
-Neo-Retro uses a theme-driven ANSI palette and Tailwind CSS v4. Do not read the large `src/lib/components/ui/style/colors.css` or `src/lib/components/ui/style/themes.json` files. Set component colors with their color props. Choose colors from the Neo-Retro palette. For custom markup, use Neo-Retro Tailwind color classes. For LayerChart, use `neoretroColors`. Components pair foreground and background colors.
+The active theme sets the palette in light and dark mode. Do not hard-code a theme ID or hex value, and do not add `dark:` color overrides. Do not read `ui/style/colors.css` or `ui/style/themes.json`. They are large generated files.
 
 ## Palette
 
-The palette includes `black`, `red`, `green`, `yellow`, `blue`, `magenta`, `cyan`, `white`, and the bright versions of those colors. The shared `Color` type excludes `black` and `bright-black`. Some component props accept those two colors explicitly. Check the prop type before choosing a color.
+`black`, `red`, `green`, `yellow`, `blue`, `magenta`, `cyan`, `white`, and a `bright-` version of each.
 
-For custom content without a component color prop, use `bg-background` with `text-foreground`, or pair `bg-{color}` with `text-on-{color}`. Do not override component colors with Tailwind or CSS. Do not hard-code palette hex values.
+The `Color` type from `#lib/utils` includes all 16, and every color prop accepts it.
 
-For LayerChart, import `neoretroColors` from the project's utility module. The starter exports it from `#lib/utils`. Use it for chart marks, series, and configuration. Follow the installed LayerChart API and an existing chart example.
+## Color custom markup
 
-## Style custom markup
+Use this only when no component fits.
 
-For custom markup without a matching component, use the system utilities:
+Set `data-color`, then use `neoretro-clr`. It pairs the background with a readable text color:
 
-- Use `neoretro-border`, `neoretro-border-b`, `neoretro-border-t`, and `neoretro-border-l` for borders. Use `neoretro-shadow` and `neoretro-focus` for shadows and keyboard focus.
-- Use `neoretro-clr` for palette colors. Use `neoretro-hover`, `neoretro-selected`, and `neoretro-highlighted` for matching states. Use `neoretro-link` for text links. Use `neoretro-invalid` for invalid controls and `neoretro-disable` for disabled custom elements.
+```svelte
+<div data-color="yellow" class="neoretro-clr neoretro-border neoretro-shadow rounded p-4">...</div>
+```
 
-Do not use `neoretro-overlay` unless the user asks for opacity. Do not use opacity utilities or styles.
+For a full-width section without a border, use `data-color` with `bg-clr text-on-clr`.
 
-## Color attributes
+For the page's own colors, use `bg-background text-foreground`. To color one part, pair `bg-{color}` with `text-on-{color}`, such as `bg-bright-blue text-on-bright-blue`. Write full class names, because Tailwind cannot see built ones. Use `data-color` for a color held in a variable.
 
-`data-color` and related attributes are not arbitrary CSS colors. The Tailwind preset maps named values to paired foreground/background variables. The stylesheet maps standard, bright, and inverse palette names; component props may expose fewer values. Check the prop type before passing a value.
+`data-color` also accepts `inverse` and `{color}-inverse`, which swap background and text.
 
-For custom content using color utilities, set a supported `data-color` on the element. Set `data-hover-color` when using `neoretro-hover` or `neoretro-selected`. Set `data-highlighted-color` when using `neoretro-highlighted`. Follow a nearby component or demo. Do not invent `--clr` variables. Use this pattern only when no component color prop fits.
+## Utilities
 
-## Themes
+- Borders: `neoretro-border`, `neoretro-border-b`, `neoretro-border-t`, `neoretro-border-l`.
+- Shadow and focus: `neoretro-shadow`, `neoretro-focus`.
+- Links: `neoretro-link`.
+- Invalid and disabled states: `neoretro-invalid`, `neoretro-disable`.
+- Hover and selected: `neoretro-hover` or `neoretro-selected`, with `data-hover-color`.
+- Highlighted: `neoretro-highlighted`, with `data-highlighted-color`.
+- `neoretro-overlay` is translucent. Use it only when the user asks.
 
-Use the active theme and its light/dark modes. Do not hard-code a theme ID or palette hex value. Follow [integration.md](integration.md) for setup.
+Do not invent `--clr` variables.
+
+## Type
+
+`h1` to `h6` already have size, weight, and margins. Do not restyle them without a reason.
+
+## Charts
+
+Import `neoretroColors` from `#lib/utils`. Its keys are camelCase: `neoretroColors.brightBlue`, not `bright-blue`. Follow the installed LayerChart API and an existing chart demo.

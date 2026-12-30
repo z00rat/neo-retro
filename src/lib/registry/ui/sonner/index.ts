@@ -7,7 +7,7 @@ export { default as Toaster } from './sonner.svelte';
 export function toastWithColor(color: Color, message: string, options: ExternalToast = {}) {
   const style = [options.style, `--normal-bg: var(--color-${color}); --normal-text: var(--color-on-${color});`]
     .filter(Boolean)
-    .join(' ');
+    .join('; ');
 
   return toast(message, { ...options, style });
 }

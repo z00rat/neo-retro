@@ -18,7 +18,7 @@
   data-slot="dropdown-menu-radio-item"
   data-highlighted-color={getColor()}
   class={cn(
-    'group gap-2 rounded neoretro-highlighted py-1.5 ps-8 pe-2 text-sm data-disabled:neoretro-disable relative flex items-center outline-hidden select-none',
+    'group gap-2 rounded neoretro-highlighted py-1.5 ps-8 pe-2 text-sm data-disabled:neoretro-disable relative flex cursor-pointer items-center outline-hidden select-none',
     className,
   )}
   {...restProps}

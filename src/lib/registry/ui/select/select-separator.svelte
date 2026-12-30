@@ -9,7 +9,7 @@
     color = 'black',
     ...restProps
   }: SeparatorPrimitive.RootProps & {
-    color?: 'black' | 'bright-black' | Color;
+    color?: Color;
   } = $props();
 </script>
 

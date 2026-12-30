@@ -10,11 +10,6 @@
   }: WithElementRef<HTMLAttributes<HTMLDivElement>> = $props();
 </script>
 
-<div
-  bind:this={ref}
-  data-slot="popover-title"
-  class={cn('text-base font-bold tracking-tight', className)}
-  {...restProps}
->
+<div bind:this={ref} data-slot="popover-title" class={cn('text-lg font-bold tracking-tight', className)} {...restProps}>
   {@render children?.()}
 </div>

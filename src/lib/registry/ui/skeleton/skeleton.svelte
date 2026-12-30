@@ -9,7 +9,7 @@
     noShadow,
     ...restProps
   }: WithoutChildren<WithElementRef<HTMLAttributes<HTMLDivElement>>> & {
-    color: 'black' | 'bright-black' | Color;
+    color: Color;
     noShadow?: boolean;
   } = $props();
 </script>

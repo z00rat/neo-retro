@@ -22,7 +22,7 @@
     effectiveLineLimit,
     hasTruncatedLines,
     initialViewMode,
-    isClickToExpand,
+    overflowsPreview,
     showBodyContent,
     toggleHeaderCollapse,
     type ViewMode,
@@ -148,7 +148,10 @@
   const visibleBodyHeight = $derived(
     maxHeight ? Math.min(Number.parseFloat(maxHeight), naturalBodyHeight) : naturalBodyHeight,
   );
-  const clickToExpand = $derived(isClickToExpand(viewMode));
+  const overflows = $derived(overflowsPreview(lines, totalLines));
+  const clickToExpand = $derived(viewMode === 'hidden' || truncated);
+  // A preview that already shows every line counts as expanded.
+  const expanded = $derived(viewMode === 'full' || (viewMode === 'lines' && (hasExpanded || !overflows)));
   const codePreClass = $derived(cn('m-0 p-4 leading-6', !wrap && 'min-w-max', wrap && 'break-all whitespace-pre-wrap'));
 
   $effect(() => {
@@ -197,7 +200,7 @@
 
   function toggleCollapse() {
     if (viewMode === 'full') hasExpanded = true;
-    const nextViewMode = toggleHeaderCollapse(viewMode, lines, hasExpanded);
+    const nextViewMode = toggleHeaderCollapse(viewMode, overflows, hasExpanded);
     if (nextViewMode === 'full') hasExpanded = true;
     viewMode = nextViewMode;
   }
@@ -372,12 +375,12 @@
             {color}
             size="icon-sm"
             onclick={toggleCollapse}
-            aria-label={viewMode === 'full' || (viewMode === 'lines' && hasExpanded) ? 'Collapse code' : 'Expand code'}
+            aria-label={expanded ? 'Collapse code' : 'Expand code'}
           >
             <ChevronDownIcon
               class={cn(
                 'size-4 pointer-events-none shrink-0 transition-transform duration-200',
-                (viewMode === 'full' || (viewMode === 'lines' && hasExpanded)) && 'rotate-180',
+                expanded && 'rotate-180',
               )}
             />
           </Button>

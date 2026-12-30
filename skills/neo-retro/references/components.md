@@ -1,41 +1,81 @@
-# Choosing components
+# Components
 
-Neo-Retro follows shadcn-svelte conventions, with heavily customized components and APIs. Use its components when they match the UI behavior; keep semantic HTML for page structure and content without a matching component.
+Search `./src/lib/components/ui/` and `./src/lib/components/` before you build custom markup or add an item. Then confirm exports and props in the component's `index.ts` and `.svelte` files.
+
+## Required color props
+
+`Root` means `X.Root`. Children inherit the color, so set it on the part named here.
+
+One `color` prop:
+
+- On the component: `Alert`, `Badge`, `Button`, `ButtonGroup.Text`, `Checkbox`, `Item.Media`, `Item.Root`, `Kbd`, `Skeleton`, `Slider`, `Switch`, `Toggle`.
+- On `Root`: `Card`, `Carousel`, `Command`, `Menubar`, `NavigationMenu`, `RadioGroup`, `Select`, `ToggleGroup`.
+- On `Content`: `ContextMenu`, `Dialog`, `DropdownMenu`, `HoverCard`, `Popover`, `Sheet`, `Tooltip`.
+- On other parts: `Breadcrumb.List`, `Chart.Tooltip`, `Command.Dialog`, `InputGroup.Button`, `Sheet.Close`.
+
+Several color props:
+
+- `Accordion.Root`: `triggerColor`, `contentColor`.
+- `AlertDialog.Root`: `color`, `actionColor`, `cancelColor`.
+- `Calendar`, `RangeCalendar`: `color`, `selectedColor`.
+- `CodeBlock`: `color`, `headerColor`.
+- `Image`: `color`, `cancelColor`, `resetColor`, `downloadColor`, `prevNextColor`.
+- `Media`: `playButtonColor`, `seekButtonColor`, `controlButtonColor`, `selectorColor`, `actionButtonColor`, `linkColor`, `waveformColor`.
+- `Pagination.Root`: `activeColor`, `inactiveColor`.
+- `Progress`: `indicatorColor` (`trackColor` is optional).
+- `Sidebar.Provider`: `color`, `activeColor`.
+- `Table.Root`: `headerColor`, `rowColor`.
+- `Tabs.Root`: `activeColor`, `inactiveColor`.
+
+Color is optional on `Input`, `InputOTP`, `ScrollArea`, `Separator`, `Spinner`, `Textarea`, `Sonner`, and menu items.
 
 ## Choose by UI job
 
-- **Actions.** Use `Button` for button actions and `Button href` for button-styled links. Keep anchors for text links. Use `ButtonGroup` for related actions and `ToggleGroup` for grouped toggle buttons.
-- **Navigation.** Prefer `NavigationMenu` when site navigation needs its menu behavior. Use semantic `<nav>` links for simple inline navigation. For a page header, keep primary links centered when requested and place utilities such as `ThemePicker` at the right edge; inspect the component layout and preserve its built-in spacing. Use `Tabs` for related panels and `Breadcrumb` for breadcrumb trails. Use `Sidebar` only when the user requests it.
-- **Inputs.** Use `Input` for text-like `<input>` controls, `Textarea` for `<textarea>`, `Select` for `<select>`, and `Slider` for range input. Use `Calendar`, `RangeCalendar`, or `InputOTP` for matching controls.
-- **Choices.** Use `Switch` for one on/off setting. Use `Checkbox` to select multiple items of the same kind. Use `RadioGroup` for one choice from a set and `Toggle` for one pressed or unpressed control.
-- **Forms.** Wrap each labeled control in `Field.Field`. Add `Field.Description` or `Field.Error` when needed. Group related controls with `Field.FieldSet` and `Field.Legend`. Use `InputGroup` for content attached to an input.
-- **Content.** Use `Card` for a distinct titled or actionable group. Use `Item` for a structured row and `Badge` for compact status or tags, not body text. Use `AspectRatio` to preserve media proportions.
-- **Data.** Use `Progress` for `<progress>` or other measurable completion. Use `Table` for simple `<table>` content. For dynamic data, large datasets, or tables with controls, use the TanStack Svelte Table helpers exported from `#lib/components/ui/data-table/index.js` and compose them with `Table`; there is no `DataTable` component. Set `Table.Root`'s required `headerColor` and `rowColor`, `Progress`'s `indicatorColor`, and `Pagination.Root`'s `activeColor` and `inactiveColor`; mark each `Pagination.Link` with `isActive` as appropriate. Add `Pagination` when a dataset spans multiple pages.
-- **Errors and notifications.** Use `Alert` for in-page errors and important messages. Reserve `Errors` for SvelteKit's `+error.svelte` page. Add `Sonner` only when the user asks for it. Check its optional `color` prop and the app's toaster setup first.
-- **Disclosure and overlays.** Use `Collapsible` for one `<details>` disclosure and `Accordion` for related disclosures. Use `AlertDialog` for confirmation, `Dialog` for modal content, and `Sheet` for an edge panel.
-- **Menus and help.** Use `DropdownMenu` for button actions, `ContextMenu` for context actions, and `Menubar` for app menus. Use `Popover` or `HoverCard` for supplementary content. Use `Tooltip` for a brief label.
-- **Media.** Use `Image` for local content images with generated metadata. Use native `<img>` for remote or dynamic images without `ImageMeta`. Use `Avatar` for a person's avatar and fallback. Use `Media` for video or audio playback and `Carousel` for a navigable sequence.
-- **Other utilities.** Use `CodeBlock` for `<pre>` content that needs highlighting or copy. Use `Separator` for a visual `<hr>`, and `Kbd` for key labels. Use `QRCode` for QR codes, `Resizable` for adjustable panes, and `ScrollArea` for a bounded scroll region.
-- **Loading.** Use `Skeleton` placeholders while content loads. Use `Spinner` while an action or operation runs.
-- **Command palettes.** Do not add a global `Command` palette unless the user asks for it.
-- **Backgrounds.** Use `BackgroundPattern` only as a decorative background behind colored `Card` or `Item` surfaces. The pattern marks and the section background are separate color choices: keep the marks visible against the section background, and keep content on a readable surface. When possible, choose different colors for a surface and its parent section, and for a component and its containing surface, so neighboring layers do not visually merge.
+Use a component in place of the matching native control. Keep semantic HTML for structure, headings, paragraphs, lists, and text links.
 
-## Replace native controls
+- Actions: `Button` for `<button>`, `Button href` for a button-styled link. `ButtonGroup` for related actions.
+- Navigation: `NavigationMenu` for menu behavior, plain `<nav>` links for simple inline navigation, `Tabs` for related panels, `Breadcrumb` for trails. Use `Sidebar` only when the user asks.
+- Page header: center the primary links if the user asks, and put utilities such as `ThemePicker` at the right edge.
+- Inputs: `Input`, `Textarea`, `Select`, `Slider` (range), `Calendar`, `RangeCalendar`, `InputOTP`.
+- Choices: `Switch` for one setting, `Checkbox` for several of a kind, `RadioGroup` for one of a set, `Toggle` for one pressed state, `ToggleGroup` for grouped toggles.
+- Forms: put each labeled control in `Field.Field`. Add `Field.Description` or `Field.Error` as needed. Set `aria-invalid` on a control to show that its value is invalid. Group with `Field.FieldSet` and `Field.Legend`. Use `InputGroup` for content attached to an input.
+- Field rows: for a `Switch` or `Checkbox` beside its label, set `orientation="horizontal"` on `Field.Field`.
+- `Select`: `Select.Root` needs `type="single"` or `type="multiple"`. `Select.Trigger` shows only what you put in it, so render the selected label yourself.
+- Content: `Card` for a titled group, `Item` for a structured row, `Badge` for short status (not body text), `AspectRatio` for media proportions.
+- Data: `Progress`, `Table`, `Pagination` for multiple pages.
+- Messages: `Alert` in the page, `Errors` only in SvelteKit's `+error.svelte`, `Sonner` only when the user asks.
+- Disclosure and overlays: `Collapsible` for one disclosure, `Accordion` for several, `AlertDialog` to confirm, `Dialog` for modal content, `Sheet` for an edge panel.
+- Menus and help: `DropdownMenu` for button actions, `ContextMenu`, `Menubar` for app menus, `Popover` or `HoverCard` for extra content, `Tooltip` for a short label. Add a global `Command` palette only when the user asks.
+- Media: `Image` for local images with generated metadata, `<img>` for remote or dynamic ones, `Avatar` for people, `Media` for video and audio, `Carousel` for a sequence.
+- Other: `CodeBlock` for code, `Separator` for `<hr>`, `Kbd`, `QRCode`, `Resizable`, `ScrollArea`, `Skeleton` while content loads, `Spinner` while an action runs, `BackgroundPattern` for section backgrounds.
+- Icons: import from `@lucide/svelte/icons/<name>`.
 
-Use the matching component for an interactive control: `<button>` → `Button`; text-like `<input>` → `Input`; `<textarea>` → `Textarea`; `<select>` → `Select`; `<input type="checkbox">` → `Checkbox`; `<input type="radio">` → `RadioGroup`; `<input type="range">` → `Slider`; and `<progress>` → `Progress`. Use `Table` for simple `<table>` content and the TanStack helpers with `Table` for controlled or large tables. Use `Collapsible` for a single `<details>` disclosure and `Accordion` for related disclosures. Use `CodeBlock` for code in `<pre>` when highlighting or copy is needed; use `Separator` for a visual `<hr>`. Use `Image` for local content images with metadata and `<img>` for remote or dynamic images without `ImageMeta`. Keep semantic HTML for document structure, headings, paragraphs, lists, and simple navigation links. Verify each component's API before replacing native markup.
+## Registry blocks
 
-## Custom component notes
+Blocks are not included in `add --all`. Check `./src/lib/components/` for them first.
 
-- `Image` handles one image or a responsive gallery with preview, zoom, download, and navigation. Pass `meta` for one image or `images` for a collection. Set the required `color`, `cancelColor`, `resetColor`, `downloadColor`, and `prevNextColor` props. Generate metadata with `bun run src/lib/components/ui/image/generate-meta.ts <source-dir> <assets-dir> <meta-dir>`. Put generated image assets under `static/` when they need public URLs. Check the installed `ImageMeta` type. Do not hand-write metadata.
-- `Media` wraps the Video.js 10 audio/video player. Check its installed props for sources, `viewType`, poster, tracks, aspect ratio, and waveform data. Set all seven required color props: `playButtonColor`, `seekButtonColor`, `controlButtonColor`, `selectorColor`, `actionButtonColor`, `linkColor`, and `waveformColor`. If audio waveform data is needed, run `bun run src/lib/components/ui/media/generate-waveform.ts <audio-file> <output.json>`; the script requires `ffmpeg` on `PATH`.
-  For player setup or provider APIs, read `./.agents/skills/videojs/SKILL.md`. For custom controls or player interactions, read `./.agents/skills/videojs-ui/SKILL.md`. Routine use of `Media` needs neither skill. Neo-Retro rules govern component colors, opacity, and visual style. Inspect the installed component; do not guess Video.js APIs.
-- `Chart` wraps LayerChart. Keep the complete chart inside `Chart.Container`, pass its required `config`, and give it explicit responsive dimensions such as `class="h-64 w-full min-w-0 aspect-auto"`. Give the parent `min-w-0` and enough space for axis labels; do not add `overflow-hidden`, which can clip them. Pass the required `color` to `Chart.Tooltip`. Import `neoretroColors` from the project's utility module; the starter exports it from `#lib/utils`. Use it for chart colors and do not hard-code palette hex values.
-- `CodeBlock` displays code with highlighting, copy, and view controls. Inspect its installed props and `CodeBlockVariant` type before use.
+- `ConfirmDialog`: `color`, `actionColor`, `cancelColor`.
+- `CopyButton`: `value`, `color`, `variant` (`icon` or `text`).
+- `PrivacyConsentBanner`: `color`, `actionColor`, `cancelColor`.
 
-Search `./src/lib/components/ui/` for a matching component before building custom markup. Check both `./src/lib/components/ui/` and the root `./src/lib/components/` for existing files before adding a component; registry block files there may be overwritten by `update:neo-retro`.
+Blocks import from `#lib/components/<name>.svelte`, not from `ui/`. `ConfirmDialog` takes `title`, `description`, `onConfirm`, and `bind:open`. Pass the trigger as a snippet and spread `props` on it:
 
-## Inspect before using
+```svelte
+<ConfirmDialog color="white" actionColor="red" cancelColor="white" onConfirm={remove}>
+  {#snippet children({ props })}
+    <Button color="red" {...props}>Delete project</Button>
+  {/snippet}
+</ConfirmDialog>
+```
 
-Inspect the installed `index.ts` and relevant `.svelte` file to confirm exports, props, and behavior. Check a demo when available, then verify its API against the installed source. In the Neo-Retro starter, components live under `./src/lib/components/ui/<component>/`.
+## Component notes
 
-Do not guess props, events, component parts, aliases, or whether a component replaces a native element. If its API cannot be verified, report what needs checking. Preserve keyboard interaction, focus management, accessible names, and native semantics.
+- Data tables: there is no `DataTable` component. For simple data, use `Table`. For sorting, filtering, pagination, or large data, use `createTable`, `FlexRender`, `renderComponent`, and `renderSnippet` from `#lib/components/ui/data-table/index.js` with `Table`. They are TanStack Table v9, so `createSvelteTable` does not exist.
+- `Pagination`: set `isActive` on the current `Pagination.Link`.
+- `Table` draws its own border and shadow. `headerColor` colors the head, and `rowColor` colors the rows. Choose both to stand out from the surface around the table.
+- `BackgroundPattern` fills its parent by default, so give the parent `relative isolate overflow-hidden` and put content in a `relative z-10` wrapper.
+- `Sonner`: import `Toaster` and `toastWithColor(color, message)` from the `sonner` folder. Check that the app renders a `Toaster`.
+- `Chart` wraps LayerChart. Keep the whole chart in `Chart.Container`, pass `config`, and set a responsive size such as `class="h-64 w-full min-w-0 aspect-auto"`. Give the parent `min-w-0` and room for axis labels. Do not add `overflow-hidden`, which clips them. Use `neoretroColors` for chart colors.
+- `Image`: pass `meta` for one image or `images` for a gallery. Never write metadata by hand. Run `bun run src/lib/components/ui/image/generate-meta.ts <source-dir> <assets-dir> <meta-dir>`. Put assets in `static/` if they need public URLs.
+- `Media` wraps Video.js 10. Check its props for sources, `viewType`, poster, tracks, aspect ratio, and waveform data. To generate waveform data, run `bun run src/lib/components/ui/media/generate-waveform.ts <audio-file> <output.json>` (needs `ffmpeg`). For provider or player setup, read `./.agents/skills/videojs/SKILL.md`. For custom controls, read `./.agents/skills/videojs-ui/SKILL.md`.
+- Dialogs, menus, selects, and popovers use Bits UI. Keep their trigger and content structure and state bindings. Do not replace their focus, keyboard, or portal behavior with custom markup.

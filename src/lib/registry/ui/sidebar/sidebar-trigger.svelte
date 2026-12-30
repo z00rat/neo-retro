@@ -28,7 +28,7 @@
   color={sidebarColor().color as Color}
   noShadow
   size="icon"
-  class={cn('size-7 hover:bg-transparent', className)}
+  class={cn('hover:bg-transparent', className)}
   type="button"
   onclick={(e) => {
     onclick?.(e);

@@ -951,7 +951,7 @@
               variant="none"
               classes={{
                 container:
-                  'neoretro-border neoretro-shadow neoretro-clr min-w-36 gap-1.5 rounded-sm px-2.5 py-1.5 text-xs grid items-start',
+                  'neoretro-border neoretro-shadow neoretro-clr min-w-36 gap-1.5 rounded px-2.5 py-1.5 text-xs grid items-start',
               }}
               props={{ container: { 'data-color': 'white' } }}
             >

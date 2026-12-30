@@ -11,6 +11,7 @@
     color,
     size,
     class: className,
+    onclick,
     ...restProps
   }: Omit<ButtonProps, 'children' | 'href' | 'color'> & {
     value: string;
@@ -21,7 +22,10 @@
   let copied = $state(false);
   let timer: ReturnType<typeof setTimeout> | undefined;
 
-  async function copy() {
+  async function copy(event: MouseEvent) {
+    onclick?.(event as Parameters<NonNullable<typeof onclick>>[0]);
+    if (event.defaultPrevented) return;
+
     if (!navigator.clipboard) {
       console.warn('Clipboard API not available');
       return;
@@ -41,7 +45,14 @@
 </script>
 
 {#if variant === 'icon'}
-  <Button {color} size={size === 'sm' ? 'icon-sm' : 'icon'} class={cn('z-10', className)} onclick={copy} {...restProps}>
+  <Button
+    {color}
+    size={size === 'sm' || size === 'icon-sm' ? 'icon-sm' : 'icon'}
+    class={cn('z-10', className)}
+    onclick={copy}
+    aria-label={copied ? 'Copied' : 'Copy'}
+    {...restProps}
+  >
     {#if copied}
       <CheckIcon class="size-4" />
     {:else}

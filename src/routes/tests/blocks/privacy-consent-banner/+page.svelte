@@ -30,7 +30,7 @@
     acceptText="Agree & Continue"
     declineText="Decline & Exit"
     color="white"
-    acceptColor="green"
-    declineColor="white"
+    actionColor="green"
+    cancelColor="white"
   />
 </div>

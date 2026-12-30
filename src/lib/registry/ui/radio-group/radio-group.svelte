@@ -10,7 +10,7 @@
     value = $bindable(''),
     ...restProps
   }: RadioGroupPrimitive.RootProps & {
-    color: 'black' | 'bright-black' | Color;
+    color: Color;
   } = $props();
 
   setContext('radioGroupColor', () => color);

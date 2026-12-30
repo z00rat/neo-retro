@@ -5,14 +5,16 @@
   let {
     ref = $bindable(null),
     class: className,
+    noShadow = false,
     color,
     sideOffset = 4,
     align = 'center',
     portalProps,
     ...restProps
   }: PopoverPrimitive.ContentProps & {
-    color: 'black' | 'bright-black' | Color;
+    color: Color;
     portalProps?: PopoverPrimitive.PortalProps;
+    noShadow?: boolean;
   } = $props();
 </script>
 
@@ -24,7 +26,8 @@
     {align}
     data-color={color}
     class={cn(
-      'mt-0.5 w-72 neoretro-shadow rounded neoretro-border neoretro-clr p-4 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 neoretro-animate z-50 outline-none',
+      'mt-0.5 w-72 rounded neoretro-border neoretro-clr p-4 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 neoretro-animate z-50 origin-(--bits-popover-content-transform-origin) outline-none',
+      noShadow ? '' : 'neoretro-shadow',
       className,
     )}
     {...restProps}

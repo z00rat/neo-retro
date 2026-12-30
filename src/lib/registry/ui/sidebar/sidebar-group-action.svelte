@@ -20,7 +20,7 @@
 
   const mergedProps = $derived({
     class: cn(
-      'outline-hidden absolute right-3 top-3.5 flex aspect-square w-5 items-center justify-center rounded p-0 transition-[transform,color,background-color] focus-visible:ring-2 [&>svg]:size-4 [&>svg]:shrink-0 hover:bg-on-clr hover:text-clr',
+      'absolute right-3 top-3.5 flex aspect-square w-5 items-center justify-center rounded p-0 transition-[transform,color,background-color] focus-visible:neoretro-focus [&>svg]:size-4 [&>svg]:shrink-0 hover:bg-on-clr hover:text-clr',
       // Increases the hit area of the button on mobile.
       'after:absolute after:-inset-2 md:after:hidden group-data-[collapsible=icon]:hidden',
       className,
@@ -35,7 +35,7 @@
 {#if child}
   {@render child({ props: mergedProps })}
 {:else}
-  <button bind:this={ref} {...mergedProps}>
+  <button bind:this={ref} type="button" {...mergedProps}>
     {@render children?.()}
   </button>
 {/if}

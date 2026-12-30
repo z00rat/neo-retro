@@ -3,10 +3,10 @@
   import SearchIcon from '@lucide/svelte/icons/search';
   import ShuffleIcon from '@lucide/svelte/icons/shuffle';
   import StarIcon from '@lucide/svelte/icons/star';
-  import { Button } from '#lib/registry/ui/button/index.js';
-  import * as Dialog from '#lib/registry/ui/dialog/index.js';
-  import * as InputGroup from '#lib/registry/ui/input-group/index.js';
-  import * as ToggleGroup from '#lib/registry/ui/toggle-group/index.js';
+  import { Button } from '#lib/registry/ui/button/index.ts';
+  import * as Dialog from '#lib/registry/ui/dialog/index.ts';
+  import * as InputGroup from '#lib/registry/ui/input-group/index.ts';
+  import * as ToggleGroup from '#lib/registry/ui/toggle-group/index.ts';
   import type { Color } from '#lib/utils.ts';
   import { theme } from 'mode-watcher';
   import { onMount } from 'svelte';
@@ -20,7 +20,7 @@
     backgroundColor = 'yellow',
   }: {
     class?: string;
-    backgroundColor?: 'black' | 'bright-black' | Color;
+    backgroundColor?: Color;
   } = $props();
   let searchQuery = $state('');
   let modeFilter = $state<'all' | 'light' | 'dark'>('all');
@@ -108,7 +108,8 @@
   });
   let orderedThemes = $derived(sections.flatMap((section) => section.items));
   let previewTheme = $derived<ThemeOption>(
-    themeMap.get(highlightedId ?? theme.current ?? '') ?? orderedThemes[0] ?? Themes[0],
+    // While searching, Enter applies the preview, so it must be a result rather than the current theme.
+    themeMap.get(highlightedId ?? (query ? '' : (theme.current ?? ''))) ?? orderedThemes[0] ?? Themes[0],
   );
 
   function choose(id: string) {
@@ -124,7 +125,10 @@
       const next = orderedThemes[Math.min(Math.max(index + step, 0), orderedThemes.length - 1)];
       if (!next) return;
       highlightedId = next.id;
-      list?.querySelector(`[data-row="${next.id}"]`)?.scrollIntoView({ block: 'nearest' });
+      const row = list?.querySelector(`[data-row="${next.id}"]`);
+      row?.scrollIntoView({ block: 'nearest' });
+      // Arrowing within the list moves focus too, so Enter applies the highlighted row.
+      if (event.currentTarget instanceof HTMLButtonElement) row?.querySelector('button')?.focus();
     } else if (event.key === 'Enter') {
       const target = index === -1 ? orderedThemes[0] : orderedThemes[index];
       if (target) choose(target.id);
@@ -137,7 +141,7 @@
   }
 </script>
 
-<Dialog.Root>
+<Dialog.Root onOpenChange={() => (highlightedId = null)}>
   <Dialog.Trigger>
     {#snippet child({ props })}
       <Button {...props} color="yellow" size="icon" class={className}>
@@ -148,7 +152,7 @@
   </Dialog.Trigger>
   <Dialog.Content
     color={backgroundColor}
-    class="gap-3 p-4 sm:max-w-4xl sm:p-6 max-sm:h-dvh max-sm:max-w-full max-sm:rounded-none flex flex-col"
+    class="gap-3 p-4 sm:max-w-4xl sm:p-6 max-sm:h-dvh max-sm:max-h-dvh max-sm:max-w-full max-sm:rounded-none flex flex-col"
   >
     <Dialog.Header class="relative z-10">
       <Dialog.Title>Choose a theme</Dialog.Title>
@@ -222,10 +226,11 @@
                   type="button"
                   aria-label={`Apply ${item.label} theme`}
                   aria-current={item.id === theme.current ? 'true' : undefined}
-                  class="neoretro-focus min-h-11 min-w-0 gap-2 px-2 flex flex-1 items-center justify-between text-left"
+                  class="neoretro-focus min-h-11 min-w-0 gap-2 px-2 flex flex-1 items-center justify-between text-left focus-visible:-outline-offset-4!"
                   onpointerenter={(event) => {
                     if (event.pointerType === 'mouse') highlightedId = item.id;
                   }}
+                  onfocus={() => (highlightedId = item.id)}
                   onclick={() => choose(item.id)}
                   onkeydown={(event) => {
                     if (event.key !== 'Enter') handleKeys(event);
@@ -242,7 +247,7 @@
                   type="button"
                   aria-label={`Favourite ${item.label}`}
                   aria-pressed={favorites.includes(item.id)}
-                  class="neoretro-focus size-11 flex shrink-0 items-center justify-center"
+                  class="neoretro-focus size-11 flex shrink-0 items-center justify-center focus-visible:-outline-offset-4!"
                   onclick={() => toggleFavorite(item.id)}
                 >
                   <StarIcon class={`size-4 ${favorites.includes(item.id) ? 'fill-current' : ''}`} />
@@ -255,9 +260,9 @@
     </div>
 
     <Dialog.Footer class="relative z-10 flex-row justify-end" showCloseButton closeColor="red">
-      <Dialog.Close>
+      <Dialog.Close onclick={() => resetToDefaultTheme()}>
         {#snippet child({ props })}
-          <Button {...props} color="magenta" onclick={() => resetToDefaultTheme()}>Reset</Button>
+          <Button {...props} color="magenta">Reset</Button>
         {/snippet}
       </Dialog.Close>
     </Dialog.Footer>

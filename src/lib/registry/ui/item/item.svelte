@@ -28,7 +28,7 @@
     props: {
       ...restProps,
       class: cn(
-        'group/item neoretro-focus flex flex-wrap items-center rounded text-sm outline-none transition-colors duration-100 neoretro-border neoretro-clr',
+        'group/item neoretro-focus mb-2 flex flex-wrap items-center rounded text-sm outline-none transition-colors duration-100 neoretro-border neoretro-clr',
         !noShadow && 'neoretro-shadow',
         size === 'default' && 'gap-4 p-4',
         size === 'sm' && 'gap-2.5 px-4 py-3',

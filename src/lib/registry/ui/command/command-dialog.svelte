@@ -28,14 +28,14 @@
 </script>
 
 <Dialog.Root bind:open {...restProps}>
-  <Dialog.Header class="sr-only">
-    <Dialog.Title>{title}</Dialog.Title>
-    <Dialog.Description>{description}</Dialog.Description>
-  </Dialog.Header>
-  <Dialog.Content {color} class="neoretro-shadow p-0 overflow-hidden" {portalProps}>
+  <Dialog.Content {color} class="p-0 overflow-hidden" {portalProps}>
+    <Dialog.Header class="sr-only">
+      <Dialog.Title>{title}</Dialog.Title>
+      <Dialog.Description>{description}</Dialog.Description>
+    </Dialog.Header>
     <Command
       {color}
-      class="**:data-command-group:px-2 **:data-command-input:h-10 sm:**:data-command-input:h-12 **:data-command-item:px-2 **:data-command-item:py-2.5 sm:**:data-command-item:py-3 **:data-[slot=command-input-wrapper]:h-10 sm:**:data-[slot=command-input-wrapper]:h-12 [&_[data-command-group]:not([hidden])_~[data-command-group]]:pt-0 [&_[data-command-input-wrapper]_svg]:size-4 sm:[&_[data-command-input-wrapper]_svg]:size-5 [&_[data-command-item]_svg]:size-4 sm:[&_[data-command-item]_svg]:size-5"
+      class="**:data-command-group:px-2 **:data-command-input:h-10 sm:**:data-command-input:h-12 **:data-command-item:px-2 **:data-command-item:py-2.5 sm:**:data-command-item:py-3 **:data-[slot=command-input-wrapper]:h-10 sm:**:data-[slot=command-input-wrapper]:h-12 [&_[data-command-group]:not([hidden])_~[data-command-group]]:pt-0 [&_[data-slot=command-input-wrapper]_svg]:size-4 sm:[&_[data-slot=command-input-wrapper]_svg]:size-5 [&_[data-command-item]_svg]:size-4 sm:[&_[data-command-item]_svg]:size-5"
       {...restProps}
       bind:value
       bind:ref

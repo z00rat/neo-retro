@@ -1,10 +1,10 @@
 <script lang="ts">
-  import { cn, type Color, type WithElementRef, type WithoutChildren } from '#lib/utils.js';
+  import { cn, type Color, type WithElementRef, type WithoutChildren } from '#lib/utils.ts';
   import { getChartContext, Tooltip as TooltipPrimitive } from 'layerchart';
   import type { Snippet } from 'svelte';
   import type { HTMLAttributes } from 'svelte/elements';
 
-  import { getPayloadConfigFromPayload, useChart, type TooltipPayload } from './chart-utils.js';
+  import { getPayloadConfigFromPayload, useChart, type TooltipPayload } from './chart-utils.ts';
 
   function defaultFormatter(value: unknown) {
     return String(value);
@@ -54,8 +54,9 @@
   const chart = useChart();
   const tooltipCtx = getChartContext().tooltip;
 
-  // Only series with a value (item-based charts like Pie/Arc set a value for the hovered item only)
-  const visibleSeries = $derived(tooltipCtx.series.filter((s) => s.value !== undefined));
+  // Skip series hidden via the legend and series without a value (gaps are null; item-based charts
+  // like Pie/Arc set a value for the hovered item only)
+  const visibleSeries = $derived(tooltipCtx.series.filter((s) => s.visible !== false && s.value != null));
 
   const formattedLabel = $derived.by(() => {
     if (hideLabel || !tooltipCtx.data || !visibleSeries.length) return null;
@@ -63,7 +64,7 @@
     const [item] = visibleSeries;
     const key = labelKey ?? item?.key ?? item?.label ?? 'value';
 
-    const itemConfig = getPayloadConfigFromPayload(chart.config, item, key);
+    const itemConfig = (labelKey && chart.config[labelKey]) || getPayloadConfigFromPayload(chart.config, item, key);
 
     const dataLabel =
       dataLabelKey && tooltipCtx.data && typeof tooltipCtx.data === 'object'
@@ -75,7 +76,7 @@
         ? (chart.config[label as keyof typeof chart.config]?.label ?? label)
         : (itemConfig?.label ?? item.label));
 
-    if (value === undefined) return null;
+    if (value == null) return null;
     if (!labelFormatter) return value;
     return labelFormatter(value, visibleSeries);
   });
@@ -84,7 +85,7 @@
 </script>
 
 {#snippet TooltipLabel()}
-  {#if formattedLabel}
+  {#if formattedLabel || formattedLabel === 0}
     <div class={cn('font-medium', labelClassName)}>
       {#if typeof formattedLabel === 'function'}
         {@render formattedLabel()}
@@ -99,7 +100,7 @@
   <div
     bind:this={ref}
     class={cn(
-      'neoretro-border neoretro-shadow neoretro-clr gap-1.5 rounded-sm px-2.5 py-1.5 text-xs min-w-36 grid items-start',
+      'neoretro-border neoretro-shadow neoretro-clr gap-1.5 rounded px-2.5 py-1.5 text-xs min-w-36 grid items-start',
       className,
     )}
     data-color={color}
@@ -119,7 +120,7 @@
             indicator === 'dot' && 'items-center',
           )}
         >
-          {#if formatter && item.value !== undefined && item.label}
+          {#if formatter && item.label}
             {@render formatter({
               value: item.value,
               name: item.label,
@@ -134,7 +135,7 @@
               <div
                 style:background-color={indicator === 'dashed' ? 'transparent' : indicatorColor}
                 style:border-color={indicatorColor}
-                class={cn('rounded-xs shrink-0 border', {
+                class={cn('rounded shrink-0 border', {
                   'size-2.5': indicator === 'dot',
                   'w-1 h-full': indicator === 'line',
                   'w-0 border-[1.5px] border-dashed': indicator === 'dashed',
@@ -156,11 +157,9 @@
                   {itemConfig?.label || item.label}
                 </span>
               </div>
-              {#if item.value !== undefined}
-                <span class="text-on-clr font-mono font-medium whitespace-nowrap tabular-nums">
-                  {item.value.toLocaleString()}
-                </span>
-              {/if}
+              <span class="text-on-clr font-mono font-medium whitespace-nowrap tabular-nums">
+                {item.value.toLocaleString()}
+              </span>
             </div>
           {/if}
         </div>

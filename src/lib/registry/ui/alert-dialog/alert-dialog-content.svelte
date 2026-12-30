@@ -10,10 +10,12 @@
   let {
     ref = $bindable(null),
     class: className,
+    noShadow = false,
     portalProps,
     ...restProps
   }: WithoutChild<AlertDialogPrimitive.ContentProps> & {
     portalProps?: WithoutChildrenOrChild<ComponentProps<typeof AlertDialogPortal>>;
+    noShadow?: boolean;
   } = $props();
 
   const getColor = getContext<() => string>('alertDialogColor');
@@ -26,7 +28,8 @@
     data-slot="alert-dialog-content"
     data-color={getColor()}
     class={cn(
-      'neoretro-shadow gap-4 rounded neoretro-border neoretro-clr p-6 neoretro-animate sm:max-w-lg fixed inset-s-[50%] top-[50%] z-50 grid w-full max-w-[calc(100%-2rem)] translate-[-50%] duration-200',
+      'gap-4 rounded neoretro-border neoretro-clr p-6 neoretro-animate sm:max-w-lg fixed inset-s-[50%] top-[50%] z-50 grid max-h-[calc(100dvh-2rem)] w-full max-w-[calc(100%-2rem)] translate-[-50%] overflow-y-auto',
+      noShadow ? '' : 'neoretro-shadow',
       className,
     )}
     {...restProps}

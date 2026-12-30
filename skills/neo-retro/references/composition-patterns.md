@@ -1,28 +1,35 @@
 # Composition patterns
 
-These examples use the Neo-Retro starter's `#lib/components/ui` alias. In another project, adapt imports to its configured aliases. Confirm each API in [components.md](components.md) or the installed source.
+These examples use the starter's `#lib/components/ui` alias. Import compound components as namespaces and single controls by name.
 
-## Card with a clear action
+## Page section with a pattern
+
+The section sets the background with `data-color`. The pattern marks take the section's text color. The content sits on a `Card` in a different color.
 
 ```svelte
 <script lang="ts">
+  import { BackgroundPattern } from '#lib/components/ui/background-pattern/index.js';
   import { Button } from '#lib/components/ui/button/index.js';
   import * as Card from '#lib/components/ui/card/index.js';
 </script>
 
-<Card.Root color="cyan" class="max-w-md">
-  <Card.Header>
-    <Card.Title>Project settings</Card.Title>
-    <Card.Description>Manage the details your team sees.</Card.Description>
-  </Card.Header>
-  <Card.Content>
-    <p>Keep supporting information concise and easy to scan.</p>
-  </Card.Content>
-  <Card.Footer>
-    <Button color="blue">Save changes</Button>
-  </Card.Footer>
-</Card.Root>
+<section data-color="blue" class="bg-clr text-on-clr py-12 relative isolate overflow-hidden">
+  <BackgroundPattern pattern="cross" size={16} rotation={45} />
+  <div class="max-w-3xl px-4 relative z-10 container mx-auto">
+    <Card.Root color="white">
+      <Card.Header>
+        <Card.Title>Project status</Card.Title>
+        <Card.Description>All checks passed.</Card.Description>
+      </Card.Header>
+      <Card.Footer>
+        <Button color="magenta">View project</Button>
+      </Card.Footer>
+    </Card.Root>
+  </div>
+</section>
 ```
+
+Change both the color and the pattern in the next section. Pattern names: `dots`, `circles`, `grid`, `horizontal-lines`, `waves`, `checkerboard`, `cross`, `diamonds`, `hexagons`, `triangles`, `bricks`, `stars`, `truchet`, `isometric`.
 
 ## Labeled form control
 
@@ -34,40 +41,9 @@ These examples use the Neo-Retro starter's `#lib/components/ui` alias. In anothe
 
 <Field.Field>
   <Field.Label for="email">Email</Field.Label>
-  <Input id="email" type="email" autocomplete="email" placeholder="you@example.com" />
-  <Field.Description>Use the address where you receive updates.</Field.Description>
+  <Input id="email" type="email" autocomplete="email" />
+  <Field.Description>We send updates to this address.</Field.Description>
 </Field.Field>
 ```
 
-Associate the label and control with matching `for`/`id`; add real validation and error messaging when the form requires it. Do not use a placeholder as the only label.
-
-## Pattern behind a hero
-
-```svelte
-<script lang="ts">
-  import { BackgroundPattern } from '#lib/components/ui/background-pattern/index.js';
-  import { Button } from '#lib/components/ui/button/index.js';
-  import * as Card from '#lib/components/ui/card/index.js';
-</script>
-
-<section class="py-12 relative isolate overflow-hidden">
-  <BackgroundPattern pattern="cross" size={16} rotation={45} />
-  <div class="max-w-3xl px-4 relative z-10 container mx-auto">
-    <Card.Root color="blue">
-      <Card.Header>
-        <Card.Title>Project status</Card.Title>
-        <Card.Description>The pattern stays behind this readable surface.</Card.Description>
-      </Card.Header>
-      <Card.Footer>
-        <Button color="cyan">View project</Button>
-      </Card.Footer>
-    </Card.Root>
-  </div>
-</section>
-```
-
-## Compound and primitive components
-
-Import compound components as namespaces and standalone controls by name. Check the installed exports before choosing an import.
-
-Several interactive primitives are built on Bits UI. Preserve their trigger/content structure and state bindings. When customizing a dialog, menu, select, or popover, read its demo and source first; do not replace its focus, keyboard, or portal behavior with a hand-built visual imitation.
+Match `for` and `id`. A placeholder is not a label. Add validation and `Field.Error` when the form needs them.

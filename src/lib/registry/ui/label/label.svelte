@@ -9,7 +9,7 @@
   bind:ref
   data-slot="label"
   class={cn(
-    'text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:line-through',
+    'text-sm font-medium peer-disabled:neoretro-disable leading-none',
     (restProps.for || restProps.onclick) && 'cursor-pointer',
     className,
   )}

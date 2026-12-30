@@ -8,7 +8,7 @@
     color,
     ...restProps
   }: ComponentProps<typeof HourglassIcon> & {
-    color?: 'black' | 'bright-black' | Color;
+    color?: Color;
   } = $props();
 </script>
 

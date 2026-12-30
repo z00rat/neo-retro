@@ -34,12 +34,14 @@ export function displayHeight(limit: number | undefined): string | undefined {
   return `${limit * LINE_HEIGHT + BODY_PADDING + TRUNCATION_HINT_HEIGHT}px`;
 }
 
-export function toggleHeaderCollapse(viewMode: ViewMode, lines: number | undefined, hasExpanded: boolean): ViewMode {
-  if (viewMode === 'hidden') return 'full';
-  if (viewMode === 'lines') return hasExpanded ? 'hidden' : 'full';
-  return lines == null || lines === 0 ? 'hidden' : 'lines';
+/** Whether the code is longer than the `lines` preview, so a preview differs from the full code. */
+export function overflowsPreview(lines: number | undefined, totalLines: number): boolean {
+  const limit = lineCount(lines);
+  return limit != null && totalLines > limit;
 }
 
-export function isClickToExpand(viewMode: ViewMode): boolean {
-  return viewMode === 'hidden' || viewMode === 'lines';
+export function toggleHeaderCollapse(viewMode: ViewMode, overflows: boolean, hasExpanded: boolean): ViewMode {
+  if (viewMode === 'hidden') return 'full';
+  if (viewMode === 'lines') return overflows && !hasExpanded ? 'full' : 'hidden';
+  return overflows ? 'lines' : 'hidden';
 }

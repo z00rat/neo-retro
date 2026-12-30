@@ -14,7 +14,7 @@
   data-active-color={getColors().selectedColor}
   class={cn(
     // Base
-    'rounded p-0 flex size-(--cell-size) w-full cursor-pointer items-center justify-center border-none bg-transparent text-current select-none disabled:pointer-events-none disabled:opacity-50',
+    'rounded p-0 disabled:neoretro-disable flex size-(--cell-size) w-full cursor-pointer items-center justify-center border-none bg-transparent text-current select-none',
     // Selected
     'data-selected:bg-clr-active data-selected:text-on-clr-active',
     // Today
@@ -26,7 +26,7 @@
     // focus
     'neoretro-focus',
     // Outside months
-    '[&[data-outside-month]:not([data-selected])]:opacity-60',
+    '[&[data-outside-month]:not([data-selected])]:font-normal [&[data-outside-month]:not([data-selected])]:italic',
     // Disabled
     'data-disabled:neoretro-disable [&[data-today][data-disabled]]:neoretro-disable',
     // Unavailable

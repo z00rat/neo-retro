@@ -3,12 +3,12 @@
   import { tv, type VariantProps } from 'tailwind-variants';
 
   export const toggleVariants = tv({
-    base: "peer bg-background text-foreground neoretro-border cursor-pointer focus-visible:neoretro-focus inline-flex items-center justify-center gap-2 whitespace-nowrap rounded text-sm font-medium outline-none disabled:neoretro-disable [&_svg:not([class*='size-'])]:size-4 [&_svg]:pointer-events-none [&_svg]:shrink-0",
+    base: "peer bg-background text-foreground neoretro-border cursor-pointer focus-visible:neoretro-focus inline-flex items-center justify-center gap-2 whitespace-nowrap rounded text-sm font-bold outline-none disabled:neoretro-disable aria-invalid:border-red [&_svg:not([class*='size-'])]:size-4 [&_svg]:pointer-events-none [&_svg]:shrink-0",
     variants: {
       size: {
-        default: 'h-9 min-w-9 px-2',
-        sm: 'h-8 min-w-8 px-1.5',
-        lg: 'h-10 min-w-10 px-2.5',
+        default: 'h-10 min-w-10 px-2',
+        sm: 'h-9 min-w-9 px-1.5',
+        lg: 'h-11 min-w-11 px-2.5',
       },
       noShadow: {
         true: '',

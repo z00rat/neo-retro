@@ -8,7 +8,7 @@
   <div class="max-w-2xl gap-8 flex w-full">
     <ContextMenu.Root>
       <ContextMenu.Trigger
-        class="rounded-md neoretro-border bg-black text-on-black h-50 flex w-full flex-1 items-center justify-center border-dashed"
+        class="rounded neoretro-border bg-black text-on-black h-50 flex w-full flex-1 items-center justify-center border-dashed"
       >
         Right click here
       </ContextMenu.Trigger>
@@ -56,7 +56,7 @@
     <!-- Cyan Context Menu -->
     <ContextMenu.Root>
       <ContextMenu.Trigger
-        class="rounded-md neoretro-border bg-cyan text-on-cyan h-50 flex w-full flex-1 items-center justify-center border-dashed"
+        class="rounded neoretro-border bg-cyan text-on-cyan h-50 flex w-full flex-1 items-center justify-center border-dashed"
       >
         Right click here (Cyan)
       </ContextMenu.Trigger>

@@ -49,14 +49,22 @@
     onchange={(e) => {
       if (!placeholder) return;
       const v = Number.parseInt(e.currentTarget.value);
-      const newPlaceholder = placeholder.set({ month: v });
+      // based on the shown month: the placeholder may sit in another month or year
+      const newPlaceholder = month.set({ month: v });
       placeholder = newPlaceholder.subtract({ months: monthIndex });
     }}
   />
 {/snippet}
 
 {#snippet YearSelect()}
-  <RangeCalendarYearSelect {years} {yearFormat} value={month.year} />
+  <RangeCalendarYearSelect
+    {years}
+    {yearFormat}
+    value={month.year}
+    onchange={(e) => {
+      placeholder = month.set({ year: Number(e.currentTarget.value) }).subtract({ months: monthIndex });
+    }}
+  />
 {/snippet}
 
 {#if captionLayout === 'dropdown'}
@@ -64,13 +72,9 @@
   {@render YearSelect()}
 {:else if captionLayout === 'dropdown-months'}
   {@render MonthSelect()}
-  {#if placeholder}
-    {formatYear(placeholder)}
-  {/if}
+  {formatYear(month)}
 {:else if captionLayout === 'dropdown-years'}
-  {#if placeholder}
-    {formatMonth(placeholder)}
-  {/if}
+  {formatMonth(month)}
   {@render YearSelect()}
 {:else}
   {formatMonth(month)} {formatYear(month)}

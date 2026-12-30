@@ -27,15 +27,16 @@
 
 {#if collapsible === 'none'}
   <div
+    data-slot="sidebar"
     data-color={sidebarColor().color}
-    class={cn('neoretro-border neoretro-clr min-h-svh w-(--sidebar-width) flex-col', className)}
+    class={cn('neoretro-border neoretro-clr flex min-h-svh w-(--sidebar-width) flex-col', className)}
     bind:this={ref}
     {...restProps}
   >
     {@render children?.()}
   </div>
 {:else if sidebar.isMobile}
-  <Sheet.Root bind:open={() => sidebar.openMobile, (v) => sidebar.setOpenMobile(v)} {...restProps}>
+  <Sheet.Root bind:open={() => sidebar.openMobile, (v) => sidebar.setOpenMobile(v)}>
     <Sheet.Content
       bind:ref
       data-sidebar="sidebar"
@@ -51,7 +52,7 @@
         <Sheet.Title>Sidebar</Sheet.Title>
         <Sheet.Description>Displays the mobile sidebar.</Sheet.Description>
       </Sheet.Header>
-      <div class="flex size-full flex-col">
+      <div class="flex size-full flex-col" {...restProps}>
         {@render children?.()}
       </div>
     </Sheet.Content>
@@ -89,7 +90,7 @@
         // Adjust the padding for floating and inset variants.
         variant === 'floating' || variant === 'inset'
           ? 'p-2 group-data-[collapsible=icon]:w-[calc(var(--sidebar-width-icon)+(--spacing(4))+2px)]'
-          : 'group-data-[collapsible=icon]:w-(--sidebar-width-icon) group-data-[side=left]:border-r group-data-[side=right]:border-l',
+          : 'border-border group-data-[collapsible=icon]:w-(--sidebar-width-icon) group-data-[side=left]:border-r-2 group-data-[side=right]:border-l-2',
         className,
       )}
       {...restProps}

@@ -34,10 +34,6 @@ media-volume-slider {
   clip-path: inset(0 calc(100% - var(--media-slider-fill, 0%)) 0 0);
 }
 
-.media-audio-playhead {
-  box-shadow: 2px 2px 0 var(--color-border);
-}
-
 media-slider-track {
   position: relative;
   display: block;
@@ -156,10 +152,9 @@ media-slider-value {
   white-space: nowrap;
 }
 
-media-time-slider:focus-visible,
-media-volume-slider:focus-visible {
-  outline: 2px solid currentColor;
-  outline-offset: 4px;
+media-container:focus-visible {
+  outline: 4px solid var(--color-ring);
+  outline-offset: -4px;
 }
 
 [data-color] media-slider-fill,

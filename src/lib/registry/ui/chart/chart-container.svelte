@@ -1,9 +1,9 @@
 <script lang="ts">
-  import { cn, type WithElementRef } from '#lib/utils.js';
+  import { cn, type WithElementRef } from '#lib/utils.ts';
   import type { HTMLAttributes } from 'svelte/elements';
 
   import ChartStyle from './chart-style.svelte';
-  import { setChartContext, type ChartConfig } from './chart-utils.js';
+  import { setChartContext, type ChartConfig } from './chart-utils.ts';
 
   const uid = $props.id();
 
@@ -60,7 +60,7 @@
     // Legend adjustments
     '[&_.lc-legend-swatch-button]:gap-1.5 [&_.lc-legend-swatch-button]:items-center',
     '[&_.lc-legend-swatch-group]:gap-4 [&_.lc-legend-swatch-group]:items-center',
-    '[&_.lc-legend-swatch]:size-2.5 [&_.lc-legend-swatch]:rounded-xs',
+    '[&_.lc-legend-swatch]:size-2.5 [&_.lc-legend-swatch]:rounded-full',
 
     // Labels
     '[&_.lc-labels-text:not([fill])]:fill-current [&_text]:stroke-transparent',

@@ -6,10 +6,4 @@
   let { class: className, children, ...restProps }: SeparatorProps = $props();
 </script>
 
-{#if children}
-  <Separator data-slot="field-separator" class={cn('-mx-1 my-1 neoretro-border h-px', className)} {...restProps}>
-    {@render children()}
-  </Separator>
-{:else}
-  <Separator data-slot="field-separator" class={cn('-mx-1 my-1 neoretro-border h-px', className)} {...restProps} />
-{/if}
+<Separator data-slot="field-separator" class={cn('-mx-1 my-1', className)} {children} {...restProps} />

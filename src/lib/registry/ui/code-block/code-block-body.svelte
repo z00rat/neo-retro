@@ -131,7 +131,7 @@
         class={cn(
           '-mx-4 px-4 min-h-6 flex whitespace-pre',
           wrap && 'whitespace-pre-wrap',
-          lineIsHighlighted(line) && 'pl-3 border-l-4 border-current bg-current/10',
+          lineIsHighlighted(line) && 'pl-3 border-l-4 border-current',
         )}
         data-highlighted={lineIsHighlighted(line) || undefined}
       >

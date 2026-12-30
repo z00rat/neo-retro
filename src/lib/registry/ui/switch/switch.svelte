@@ -21,13 +21,13 @@
   data-pressable
   data-color={color}
   class={cn(
-    'peer h-6 w-12 neoretro-shadow rounded neoretro-border bg-background text-foreground focus-visible:neoretro-focus data-[state=checked]:bg-clr data-[state=checked]:text-on-clr data-[state=checked]:selection:bg-on-clr data-[state=checked]:selection:text-clr disabled:neoretro-disable inline-flex shrink-0 cursor-pointer items-center transition-colors',
+    'peer h-6 w-12 neoretro-shadow rounded neoretro-border bg-background text-foreground focus-visible:neoretro-focus data-[state=checked]:bg-clr data-[state=checked]:text-on-clr data-[state=checked]:selection:bg-on-clr data-[state=checked]:selection:text-clr disabled:neoretro-disable aria-invalid:border-red inline-flex shrink-0 cursor-pointer items-center transition-colors',
     className,
   )}
   {...restProps}
 >
   <SwitchPrimitive.Thumb
     data-slot="switch-thumb"
-    class="rounded neoretro-border bg-foreground data-[state=checked]:translate-x-6 data-[state=unchecked]:translate-x-1 size-4 pointer-events-none block ring-0 transition-transform data-disabled:opacity-50"
+    class="rounded neoretro-border bg-foreground data-[state=checked]:translate-x-6 data-[state=unchecked]:translate-x-1 size-4 pointer-events-none block ring-0 transition-transform"
   />
 </SwitchPrimitive.Root>

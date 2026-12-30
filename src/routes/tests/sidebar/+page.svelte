@@ -30,11 +30,11 @@
     </header>
     <div class="gap-4 p-4 pt-0 flex flex-1 flex-col">
       <div class="gap-4 md:grid-cols-3 grid auto-rows-min">
-        <div class="aspect-video rounded-xl"></div>
-        <div class="aspect-video rounded-xl"></div>
-        <div class="aspect-video rounded-xl"></div>
+        <div class="aspect-video rounded"></div>
+        <div class="aspect-video rounded"></div>
+        <div class="aspect-video rounded"></div>
       </div>
-      <div class="rounded-xl md:min-h-min min-h-screen flex-1"></div>
+      <div class="rounded md:min-h-min min-h-screen flex-1"></div>
     </div>
   </Sidebar.Inset>
 </Sidebar.Provider>

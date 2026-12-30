@@ -10,7 +10,7 @@
     class: className,
     ...restProps
   }: WithoutChildrenOrChild<CheckboxPrimitive.RootProps> & {
-    color: 'black' | 'bright-black' | Color;
+    color: Color;
   } = $props();
 </script>
 
@@ -19,7 +19,7 @@
   data-slot="checkbox"
   data-color={indeterminate ? 'black' : color}
   class={cn(
-    'peer size-4 rounded-sm neoretro-border focus-visible:neoretro-focus disabled:neoretro-disable flex shrink-0 cursor-pointer items-center justify-center transition-none',
+    'peer size-4 rounded neoretro-border focus-visible:neoretro-focus disabled:neoretro-disable aria-invalid:border-red flex shrink-0 cursor-pointer items-center justify-center transition-none',
     checked || indeterminate ? 'bg-clr' : color === 'white' || color === 'black' ? 'bg-transparent' : 'bg-background',
     className,
   )}
@@ -30,7 +30,7 @@
   {#snippet children({ indeterminate })}
     <div data-slot="checkbox-indicator" class="flex size-full items-center justify-center">
       {#if indeterminate}
-        <div class="h-1 w-2 bg-border"></div>
+        <div class="h-1 w-2 bg-on-clr"></div>
       {/if}
     </div>
   {/snippet}

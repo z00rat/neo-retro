@@ -21,7 +21,6 @@
         active = false;
       };
     }
-    svgString = '';
     toString(value, {
       type: 'svg',
       margin,
@@ -33,12 +32,10 @@
     })
       .then((svg) => {
         if (!active) return;
-        // Strip fixed width/height and substitute fill color with currentColor
-        const cleanedSvg = svg
-          .replace(/width="[0-9]+"/, 'width="100%"')
-          .replace(/height="[0-9]+"/, 'height="100%"')
-          .replace(/fill="#000000"/g, 'fill="currentColor"');
-        svgString = cleanedSvg;
+        // Fill the container and draw the modules (a stroked path) with currentColor
+        svgString = svg
+          .replace('<svg ', '<svg width="100%" height="100%" ')
+          .replace('stroke="#000000"', 'stroke="currentColor"');
       })
       .catch((err) => {
         if (!active) return;
@@ -52,7 +49,12 @@
 </script>
 
 {#if svgString}
-  <div bind:this={ref} class={cn('flex items-center justify-center', className)} {...restProps}>
+  <div
+    bind:this={ref}
+    data-slot="qrcode"
+    class={cn('dark:rounded dark:bg-bright-white dark:text-black flex items-center justify-center', className)}
+    {...restProps}
+  >
     <!-- eslint-disable-next-line svelte/no-at-html-tags -->
     {@html svgString}
   </div>

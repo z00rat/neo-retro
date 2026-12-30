@@ -31,7 +31,7 @@
 
   const buttonProps = $derived({
     class: cn(
-      'outline-hidden group-has-data-[sidebar=menu-action]/menu-item:pr-8 flex w-full items-center gap-2 overflow-hidden rounded p-2 text-left text-sm transition-[width,height,padding,color,background-color] focus-visible:ring-2 disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:font-medium [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! hover:bg-on-clr hover:text-clr',
+      'peer/menu-button group-has-data-[sidebar=menu-action]/menu-item:pr-8 flex w-full items-center gap-2 overflow-hidden rounded p-2 text-left text-sm transition-[width,height,padding,color,background-color] focus-visible:neoretro-focus disabled:neoretro-disable aria-disabled:neoretro-disable data-[active=true]:font-medium [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! hover:bg-on-clr hover:text-clr',
       size === 'default' && 'h-8 text-sm',
       size === 'sm' && 'h-7 text-xs',
       size === 'lg' && 'group-data-[collapsible=icon]:p-0! h-12 text-sm',
@@ -52,7 +52,7 @@
   {#if child}
     {@render child({ props: mergedProps as Record<string, unknown> })}
   {:else}
-    <button bind:this={ref} {...mergedProps as HTMLAttributes<HTMLButtonElement>}>
+    <button bind:this={ref} type="button" {...mergedProps as HTMLAttributes<HTMLButtonElement>}>
       {@render children?.()}
     </button>
   {/if}
@@ -62,7 +62,8 @@
   {@render Button({})}
 {:else}
   <Tooltip.Root>
-    <Tooltip.Trigger>
+    <!-- The trigger sets `disabled` itself, which would otherwise re-enable a disabled button. -->
+    <Tooltip.Trigger disabled={(restProps as { disabled?: boolean }).disabled ?? false}>
       {#snippet child({ props })}
         {@render Button({ props })}
       {/snippet}

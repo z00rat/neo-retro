@@ -55,7 +55,7 @@
 
     <DropdownMenu.Root>
       <DropdownMenu.Trigger
-        class="h-10 neoretro-shadow rounded-md neoretro-border bg-magenta px-4 py-2 font-bold text-on-magenta"
+        class="h-10 neoretro-shadow rounded neoretro-border bg-magenta px-4 py-2 font-bold text-on-magenta"
       >
         Open Magenta
       </DropdownMenu.Trigger>

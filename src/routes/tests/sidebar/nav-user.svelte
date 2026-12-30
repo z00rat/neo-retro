@@ -20,9 +20,9 @@
       <DropdownMenu.Trigger>
         {#snippet child({ props })}
           <Sidebar.MenuButton size="lg" class="data-[state=open]:bg-black data-[state=open]:text-white" {...props}>
-            <Avatar.Root class="size-8 rounded-lg">
+            <Avatar.Root class="size-8 rounded">
               <Avatar.Image src={user.avatar} alt={user.name} />
-              <Avatar.Fallback class="rounded-lg">CN</Avatar.Fallback>
+              <Avatar.Fallback class="rounded">CN</Avatar.Fallback>
             </Avatar.Root>
             <div class="text-sm leading-tight grid flex-1 text-start">
               <span class="font-medium truncate">{user.name}</span>
@@ -33,7 +33,7 @@
         {/snippet}
       </DropdownMenu.Trigger>
       <DropdownMenu.Content
-        class="min-w-56 rounded-lg w-(--bits-dropdown-menu-anchor-width)"
+        class="min-w-56 rounded w-(--bits-dropdown-menu-anchor-width)"
         side={sidebar.isMobile ? 'bottom' : 'right'}
         align="end"
         sideOffset={4}
@@ -41,9 +41,9 @@
       >
         <DropdownMenu.Label class="p-0 font-normal">
           <div class="gap-2 px-1 py-1.5 text-sm flex items-center text-start">
-            <Avatar.Root class="size-8 rounded-lg">
+            <Avatar.Root class="size-8 rounded">
               <Avatar.Image src={user.avatar} alt={user.name} />
-              <Avatar.Fallback class="rounded-lg">CN</Avatar.Fallback>
+              <Avatar.Fallback class="rounded">CN</Avatar.Fallback>
             </Avatar.Root>
             <div class="text-sm leading-tight grid flex-1 text-start">
               <span class="font-medium truncate">{user.name}</span>

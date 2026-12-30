@@ -9,12 +9,10 @@
     class: className,
     activeColor,
     inactiveColor,
-    noBrackets = false,
     ...restProps
   }: TabsPrimitive.RootProps & {
     activeColor: Color;
     inactiveColor: Color;
-    noBrackets?: boolean;
   } = $props();
 
   setContext('tabsState', {
@@ -26,9 +24,6 @@
     },
     get activeValue() {
       return value;
-    },
-    get noBrackets() {
-      return noBrackets;
     },
   });
 </script>

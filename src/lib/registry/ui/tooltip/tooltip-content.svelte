@@ -5,6 +5,7 @@
   let {
     ref = $bindable(null),
     class: className,
+    noShadow = false,
     color,
     sideOffset = 0,
     side = 'top',
@@ -13,9 +14,10 @@
     portalProps,
     ...restProps
   }: TooltipPrimitive.ContentProps & {
-    color: 'black' | 'bright-black' | Color;
+    color: Color;
     arrowClasses?: string;
     portalProps?: TooltipPrimitive.PortalProps;
+    noShadow?: boolean;
   } = $props();
 </script>
 
@@ -27,7 +29,8 @@
     {side}
     data-color={color}
     class={cn(
-      'm-1 rounded neoretro-border neoretro-clr px-3 py-1.5 text-sm data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 neoretro-animate z-50 origin-(--radix-tooltip-content-transform-origin) overflow-hidden',
+      'm-1 rounded neoretro-border neoretro-clr px-3 py-1.5 text-sm data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 neoretro-animate z-50 origin-(--bits-tooltip-content-transform-origin)',
+      noShadow ? '' : 'neoretro-shadow',
       className,
     )}
     {...restProps}
@@ -40,7 +43,10 @@
           <div
             data-color={color}
             data-side={props['data-side']}
-            class={cn('rounded z-50 rotate-45', 'neoretro-clr', arrowClasses)}
+            class={cn(
+              'size-2.5 rounded border-border neoretro-clr z-50 translate-y-[calc(-50%+1px)] rotate-45 border-r-2 border-b-2',
+              arrowClasses,
+            )}
           ></div>
         </div>
       {/snippet}

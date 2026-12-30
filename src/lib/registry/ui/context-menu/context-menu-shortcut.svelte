@@ -13,7 +13,7 @@
 <span
   bind:this={ref}
   data-slot="context-menu-shortcut"
-  class={cn('text-xs tracking-widest ml-auto', className)}
+  class={cn('text-xs tracking-widest ms-auto', className)}
   {...restProps}
 >
   {@render children?.()}

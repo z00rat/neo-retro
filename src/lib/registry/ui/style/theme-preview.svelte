@@ -1,8 +1,8 @@
 <script lang="ts">
-  import { Badge } from '#lib/registry/ui/badge/index.js';
-  import { Button } from '#lib/registry/ui/button/index.js';
-  import * as Card from '#lib/registry/ui/card/index.js';
-  import { Slider } from '#lib/registry/ui/slider/index.js';
+  import { Badge } from '#lib/registry/ui/badge/index.ts';
+  import { Button } from '#lib/registry/ui/button/index.ts';
+  import * as Card from '#lib/registry/ui/card/index.ts';
+  import { Slider } from '#lib/registry/ui/slider/index.ts';
 
   import type { ThemeOption } from './themes.ts';
 

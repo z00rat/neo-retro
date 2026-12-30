@@ -6,6 +6,7 @@
   let {
     ref = $bindable(null),
     value = $bindable(),
+    files = $bindable(),
     class: className,
     ...props
   }: ComponentProps<typeof Input> = $props();
@@ -17,5 +18,6 @@
   noShadow={true}
   class={cn('rounded flex-1 border-0 bg-transparent shadow-none', className)}
   bind:value
+  bind:files={files as never}
   {...props}
 />

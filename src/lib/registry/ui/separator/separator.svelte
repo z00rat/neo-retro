@@ -29,7 +29,7 @@
   export type SeparatorStyle = VariantProps<typeof separatorVariants>['style'];
 
   export type SeparatorProps = Omit<SeparatorPrimitive.RootProps, 'color'> & {
-    color?: 'black' | 'bright-black' | Color;
+    color?: Color;
     thickness?: SeparatorThickness;
     style?: SeparatorStyle;
     children?: Snippet;

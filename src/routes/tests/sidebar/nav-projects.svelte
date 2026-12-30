@@ -44,7 +44,7 @@
             {/snippet}
           </DropdownMenu.Trigger>
           <DropdownMenu.Content
-            class="w-48 rounded-lg"
+            class="w-48 rounded"
             side={sidebar.isMobile ? 'bottom' : 'right'}
             align={sidebar.isMobile ? 'end' : 'start'}
             color="yellow"

@@ -6,7 +6,7 @@
 
   let {
     ref = $bindable(null),
-    color = 'white',
+    color,
     opts = {},
     plugins = [],
     setApi = () => {},
@@ -61,27 +61,36 @@
   }
 
   function handleKeyDown(e: KeyboardEvent) {
-    if (e.key === 'ArrowLeft') {
+    const vertical = orientation === 'vertical';
+    if (e.key === (vertical ? 'ArrowUp' : 'ArrowLeft')) {
       e.preventDefault();
       scrollPrev();
-    } else if (e.key === 'ArrowRight') {
+    } else if (e.key === (vertical ? 'ArrowDown' : 'ArrowRight')) {
       e.preventDefault();
       scrollNext();
     }
+  }
+
+  // Slides added or resized later change the snaps and whether either end is reachable.
+  function onReInit() {
+    if (!carouselState.api) return;
+    carouselState.scrollSnaps = carouselState.api.scrollSnapList();
+    onSelect();
   }
 
   function onInit(event: CustomEvent<CarouselAPI>) {
     carouselState.api = event.detail;
     setApi(carouselState.api);
 
-    carouselState.scrollSnaps = carouselState.api.scrollSnapList();
     carouselState.api.on('select', onSelect);
-    onSelect();
+    carouselState.api.on('reInit', onReInit);
+    onReInit();
   }
 
   $effect(() => {
     return () => {
       carouselState.api?.off('select', onSelect);
+      carouselState.api?.off('reInit', onReInit);
     };
   });
 </script>

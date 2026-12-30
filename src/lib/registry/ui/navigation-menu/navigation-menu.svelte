@@ -10,14 +10,17 @@
     class: className,
     viewport = true,
     color,
+    noShadow = false,
     children,
     ...restProps
   }: NavigationMenuPrimitive.RootProps & {
     viewport?: boolean;
     color: Color;
+    noShadow?: boolean;
   } = $props();
 
   setContext('navigationMenuColor', () => color);
+  setContext('navigationMenuNoShadow', () => noShadow);
 </script>
 
 <NavigationMenuPrimitive.Root
@@ -26,7 +29,8 @@
   data-viewport={viewport}
   data-color={color}
   class={cn(
-    'group/navigation-menu neoretro-shadow rounded neoretro-border neoretro-clr px-2 relative z-10 flex max-w-max flex-1 items-center justify-center',
+    'group/navigation-menu h-10 rounded neoretro-border neoretro-clr px-2 relative z-10 flex max-w-max flex-1 items-center justify-center',
+    noShadow ? '' : 'neoretro-shadow',
     className,
   )}
   {...restProps}

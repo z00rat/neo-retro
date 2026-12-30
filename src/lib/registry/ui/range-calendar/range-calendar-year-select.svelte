@@ -33,7 +33,6 @@
 
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const getColors = getContext<() => { color: any; navColor: any; selectedColor: any }>('calendarColors');
-  const colors = $derived(getColors?.());
 </script>
 
 <span class={cn('relative flex', className)}>
@@ -62,7 +61,7 @@
       {#key value ?? selectedYearItem?.value}
         <Select.Root
           type="single"
-          color={colors.navColor}
+          color={getColors().navColor}
           name={props.name}
           disabled={props.disabled}
           value={String(value ?? selectedYearItem?.value)}

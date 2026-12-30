@@ -13,7 +13,7 @@
   data-slot="menubar-trigger"
   data-highlighted-color={getColor()}
   class={cn(
-    'neoretro-focus rounded neoretro-highlighted px-2 py-1 text-sm font-medium flex items-center outline-hidden select-none',
+    'neoretro-focus rounded neoretro-highlighted px-2 py-1 text-sm font-bold data-disabled:neoretro-disable flex cursor-pointer items-center outline-hidden select-none',
     className,
   )}
   {...restProps}

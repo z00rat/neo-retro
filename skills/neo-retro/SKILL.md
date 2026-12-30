@@ -1,39 +1,65 @@
 ---
 name: neo-retro
-description: When this skill exists, the project is using this design system. Read it and follow the style.
+description: Rules for the Neo-Retro design system, a neo-brutalist Svelte registry based on shadcn-svelte with a 16-color terminal palette. Use when you create, change, or review any UI, page, layout, component, color, or theme in a project that has this skill.
 ---
 
 # Neo-Retro
 
-Neo-Retro combines neo-brutalist structure with a 16-color terminal palette. Crisp borders, compact corners, hard offset shadows, and clear hierarchy define the style. Keep layouts modern and preserve the host product's density; do not force a game-console or CRT look.
+Neo-Retro combines neo-brutalist structure with a 16-color terminal palette: crisp borders, compact corners, hard offset shadows, and clear hierarchy. Keep layouts modern and keep the host product's density. Do not force a game-console or CRT look.
+
+The components look like shadcn-svelte, but their APIs differ. Do not write them from memory:
+
+- Most colored components require a color prop.
+- `Button`, `Badge`, `Alert`, `Card`, and `Toggle` have no `variant` prop. There is no `outline`, `ghost`, or `destructive`. Express intent with `color`.
+- `Button` sizes are `default`, `sm`, `lg`, `icon`, and `icon-sm`. `Card` has no `size`.
+
+## Before you write UI
+
+1. Read [components.md](references/components.md) to pick components and their required props.
+2. Read [tokens-and-styling.md](references/tokens-and-styling.md) if you write custom markup, chart colors, or any color class.
+3. Read [composition-patterns.md](references/composition-patterns.md) if you build a page or a section.
+4. Read [integration.md](references/integration.md) for setup, or when styles or themes do not work.
+5. Read the installed component source. Starter components live in `./src/lib/components/ui/<component>/` and import from `#lib/components/ui/`. Other projects can use other aliases, so check `components.json`.
+
+The installed source wins over this skill. If they disagree, follow the source and tell the user.
 
 ## Core rules
 
-- Set a component's color with its `color` prop when available. Do not override it with Tailwind color classes or CSS. Check the component's prop type because accepted colors vary.
-- Choose colors from the Neo-Retro palette for the task; never introduce colors outside it or assume a default palette color. Components pair foreground and background colors. For custom markup, use Neo-Retro Tailwind color classes; for LayerChart, use `neoretroColors`.
-- Do not set opacity with CSS, Tailwind utilities, or component props unless the user asks for opacity or translucency. Preserve component defaults.
-- Preserve components' built-in corners. For custom elements that need a radius, use `rounded`; use `rounded-xl` only for very small parts. Use `noShadow` only when the user asks for it.
-- Use Tailwind for layout, spacing, sizing, and responsive behavior. Do not use utility classes to recreate a component's colors, borders, shadows, or corners.
-- Structure each page into meaningful sections. Use a different `BackgroundPattern` in each section. Treat the pattern marks and the section background as separate colors: choose a section background that lets the pattern remain visible, then put text and controls inside colored `Card` or `Item` surfaces above it. Never place content directly on a pattern. Apply this rule to new work even when an existing starter page uses a different pattern.
-- Give adjacent parent and child surfaces different palette colors when the component APIs allow it, so their boundaries remain visible. Check the rendered result; if they must share a color, use another clear visual boundary already provided by the component.
-- Use clear labels and concise actions, preserve visible keyboard focus, and respect semantic HTML and reduced-motion behavior.
-- Do not edit existing components under `./src/lib/components/ui/` or existing registry blocks under `./src/lib/components/`. Read them as API documentation. If one is buggy, report it. Add new behavior in a separate file under `./src/lib/components/`.
-- Before styling, confirm that `./src/routes/+layout.svelte` wraps its children in `ThemeInit`. In the starter, import it from `#lib/components/ui/style/theme-init.svelte` or as a named export from `#lib/components/ui/style`. Confirm that the app uses `ThemePicker` somewhere. If it is missing, follow [integration.md](references/integration.md). After route or layout changes, confirm that `ThemePicker` remains in the app. If you cannot use it, report that to the user.
+Color:
 
-## Workflow
+- Color a component only with its color props. Do not override its colors, borders, shadows, or corners with Tailwind or CSS.
+- Use only palette colors. Never use hex values or default Tailwind colors such as `gray-500`. Choose each color for the task. Do not fall back to one default.
+- Give a child surface a different color from its parent surface, and a surface a different color from its section. If they must match, separate them with a border the component already provides.
+- Do not add opacity or translucency unless the user asks. Keep component defaults.
 
-1. Inspect the host project's components, aliases, theme setup, and existing page patterns. In the Neo-Retro starter, components live under `./src/lib/components/ui/` and use the `#lib/components/ui/` alias.
-2. Read only the relevant references:
-   - [tokens-and-styling.md](references/tokens-and-styling.md) for colors, utilities, borders, and shadows.
-   - [components.md](references/components.md) to map UI jobs to components and confirm custom component guidance.
-   - [composition-patterns.md](references/composition-patterns.md) for Svelte examples.
-   - [integration.md](references/integration.md) for setup or troubleshooting.
-3. Build with Neo-Retro components wherever they fit. Preserve data flow, routing, and accessibility.
-4. Check imports and props against the installed source. Review the changed UI at relevant viewport sizes when a preview is available. Verify that patterns are visible over their section backgrounds, content is on readable surfaces, adjacent parent and child surfaces use different colors when possible, and component content such as charts remains visible. Confirm that the app still uses `ThemePicker`.
+Shape and layout:
+
+- Keep built-in corners. On custom elements, use `rounded`, or `rounded-full` for circles and pills. Use `rounded-none` variants only to join adjacent parts. Do not use `rounded-sm`, `rounded-lg`, or other sizes.
+- Use `noShadow` only when the user asks.
+- Use Tailwind for layout, spacing, sizing, and responsive behavior.
+
+Pages:
+
+- Split each page into meaningful sections. Give each section a different `BackgroundPattern`. Neighboring sections must look different, and each pattern must be visible against its background. Apply this to new work even if a starter page does otherwise.
+- Never put text or controls directly on a pattern. Put them on a colored `Card` or `Item`.
+- The app must keep a `ThemePicker`. Check it after you change routes or layouts. If you cannot keep it, tell the user.
+
+Behavior:
+
+- Before you style, confirm that `./src/routes/+layout.svelte` wraps its children in `ThemeInit`. If it does not, follow [integration.md](references/integration.md).
+- Preserve the host project's data flow and routing.
+- Use clear labels and short actions. Keep visible keyboard focus, semantic HTML, and reduced-motion support.
+
+## Do not edit installed files
+
+Do not edit components in `./src/lib/components/ui/` or registry blocks in `./src/lib/components/`. An update overwrites them. If one has a bug, report it. Put new behavior in a new file in `./src/lib/components/`.
+
+## Verify
+
+1. Run the project's check script, such as `bun run check`. It catches missing and wrong props.
+2. If a preview is available, look at the changed UI at narrow and wide widths. Confirm that patterns are visible, surfaces are distinct, text is readable, and charts are not clipped.
 
 ## Registry commands
 
-- Use `bun x shadcn-svelte@latest add button` as the pattern for adding one registry item. Replace `button` with the requested item. If the project is not initialized, follow the [Neo-Retro initialization guide](https://github.com/z00rat/neo-retro#1-initialization). Do not initialize an existing starter.
-- Use `bun run update:neo-retro` only when the user asks to sync the installed Neo-Retro registry. The script prompts before it overwrites registry components, updates dependencies and skill files, then runs install and format.
-
-The installed components and project configuration define the available APIs. Do not guess props, imports, or component structure. If this skill conflicts with installed source, follow the source and tell the user about the mismatch.
+- Add one item: `bun x shadcn-svelte@latest add button`, with the item name in place of `button`. If the project is not initialized, follow the [initialization guide](https://github.com/z00rat/neo-retro#1-initialization). Do not initialize an existing starter.
+- Sync the installed registry: `bun run update:neo-retro`. Run it only when the user asks. It prompts before it overwrites components, updates dependencies and skill files, then installs and formats.

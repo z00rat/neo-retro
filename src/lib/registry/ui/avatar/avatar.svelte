@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { cn } from '#lib/utils.js';
+  import { cn } from '#lib/utils.ts';
   import { Avatar as AvatarPrimitive } from 'bits-ui';
 
   // Never add a `size` prop (`sm` / `lg`), including when syncing with upstream shadcn-svelte.

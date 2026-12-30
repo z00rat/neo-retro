@@ -8,10 +8,12 @@
 @utility neoretro-animate {
   @apply data-[state=open]:animate-in data-[state=open]:zoom-in-95;
   @apply data-[state=closed]:animate-out data-[state=closed]:zoom-out-95;
+  @apply duration-200;
 }
 
 @utility neoretro-overlay {
   @apply inset-0 bg-black/50 backdrop-blur-xs fixed z-50;
+  @apply data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 duration-200;
 }
 
 @utility neoretro-link {
@@ -69,7 +71,10 @@
 }
 
 @utility neoretro-focus {
-  @apply focus-visible:outline-ring focus-visible:relative focus-visible:z-10 focus-visible:outline-4 focus-visible:outline-offset-2;
+  :where(&:focus-visible) {
+    position: relative;
+  }
+  @apply focus-visible:outline-ring focus-visible:z-10 focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-solid;
 }
 
 /* prettier-ignore */

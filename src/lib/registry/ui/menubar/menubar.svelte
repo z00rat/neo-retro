@@ -7,6 +7,7 @@
     ref = $bindable(null),
     class: className,
     color,
+    value = $bindable(''),
     ...restProps
   }: MenubarPrimitive.RootProps & {
     color: Color;
@@ -17,8 +18,9 @@
 
 <MenubarPrimitive.Root
   bind:ref
+  bind:value
   data-slot="menubar"
   data-color={color}
-  class={cn('h-9 neoretro-shadow gap-1 rounded neoretro-border neoretro-clr p-1 flex items-center', className)}
+  class={cn('h-10 neoretro-shadow gap-1 rounded neoretro-border neoretro-clr p-1 flex items-center', className)}
   {...restProps}
 />

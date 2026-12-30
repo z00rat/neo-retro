@@ -8,12 +8,10 @@
     checked = $bindable(false),
     indeterminate = $bindable(false),
     class: className,
-    inset,
     children: childrenProp,
     ...restProps
   }: WithoutChildrenOrChild<ContextMenuPrimitive.CheckboxItemProps> & {
     children?: Snippet;
-    inset?: boolean;
   } = $props();
 
   const getColor = getContext<() => string>('contextMenuColor');
@@ -25,23 +23,23 @@
   bind:indeterminate
   data-slot="context-menu-checkbox-item"
   data-highlighted-color={getColor()}
-  data-inset={inset}
   class={cn(
-    'group gap-2 rounded neoretro-highlighted py-1.5 pr-2 pl-8 text-sm data-disabled:neoretro-disable relative flex items-center outline-hidden select-none',
+    'group gap-2 rounded neoretro-highlighted py-1.5 ps-8 pe-2 text-sm data-disabled:neoretro-disable relative flex cursor-pointer items-center outline-hidden select-none',
     className,
   )}
   {...restProps}
 >
   {#snippet children({ checked, indeterminate })}
     <span
+      data-slot="context-menu-checkbox-item-indicator"
       class={cn(
-        'left-2 size-4 rounded-sm neoretro-border group-data-highlighted:border-clr-highlighted group-data-[state=open]:border-clr-highlighted pointer-events-none absolute flex shrink-0 items-center justify-center transition-none',
+        'inset-s-2 size-4 rounded neoretro-border group-data-highlighted:border-clr-highlighted group-data-[state=open]:border-clr-highlighted pointer-events-none absolute flex shrink-0 items-center justify-center transition-none',
         checked && !indeterminate ? 'neoretro-clr' : 'bg-transparent',
       )}
       data-color={checked && !indeterminate ? 'black' : getColor()}
     >
       {#if indeterminate}
-        <div class="h-1 w-2 rounded-sm bg-border group-data-highlighted:bg-current"></div>
+        <div class="h-1 w-2 rounded bg-border group-data-highlighted:bg-current"></div>
       {/if}
     </span>
     {@render childrenProp?.()}

@@ -34,6 +34,7 @@
 <ToggleGroupPrimitive.Root
   bind:value={value as never}
   bind:ref
+  {orientation}
   data-slot="toggle-group"
   data-size={size}
   data-spacing={spacing}

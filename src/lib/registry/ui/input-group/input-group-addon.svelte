@@ -19,7 +19,7 @@
   data-slot="input-group-addon"
   data-align={align}
   class={cn(
-    "*:is(kbd):rounded-[calc(var(--radius)-5px)] *:is(svg):not([class*='size-']):size-4 gap-2 py-1.5 text-sm font-medium flex h-auto cursor-text items-center justify-center select-none group-data-[disabled=true]/input-group:opacity-50",
+    "*:is(svg):not([class*='size-']):size-4 gap-2 py-1.5 text-sm font-medium group-data-[disabled=true]/input-group:neoretro-disable flex h-auto cursor-text items-center justify-center select-none",
     align === 'inline-start' && 'ps-3 order-first has-[>button]:ms-[-0.45rem] has-[>kbd]:ms-[-0.35rem]',
     align === 'inline-end' && 'pe-3 order-last has-[>button]:me-[-0.45rem] has-[>kbd]:me-[-0.35rem]',
     align === 'block-start' &&
@@ -32,7 +32,7 @@
     if ((e.target as HTMLElement).closest('button')) {
       return;
     }
-    e.currentTarget.parentElement?.querySelector('input')?.focus();
+    e.currentTarget.parentElement?.querySelector<HTMLElement>('input, textarea')?.focus();
   }}
   {...restProps}
 >

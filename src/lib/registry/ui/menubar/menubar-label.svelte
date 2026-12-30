@@ -1,6 +1,5 @@
 <script lang="ts">
-  import { cn } from '#lib/utils.ts';
-  import { type WithElementRef } from 'bits-ui';
+  import { cn, type WithElementRef } from '#lib/utils.ts';
   import type { HTMLAttributes } from 'svelte/elements';
 
   let {
@@ -18,7 +17,7 @@
   bind:this={ref}
   data-slot="menubar-label"
   data-inset={inset}
-  class={cn('px-2 py-1.5 text-sm data-inset:pl-8', className)}
+  class={cn('px-2 py-1.5 text-sm font-bold data-inset:ps-8', className)}
   {...restProps}
 >
   {@render children?.()}

@@ -8,15 +8,17 @@
   let {
     ref = $bindable(null),
     class: className,
+    noShadow = false,
     color,
     side = 'right',
     portalProps,
     children,
     ...restProps
   }: WithoutChildrenOrChild<SheetPrimitive.ContentProps> & {
-    color: 'black' | 'bright-black' | Color;
+    color: Color;
     portalProps?: SheetPrimitive.PortalProps;
     side?: 'top' | 'right' | 'bottom' | 'left';
+    noShadow?: boolean;
     children: Snippet;
   } = $props();
 </script>
@@ -29,15 +31,16 @@
     data-color={color}
     data-side={side}
     class={cn(
-      'gap-4 neoretro-shadow rounded neoretro-border neoretro-clr ease-in-out data-[state=closed]:animate-out data-[state=open]:animate-in fixed z-50 flex flex-col transition duration-400',
+      'gap-4 rounded neoretro-border neoretro-clr ease-in-out data-[state=closed]:animate-out data-[state=open]:animate-in fixed z-50 flex max-h-dvh flex-col overflow-y-auto transition duration-200',
+      noShadow ? '' : 'neoretro-shadow',
       side === 'top' &&
-        'inset-x-0 top-0 data-[state=closed]:slide-out-to-top data-[state=open]:slide-in-from-top h-auto border-b',
+        'inset-x-0 top-0 data-[state=closed]:slide-out-to-top data-[state=open]:slide-in-from-top h-auto',
       side === 'right' &&
-        'inset-y-0 right-0 data-[state=closed]:slide-out-to-right data-[state=open]:slide-in-from-right sm:max-w-sm h-full w-3/4 border-l',
+        'inset-y-0 right-0 data-[state=closed]:slide-out-to-right data-[state=open]:slide-in-from-right sm:max-w-sm h-full w-3/4',
       side === 'bottom' &&
-        'inset-x-0 bottom-0 data-[state=closed]:slide-out-to-bottom data-[state=open]:slide-in-from-bottom h-auto border-t',
+        'inset-x-0 bottom-0 data-[state=closed]:slide-out-to-bottom data-[state=open]:slide-in-from-bottom h-auto',
       side === 'left' &&
-        'inset-y-0 left-0 data-[state=closed]:slide-out-to-left data-[state=open]:slide-in-from-left sm:max-w-sm h-full w-3/4 border-r',
+        'inset-y-0 left-0 data-[state=closed]:slide-out-to-left data-[state=open]:slide-in-from-left sm:max-w-sm h-full w-3/4',
       className,
     )}
     {...restProps}

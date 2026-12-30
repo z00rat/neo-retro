@@ -9,7 +9,7 @@
     children,
     ...restProps
   }: WithElementRef<HTMLAttributes<HTMLElement>> & {
-    color: 'black' | 'bright-black' | Color;
+    color: Color;
   } = $props();
 </script>
 
@@ -18,7 +18,7 @@
   data-slot="kbd"
   data-color={color}
   class={cn(
-    'h-5 min-w-5 gap-1 rounded neoretro-border neoretro-clr px-1 text-xs font-medium in-data-[slot=tooltip-content]:bg-background/20 in-data-[slot=tooltip-content]:text-background dark:in-data-[slot=tooltip-content]:bg-background/10 [&_svg:not([class*="size-"])]:size-3 pointer-events-none inline-flex w-fit items-center justify-center select-none',
+    'h-5 min-w-5 gap-1 rounded neoretro-border neoretro-clr px-1 text-xs font-medium in-data-[slot=tooltip-content]:bg-background in-data-[slot=tooltip-content]:text-foreground [&_svg:not([class*="size-"])]:size-3 pointer-events-none inline-flex w-fit items-center justify-center select-none',
     className,
   )}
   {...restProps}

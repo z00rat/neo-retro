@@ -24,7 +24,7 @@ const videoPlayer = createPlayer({
   features: [...videoFeatures, liveFeature, streamTypeFeature],
 });
 const audioPlayer = createPlayer({
-  features: [...audioFeatures, liveFeature],
+  features: [...audioFeatures, liveFeature, streamTypeFeature],
 });
 
 if (typeof customElements !== 'undefined') {

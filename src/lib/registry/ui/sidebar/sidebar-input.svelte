@@ -16,6 +16,6 @@
   bind:value
   data-slot="sidebar-input"
   data-sidebar="input"
-  class={cn('h-8 neoretro-border bg-background w-full', className)}
+  class={cn('neoretro-border bg-background w-full', className)}
   {...restProps}
 />

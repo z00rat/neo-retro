@@ -167,7 +167,7 @@ async function processImage(sourcePath: string, assetsDir: string, metaDir: stri
 async function main(): Promise<void> {
   const args = process.argv.slice(2);
   if (args.length < 3) {
-    console.error('Usage: bun scripts/generate-image-meta.ts <source-dir> <assets-dir> <meta-dir>');
+    console.error('Usage: bun src/lib/registry/ui/image/generate-meta.ts <source-dir> <assets-dir> <meta-dir>');
     process.exit(1);
   }
 

@@ -5,10 +5,10 @@
   import EyeIcon from '@lucide/svelte/icons/eye';
   import RotateCcwIcon from '@lucide/svelte/icons/rotate-ccw';
   import XIcon from '@lucide/svelte/icons/x';
-  import { Badge } from '#lib/registry/ui/badge/index.js';
-  import { Button, buttonVariants, type ButtonProps } from '#lib/registry/ui/button/index.js';
-  import * as Dialog from '#lib/registry/ui/dialog/index.js';
-  import * as DropdownMenu from '#lib/registry/ui/dropdown-menu/index.js';
+  import { Badge } from '#lib/registry/ui/badge/index.ts';
+  import { Button, buttonVariants, type ButtonProps } from '#lib/registry/ui/button/index.ts';
+  import * as Dialog from '#lib/registry/ui/dialog/index.ts';
+  import * as DropdownMenu from '#lib/registry/ui/dropdown-menu/index.ts';
   import { cn, type Color, type WithElementRef } from '#lib/utils.ts';
   import type { Snippet } from 'svelte';
   import type { Attachment } from 'svelte/attachments';
@@ -63,7 +63,7 @@
     images?: ImageMeta[];
     alt?: string;
     class?: string;
-    color: 'black' | 'bright-black' | Color;
+    color: Color;
     cancelColor: ButtonProps['color'];
     resetColor: ButtonProps['color'];
     downloadColor: ButtonProps['color'];
@@ -226,7 +226,15 @@
   }
 
   let descriptionParts = $derived(currentImage?.description ? parseDescription(currentImage.description) : []);
+  $effect.pre(() => {
+    if (currentIndex < allImages.length) return;
+    currentIndex = Math.max(0, allImages.length - 1);
+    if (!allImages.length) isOpen = false;
+  });
+
   function bindPanzoom(node: HTMLElement) {
+    // A dialog dismissed by Escape unmounts while zoomed, so the old scale must not carry over.
+    currentScale = 1;
     const api = panzoom(node, {
       onScaleChange: (scale) => {
         currentScale = scale;
@@ -269,7 +277,7 @@
   function downloadUrl(url: string, filename: string) {
     const a = document.createElement('a');
     a.href = url;
-    a.download = filename;
+    a.download = filename + (url.split(/[?#]/, 1)[0].match(/\.[a-z0-9]+$/i)?.[0] ?? '');
     a.click();
   }
 
@@ -531,7 +539,7 @@
     <Dialog.Content
       {color}
       onkeydown={handleDialogKeydown}
-      class="gap-0 p-0! md:h-[95dvh] md:w-[95vw] md:max-w-[95vw]! md:rounded flex! h-dvh w-screen max-w-screen! flex-col! overflow-hidden rounded-none"
+      class="gap-0 p-0! md:h-[95dvh] md:w-[95vw] md:max-w-[95vw]! md:rounded flex! h-dvh max-h-dvh w-screen max-w-screen! flex-col! overflow-hidden rounded-none"
     >
       <div class="min-h-0 bg-clr flex flex-1 flex-col" data-color={color}>
         <section class="min-h-0 bg-black relative flex flex-1 flex-col">
@@ -556,7 +564,7 @@
               {#if currentScale > 1.01}
                 <Button
                   color={resetColor}
-                  size="icon-sm"
+                  size="icon"
                   aria-label="Reset zoom"
                   title="Reset zoom"
                   onclick={() => panzoomApi?.reset()}
@@ -566,7 +574,7 @@
               {/if}
               <DropdownMenu.Root bind:open={downloadOpen}>
                 <DropdownMenu.Trigger
-                  class={cn(buttonVariants({ size: 'icon-sm', noShadow: false }))}
+                  class={cn(buttonVariants({ size: 'icon', noShadow: false }))}
                   data-slot="button"
                   data-color={downloadColor}
                   data-pressable
@@ -613,7 +621,7 @@
                   {/if}
                 </DropdownMenu.Content>
               </DropdownMenu.Root>
-              <Button color={cancelColor} size="icon-sm" aria-label="Close image" title="Close image" onclick={close}>
+              <Button color={cancelColor} size="icon" aria-label="Close image" title="Close image" onclick={close}>
                 <XIcon />
               </Button>
             </div>
@@ -646,7 +654,7 @@
             {#if allImages.length > 1}
               <Button
                 color={prevNextColor}
-                class="left-3 md:inline-flex absolute top-1/2 hidden"
+                class="left-3 md:inline-flex absolute top-[calc(50%-1.25rem)] hidden"
                 size="icon"
                 aria-label="Previous image"
                 title="Previous image"
@@ -657,7 +665,7 @@
               </Button>
               <Button
                 color={prevNextColor}
-                class="right-3 md:inline-flex absolute top-1/2 hidden"
+                class="right-3 md:inline-flex absolute top-[calc(50%-1.25rem)] hidden"
                 size="icon"
                 aria-label="Next image"
                 title="Next image"
@@ -680,7 +688,7 @@
               </Dialog.Title>
               {#if descriptionParts.length}
                 <Dialog.Description
-                  class="max-h-24 text-sm leading-snug md:max-h-32 overflow-hidden wrap-break-word [&_a]:underline"
+                  class="max-h-24 text-sm leading-snug md:max-h-32 overflow-y-auto wrap-break-word [&_a]:underline"
                 >
                   {#each descriptionParts as part, index (index)}
                     {#if part.type === 'bold'}

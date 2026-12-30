@@ -62,6 +62,8 @@ export type WithoutChildren<T> = T extends { children?: any } ? Omit<T, 'childre
 export type WithElementRef<T, U extends HTMLElement = HTMLElement> = T & { ref?: U | null };
 
 export type Color =
+  | 'black'
+  | 'bright-black'
   | 'red'
   | 'green'
   | 'yellow'

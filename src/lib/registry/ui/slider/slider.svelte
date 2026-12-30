@@ -38,9 +38,11 @@
 
   let isHovering = $state(false);
   let hoverPercent = $state(0);
-  let hoverValue = $derived(
-    Math.max(min, Math.min(max, min + Math.round(((hoverPercent / 100) * (max - min)) / step) * step)),
-  );
+  let hoverValue = $derived.by(() => {
+    const snapped = min + Math.round(((hoverPercent / 100) * (max - min)) / step) * step;
+    // toFixed drops float noise such as 0.30000000000000004
+    return Math.max(min, Math.min(max, Number(snapped.toFixed(10))));
+  });
 
   function handlePointerMove(e: PointerEvent) {
     const target = e.currentTarget as HTMLElement;
@@ -86,7 +88,7 @@
     data-orientation={orientation}
     data-slot="slider-track"
     class={cn(
-      'rounded neoretro-border bg-background data-[orientation=horizontal]:h-3 data-[orientation=vertical]:w-3 relative z-10 w-full grow overflow-hidden data-[orientation=horizontal]:w-full data-[orientation=vertical]:h-full',
+      'rounded neoretro-border in-aria-invalid:border-red bg-background data-[orientation=horizontal]:h-3 data-[orientation=vertical]:w-3 relative z-10 w-full grow overflow-hidden data-[orientation=horizontal]:w-full data-[orientation=vertical]:h-full',
       noShadow ? '' : 'neoretro-shadow',
     )}
   >
@@ -95,7 +97,7 @@
         data-slot="slider-buffered"
         data-color={color}
         data-orientation={orientation}
-        class="neoretro-clr left-0 bottom-0 data-[orientation=horizontal]:top-0 absolute opacity-30 data-[orientation=horizontal]:h-full data-[orientation=vertical]:w-full"
+        class="bg-bright-black left-0 bottom-0 data-[orientation=horizontal]:top-0 absolute data-[orientation=horizontal]:h-full data-[orientation=vertical]:w-full"
         style={orientation === 'horizontal'
           ? `width: ${Math.max(0, Math.min(100, buffered))}%`
           : `height: ${Math.max(0, Math.min(100, buffered))}%`}
@@ -125,7 +127,7 @@
           {...props}
           data-slot="slider-thumb"
           data-color={color}
-          class="neoretro-focus rounded neoretro-border neoretro-clr size-5 absolute z-20 block border-2"
+          class="neoretro-focus rounded neoretro-border in-aria-invalid:border-red neoretro-clr size-5 absolute z-20 block"
         ></span>
       {/snippet}
     </SliderPrimitive.Thumb>

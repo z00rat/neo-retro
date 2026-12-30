@@ -9,6 +9,7 @@
     value = $bindable(),
     class: className,
     size,
+    noShadow,
     ...restProps
   }: ToggleGroupPrimitive.ItemProps & ToggleVariants = $props();
 
@@ -20,13 +21,13 @@
 <ToggleGroupPrimitive.Item
   bind:ref
   data-slot="toggle-group-item"
-  data-size={ctx.size || size}
+  data-size={size ?? ctx.size}
   data-pressable
   data-color={ctx.color}
   data-spacing={ctx.spacing}
   class={cn(
     'data-[state=on]:bg-clr data-[state=on]:text-on-clr data-[state=on]:selection:bg-on-clr data-[state=on]:selection:text-clr',
-    toggleVariants({ size: ctx.size || size, noShadow: ctx.noShadow }),
+    toggleVariants({ size: size ?? ctx.size, noShadow: noShadow ?? ctx.noShadow }),
     ctx.orientation === 'vertical' && 'w-full',
     className,
   )}

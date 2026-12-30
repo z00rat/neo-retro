@@ -13,7 +13,7 @@
     color,
     ...restProps
   }: CommandPrimitive.RootProps & {
-    color: 'black' | 'bright-black' | Color;
+    color: Color;
     api?: CommandRootApi | null;
   } = $props();
 

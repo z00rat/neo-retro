@@ -6,6 +6,7 @@
     ref = $bindable(null),
     class: className,
     max = 100,
+    min = 0,
     noShadow,
     value,
     indicatorColor,
@@ -16,6 +17,8 @@
     indicatorColor: Color;
     trackColor?: Color;
   } = $props();
+
+  const percent = $derived(Math.min(100, Math.max(0, (100 * ((value ?? min) - min)) / (max - min || 1))));
 </script>
 
 <ProgressPrimitive.Root
@@ -29,12 +32,13 @@
   )}
   {value}
   {max}
+  {min}
   {...restProps}
 >
   <div
     data-slot="progress-indicator"
     data-color={indicatorColor}
     class={cn('inset-0 rounded neoretro-clr absolute transition-all')}
-    style="transform: translateX(-{100 - (100 * (value ?? 0)) / (max ?? 1)}%)"
+    style="transform: translateX(-{100 - percent}%)"
   ></div>
 </ProgressPrimitive.Root>

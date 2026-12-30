@@ -26,7 +26,7 @@
   data-color={color}
   class={cn(
     'peer group/pininput gap-2 has-disabled:neoretro-disable [&_input]:disabled:neoretro-disable flex items-center',
-    color ? 'neoretro-clr' : '',
+    'has-[input[aria-invalid=true]]:**:data-[slot=input-otp-slot]:border-red',
     className,
   )}
   {...restProps}

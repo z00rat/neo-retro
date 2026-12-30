@@ -10,6 +10,6 @@
   bind:ref
   data-slot="sidebar-separator"
   data-sidebar="separator"
-  class={cn('-mx-1 my-1 bg-border h-px', className)}
+  class={cn('mx-2 my-1 border-border data-[orientation=horizontal]:w-auto', className)}
   {...restProps}
 />

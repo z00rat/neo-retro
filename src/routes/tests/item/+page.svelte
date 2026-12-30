@@ -191,7 +191,7 @@
             alt={model.name}
             width="128"
             height="128"
-            class="rounded-sm aspect-square w-full object-cover"
+            class="rounded aspect-square w-full object-cover"
           />
         </Item.Header>
         <Item.Content>

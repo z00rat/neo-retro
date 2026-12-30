@@ -14,15 +14,8 @@
     errors?: Array<{ message?: string } | undefined>;
   } = $props();
 
-  const hasContent = $derived.by(() => {
-    if (children) return true;
-    if (!errors || errors.length === 0) return false;
-    if (errors.length === 1 && !errors[0]?.message) return false;
-    return true;
-  });
-
-  const isMultipleErrors = $derived(errors && errors.length > 1);
-  const singleErrorMessage = $derived(errors && errors.length === 1 && errors[0]?.message);
+  const messages = $derived([...new Set(errors?.map((error) => error?.message).filter(Boolean))]);
+  const hasContent = $derived(!!children || messages.length > 0);
 </script>
 
 {#if hasContent}
@@ -35,14 +28,12 @@
   >
     {#if children}
       {@render children()}
-    {:else if singleErrorMessage}
-      {singleErrorMessage}
-    {:else if isMultipleErrors}
+    {:else if messages.length === 1}
+      {messages[0]}
+    {:else}
       <ul class="ml-4 gap-1 flex list-disc flex-col">
-        {#each errors ?? [] as error, index (index)}
-          {#if error?.message}
-            <li>{error.message}</li>
-          {/if}
+        {#each messages as message (message)}
+          <li>{message}</li>
         {/each}
       </ul>
     {/if}

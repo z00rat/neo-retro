@@ -11,7 +11,7 @@
     children,
     ...restProps
   }: WithElementRef<HTMLAttributes<HTMLDivElement>> & {
-    color: 'black' | 'bright-black' | Color;
+    color: Color;
     child?: Snippet<[{ props: Record<string, unknown> }]>;
   } = $props();
 </script>
@@ -21,7 +21,7 @@
     props: {
       ...restProps,
       class: cn(
-        "neoretro-shadow neoretro-border neoretro-clr flex items-center gap-2 px-4 text-sm font-medium [&_svg:not([class*='size-'])]:size-4 [&_svg]:pointer-events-none",
+        "rounded neoretro-shadow neoretro-border neoretro-clr flex items-center gap-2 px-4 text-sm font-medium [&_svg:not([class*='size-'])]:size-4 [&_svg]:pointer-events-none",
         className,
       ),
       'data-color': color,
@@ -34,7 +34,7 @@
     data-slot="button-group-text"
     data-color={color}
     class={cn(
-      "neoretro-shadow gap-2 neoretro-border neoretro-clr px-4 text-sm font-medium [&_svg:not([class*='size-'])]:size-4 flex items-center [&_svg]:pointer-events-none",
+      "rounded neoretro-shadow gap-2 neoretro-border neoretro-clr px-4 text-sm font-medium [&_svg:not([class*='size-'])]:size-4 flex items-center [&_svg]:pointer-events-none",
       className,
     )}
     {...restProps}

@@ -1,5 +1,5 @@
 <script lang="ts">
-  import * as AlertDialog from '#lib/registry/ui/alert-dialog/index.js';
+  import * as AlertDialog from '#lib/registry/ui/alert-dialog/index.ts';
   import { type Color } from '#lib/utils.ts';
   import type { Snippet } from 'svelte';
 
@@ -40,7 +40,7 @@
       {/snippet}
     </AlertDialog.Trigger>
   {/if}
-  <AlertDialog.Content>
+  <AlertDialog.Content onEscapeKeydown={() => onCancel?.()}>
     <AlertDialog.Header>
       <AlertDialog.Title>{title}</AlertDialog.Title>
       {#if description}
