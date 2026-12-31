@@ -121,8 +121,11 @@ const importToExternalPackage = (importPath) => {
 
 const allFsFiles = getFilesRecursively(REGISTRY_SRC_DIR).filter((f) => !ignoredFiles.includes(f));
 const initItem = registryItems.find((i) => i.name === 'init');
-const initDevDeps = new Set(initItem ? initItem.devDependencies || [] : []);
-const initDeps = new Set(initItem ? initItem.dependencies || [] : []);
+// Items must declare these even though init installs them, so that `add` works in projects that skipped init.
+const declaredPerItem = new Set(['@lucide/svelte']);
+const initProvided = new Set(
+  [...(initItem?.dependencies || []), ...(initItem?.devDependencies || [])].filter((pkg) => !declaredPerItem.has(pkg)),
+);
 
 const itemFileMap = {};
 registryItems.forEach((item) => {
@@ -197,12 +200,12 @@ registryItems.forEach((item) => {
   const expectedDevDeps = new Set(item.devDependencies || []);
 
   const missingExternal = Array.from(actualExternalPkgs).filter(
-    (pkg) => !expectedDeps.has(pkg) && !expectedDevDeps.has(pkg) && !initDeps.has(pkg) && !initDevDeps.has(pkg),
+    (pkg) => !expectedDeps.has(pkg) && !expectedDevDeps.has(pkg) && !initProvided.has(pkg),
   );
 
   const extraExternal = [...expectedDeps, ...expectedDevDeps].filter((pkg) => {
     if (item.name === 'init') return false;
-    return !actualExternalPkgs.has(pkg) || initDeps.has(pkg) || initDevDeps.has(pkg);
+    return !actualExternalPkgs.has(pkg) || initProvided.has(pkg);
   });
 
   if (missingReg.length > 0 || extraReg.length > 0 || missingExternal.length > 0 || extraExternal.length > 0) {

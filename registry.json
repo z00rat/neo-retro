@@ -2069,11 +2069,11 @@
           "type": "registry:file"
         },
         {
-          "path": "src/lib/registry/ui/style/theme-preview.svelte",
+          "path": "src/lib/registry/ui/style/theme-picker.svelte",
           "type": "registry:file"
         },
         {
-          "path": "src/lib/registry/ui/style/theme-picker.svelte",
+          "path": "src/lib/registry/ui/style/theme-preview.svelte",
           "type": "registry:file"
         },
         {
