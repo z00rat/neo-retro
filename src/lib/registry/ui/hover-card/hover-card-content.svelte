@@ -10,6 +10,7 @@
     side = 'bottom',
     sideOffset = 4,
     align = 'center',
+    collisionPadding = 8,
     portalProps,
     ...restProps
   }: HoverCardPrimitive.ContentProps & {
@@ -26,6 +27,7 @@
     {side}
     {sideOffset}
     {align}
+    {collisionPadding}
     data-color={color}
     class={cn(
       'w-64 rounded neoretro-border neoretro-clr p-4 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 neoretro-animate z-50 origin-(--bits-link-preview-content-transform-origin)',

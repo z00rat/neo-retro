@@ -203,7 +203,7 @@ Data attributes: `data-slot="context-menu-item"`, `data-variant`, `data-color`, 
 `checked` (bindable, `false`), `indeterminate` (bindable, `false`),
 `onCheckedChange`, `onIndeterminateChange`, `value`, `disabled`, `textValue`, `closeOnSelect` (`true`), `ref`,
 `children: Snippet<[{ checked, indeterminate }]>`, `child: Snippet<[{ props, checked, indeterminate }]>`.
-The indicator is a square; `indeterminate` shows a dash. The indicator's color is `black` when checked, else the
+The indicator is a square; `indeterminate` shows a dash. The indicator's color is `black` when checked or indeterminate, else the
 Content color.
 
 Note: `value` only has an effect inside a group. This wrapper exports no `CheckboxGroup`, so set `checked` directly.
@@ -216,7 +216,7 @@ Note: `value` only has an effect inside a group. This wrapper exports no `Checkb
 
 ### ContextMenu.Separator and Shortcut
 
-- `Separator`: `ref`, `class`. Renders `-mx-1 my-1 bg-border h-px`.
+- `Separator`: `ref`, `class`. Renders `-mx-1 my-1 bg-border h-0.5`.
 - `Shortcut`: `<span>` with `text-xs tracking-widest ms-auto`. Props: `ref`,
   `class`, `children`, span attributes.
 

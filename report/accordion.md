@@ -50,7 +50,7 @@ Accordion.Root                 (div, role per bits: none, data-accordion-root)
 └─ Accordion.Item              (div, one per panel)
    ├─ Accordion.Header         (div role="heading", aria-level, wraps the trigger)
    │  └─ Accordion.Trigger     (button, opens/closes, chevron icon appended)
-   └─ Accordion.Content        (div, the panel body, wrapped in an inner p-4 div)
+   └─ Accordion.Content        (div, the panel body, wrapped in an inner div with the 2px divider and p-4)
 ```
 
 | part    | export names                             | renders                                           | required?                                 |
@@ -59,7 +59,7 @@ Accordion.Root                 (div, role per bits: none, data-accordion-root)
 | Item    | `Item`, `AccordionItem`                  | `div`                                             | no (`value` falls back to a generated id) |
 | Header  | not exported (rendered inside `Trigger`) | `div role="heading"`                              | n/a                                       |
 | Trigger | `Trigger`, `AccordionTrigger`            | `button type="button"` plus `ChevronDownIcon` svg | no                                        |
-| Content | `Content`, `AccordionContent`            | `div` with an inner `div.p-4`                     | no                                        |
+| Content | `Content`, `AccordionContent`            | `div` with an inner `div.neoretro-border-t.p-4`   | no                                        |
 
 The package exports `Root`, `Content`, `Item`, `Trigger` and the aliases `Accordion`, `AccordionContent`, `AccordionItem`, `AccordionTrigger`. `Header` is not exported, so the heading wrapper cannot be changed from outside.
 
@@ -120,7 +120,7 @@ The chevron is `@lucide/svelte` `ChevronDownIcon` with `data-slot="accordion-tri
 | `forceMount`       | `boolean`                    | `false` | no       | no       | Keep the panel in the DOM when closed.                                                  |
 | `hiddenUntilFound` | `boolean`                    | `false` | no       | no       | Uses `hidden="until-found"` so browser find can open the panel. Overrides `forceMount`. |
 | `ref`              | `HTMLDivElement \| null`     | `null`  | no       | yes      | Element reference.                                                                      |
-| `children`         | `Snippet`                    | none    | no       | no       | Panel body. Rendered inside `div.p-4`.                                                  |
+| `children`         | `Snippet`                    | none    | no       | no       | Panel body. Rendered inside `div.neoretro-border-t.p-4`.                                |
 | `child`            | `Snippet<[{ open, props }]>` | none    | no       | no       | Not accepted by this wrapper.                                                           |
 
 Sets `data-slot="accordion-content"`, `data-color` (from `contentColor`). Classes: `neoretro-clr text-sm data-[state=closed]:animate-accordion-up data-[state=open]:animate-accordion-down overflow-hidden rounded-none group-last:rounded-b-[calc(var(--radius)-2px)]`.

@@ -101,7 +101,7 @@ The wrapper type removes `children` and `child` (`WithoutChildrenOrChild`), so t
 
 Attributes set by the wrapper: `data-slot="radio-group-item"`, `data-color` (from context).
 
-Classes: `peer size-4 neoretro-border text-foreground focus-visible:neoretro-focus disabled:neoretro-disable aria-invalid:border-red data-[state=checked]:bg-clr data-[state=checked]:text-on-clr data-[state=checked]:selection:bg-on-clr data-[state=checked]:selection:text-clr aspect-square cursor-pointer rounded-full`, plus `bg-transparent` when color is `white` or `black`, otherwise `bg-background`.
+Classes: `peer relative after:absolute after:-inset-x-3 after:-inset-y-1 size-4 neoretro-border focus-visible:neoretro-focus disabled:neoretro-disable disabled:border-current aria-invalid:border-red data-[state=checked]:bg-clr data-[state=checked]:text-on-clr data-[state=checked]:selection:bg-on-clr data-[state=checked]:selection:text-clr aspect-square cursor-pointer rounded-full bg-transparent`. Unchecked items are transparent for every color; the checked fill comes from `data-[state=checked]:bg-clr`.
 
 Non-component exports: none.
 
@@ -198,8 +198,8 @@ Readonly keeps focus and arrow navigation but blocks changes.
 ## Styling and theming
 
 - `color` is set on Root and read by each item through context. Checked items use `bg-clr` and `text-on-clr`, resolved by `[data-color]` in the theme styles.
-- Unchecked items use `bg-background`, except `white` and `black` which use `bg-transparent`.
-- Shape: round (`rounded-full`, `aspect-square`), `size-4`. Border `neoretro-border`, focus `neoretro-focus`, disabled `disabled:neoretro-disable`, invalid `aria-invalid:border-red`.
+- Unchecked items use `bg-transparent` for every color, so the surface behind the group shows through.
+- Shape: round (`rounded-full`, `aspect-square`), `size-4`. Border `neoretro-border`, focus `neoretro-focus`, disabled `disabled:neoretro-disable disabled:border-current` (the outline takes the surrounding text color), invalid `aria-invalid:border-red`.
 - There is no inner dot. The checked state is shown only by the filled background.
 - `class` on Item is for layout (margin, size override with `size-*` is possible but changes the look). Do not change colors through `class`.
 

@@ -151,9 +151,9 @@
             </NavigationMenu.Item>
 
             <NavigationMenu.Item>
-              <NavigationMenu.Link>
-                {#snippet child()}
-                  <a href="#docs">Docs</a>
+              <NavigationMenu.Link class="m-0.5 h-8 px-2 py-1 font-bold flex-row items-center justify-center">
+                {#snippet child({ props })}
+                  <a {...props} href="#docs">Docs</a>
                 {/snippet}
               </NavigationMenu.Link>
             </NavigationMenu.Item>

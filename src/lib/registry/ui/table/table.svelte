@@ -23,7 +23,12 @@
 
 <div class={cn('rounded neoretro-border relative w-full overflow-clip', noShadow ? '' : 'neoretro-shadow')}>
   <div class="w-full overflow-auto">
-    <table bind:this={ref} data-slot="table" class={cn('text-sm w-full caption-bottom', className)} {...restProps}>
+    <table
+      bind:this={ref}
+      data-slot="table"
+      class={cn('text-sm w-full caption-bottom [&:has(>caption)_tbody:last-child>tr:last-child]:border-b-2', className)}
+      {...restProps}
+    >
       {@render children?.()}
     </table>
   </div>

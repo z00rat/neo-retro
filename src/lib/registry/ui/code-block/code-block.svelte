@@ -228,6 +228,16 @@
     expandToFull();
   }
 
+  // Without a header there is no toggle button, so the block itself has to take the keyboard.
+  const keyboardExpand = $derived(!showHeader && clickToExpand);
+
+  function handleBlockKeydown(event: KeyboardEvent) {
+    if (!keyboardExpand || event.target !== event.currentTarget) return;
+    if (event.key !== 'Enter' && event.key !== ' ') return;
+    event.preventDefault();
+    expandToFull();
+  }
+
   $effect(() => {
     const list = variants;
     if (!list.length) {
@@ -323,17 +333,22 @@
   />
 {/snippet}
 
+<!-- svelte-ignore a11y_no_noninteractive_tabindex (focusable only for keyboard handling) -->
 <div
   bind:this={ref}
   data-slot="code-block"
   class={cn(
     'rounded neoretro-shadow neoretro-border bg-background text-foreground overflow-hidden',
     clickToExpand && 'cursor-pointer',
+    keyboardExpand && 'neoretro-focus',
     className,
   )}
   aria-expanded={collapseToggle ? viewMode !== 'hidden' : undefined}
   aria-label={truncated ? `Show ${totalLines - lineLimit!} more lines` : undefined}
   onclick={handleBlockClick}
+  onkeydown={handleBlockKeydown}
+  role={keyboardExpand ? 'button' : undefined}
+  tabindex={keyboardExpand ? 0 : undefined}
   {...restProps}
 >
   {#if showHeader}
@@ -356,7 +371,7 @@
         {:else if !hasContent}
           <Badge {color} class="text-xs font-black uppercase">No code to display</Badge>
         {:else if title}
-          <span class="min-w-0 text-sm font-black truncate">{title}</span>
+          <span class="min-w-0 text-sm font-bold truncate">{title}</span>
         {:else if languageLabel}
           <Badge {color} class="text-xs font-black uppercase">
             {languageLabel}
@@ -364,14 +379,17 @@
         {/if}
       </div>
 
+      <!-- Header controls are 32px on purpose (not 40px), so they sit inside the header with space around them. -->
       <div class="gap-1.5 ml-auto flex shrink-0 items-center">
         {#if hasVariants}
           <DropdownMenu.Root>
             <DropdownMenu.Trigger>
-              <Button {color} size="sm" class="h-8 px-2 text-xs">
-                {activeVariantLabel}
-                <ChevronDownIcon class="size-3.5" />
-              </Button>
+              {#snippet child({ props })}
+                <Button {...props} {color} size="sm" class="h-8 px-2 text-xs">
+                  {activeVariantLabel}
+                  <ChevronDownIcon class="size-3.5" />
+                </Button>
+              {/snippet}
             </DropdownMenu.Trigger>
             <DropdownMenu.Content {color} align="end" class="min-w-36">
               <DropdownMenu.RadioGroup value={activeValue} onValueChange={(value) => selectVariant(value)}>

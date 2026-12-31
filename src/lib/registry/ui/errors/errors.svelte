@@ -40,10 +40,10 @@
   <div class="px-4 relative z-20 flex w-full flex-col items-center justify-center">
     <button
       onclick={() => history.back()}
-      class="group rounded neoretro-focus bg-black neoretro-border p-4 md:p-6 flex max-w-[95vw] cursor-pointer appearance-none flex-col items-center justify-center border-none font-[inherit]"
+      class="group rounded neoretro-focus bg-black neoretro-border p-4 md:p-6 flex max-w-[95vw] cursor-pointer appearance-none flex-col items-center justify-center font-[inherit]"
     >
       <span
-        class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black font-mono text-on-black mb-0 tracking-wide block truncate text-center leading-none uppercase"
+        class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black font-mono text-on-black mb-0 tracking-wide block text-center leading-none wrap-break-word uppercase"
       >
         <span class="inline-block group-hover:hidden group-focus-visible:hidden">{message}</span>
         <ArrowLeft class="size-16 hidden align-middle group-hover:inline-block group-focus-visible:inline-block" />

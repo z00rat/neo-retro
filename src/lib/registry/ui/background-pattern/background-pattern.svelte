@@ -68,6 +68,7 @@
     size = 20,
     strokeWidth = 1,
     rotation = 0,
+    // Intentional exception to the no-opacity rule: the pattern is decoration behind content, so it is faded by default.
     opacity = 0.2,
     mask = 'none',
     absolute = true,

@@ -12,7 +12,7 @@ underlying: [qrcode@1.5.4 toString (svg)]
 
 ## Overview
 
-Renders a QR code for a string as inline SVG. It fills its container, draws modules with `currentColor`, and has a transparent background in light mode. In dark mode it adds a white rounded tile with black modules.
+Renders a QR code for a string as inline SVG. It fills its container and draws black modules on a pure white rounded tile in every theme and mode.
 
 Use it for showing a link, token, or pairing code that a phone can scan on screen. Use an `<img>` with a server-generated PNG when you need a file to download, or a canvas-based library when you need a PNG data URL.
 
@@ -40,7 +40,7 @@ Dev dependency not listed in registry.json: `@types/qrcode`.
 ```
 QrCode (div, data-slot="qrcode")   [rendered only after an SVG is generated]
 └── inline <svg width="100%" height="100%" viewBox="0 0 N N"> (from {@html})
-    └── <path stroke="currentColor" d="..."/>  (modules)
+    └── <path stroke="#000000" d="..."/>  (modules)
 ```
 
 | Part   | Export names               | Renders                   | Required? |
@@ -55,19 +55,20 @@ QrCode (div, data-slot="qrcode")   [rendered only after an SVG is generated]
 
 The props interface extends `WithElementRef<HTMLAttributes<HTMLDivElement>>`. Any div attribute not listed goes to the root.
 
-| prop     | type                       | default | required | bindable | what it does                                                                                             |
-| -------- | -------------------------- | ------- | -------- | -------- | -------------------------------------------------------------------------------------------------------- |
-| `value`  | `string`                   | none    | yes      | no       | Text to encode. An empty string clears the output.                                                       |
-| `level`  | `'L' \| 'M' \| 'Q' \| 'H'` | `'M'`   | no       | no       | Error correction level, passed as `errorCorrectionLevel`. Higher levels add redundancy and more modules. |
-| `margin` | `number`                   | `2`     | no       | no       | Quiet-zone width in modules, passed as `margin`. The library's own default is 4 (see Underlying API).    |
-| `class`  | `string`                   | none    | no       | no       | Extra classes on the root. Use for size and layout.                                                      |
-| `ref`    | `HTMLDivElement \| null`   | `null`  | no       | yes      | Root element. Set only when the SVG has rendered.                                                        |
+| prop     | type                       | default     | required | bindable | what it does                                                                                             |
+| -------- | -------------------------- | ----------- | -------- | -------- | -------------------------------------------------------------------------------------------------------- |
+| `value`  | `string`                   | none        | yes      | no       | Text to encode. An empty string clears the output.                                                       |
+| `level`  | `'L' \| 'M' \| 'Q' \| 'H'` | `'M'`       | no       | no       | Error correction level, passed as `errorCorrectionLevel`. Higher levels add redundancy and more modules. |
+| `margin` | `number`                   | `2`         | no       | no       | Quiet-zone width in modules, passed as `margin`. The library's own default is 4 (see Underlying API).    |
+| `label`  | `string`                   | `'QR code'` | no       | no       | Accessible name: set as `aria-label` on the root, which also gets `role="img"`.                          |
+| `class`  | `string`                   | none        | no       | no       | Extra classes on the root. Use for size and layout.                                                      |
+| `ref`    | `HTMLDivElement \| null`   | `null`      | no       | yes      | Root element. Set only when the SVG has rendered.                                                        |
 
 Data attributes set: `data-slot="qrcode"` on the root. The SVG has no data attributes.
 
-Classes set on the root (cannot be turned off): `dark:rounded dark:bg-bright-white dark:text-black flex items-center justify-center`. `class` is appended.
+Classes set on the root: `rounded bg-[#fff] flex items-center justify-center`. `class` is appended.
 
-Color behavior: modules use `currentColor`, so the root's text color sets the modules. Light mode has no background (transparent). Dark mode has a `bright-white` background and black text.
+Color behavior: modules are drawn pure black (`#000000`) on a pure white root. These are deliberately not palette colors, so neither a theme nor a text color class can lower the contrast scanners need.
 
 ### Non-component exports
 
@@ -84,7 +85,7 @@ Call made by the wrapper: `toString(value, { type: 'svg', margin, errorCorrectio
 | `margin`                                                    | `number`                                                       | `4`             | passed from `margin` (default 2) | Negative or undefined gives 4.                                                                              |
 | `scale`                                                     | `number`                                                       | `4`             | not passed                       | SVG output ignores it (only canvas and PNG use it).                                                         |
 | `width`                                                     | `number`                                                       | not set         | not passed                       | When set (and at least 21), adds fixed `width`/`height` to the SVG. The wrapper sets `width="100%"` itself. |
-| `color.dark`                                                | `string` (hex, RGBA)                                           | `#000000ff`     | `#000000`                        | Output path gets `stroke="#000000"`. The wrapper replaces it with `stroke="currentColor"`.                  |
+| `color.dark`                                                | `string` (hex, RGBA)                                           | `#000000ff`     | `#000000`                        | Output path gets `stroke="#000000"`, which the wrapper keeps.                                               |
 | `color.light`                                               | `string`                                                       | `#ffffffff`     | `#00000000`                      | Alpha 0, so the library writes no background path.                                                          |
 | `maskPattern`, `version`, `toSJISFunc`                      | per type                                                       | calculated      | not passed                       | Exist on `QRCodeOptions`. `maskPattern` 0-7, `version` 1-40, `toSJISFunc` only for Kanji segments.          |
 | `small`                                                     | `boolean`                                                      | `false`         | not passed                       | Terminal output only (`type: 'terminal'`). No effect on SVG.                                                |
@@ -98,7 +99,7 @@ Not reachable through the wrapper (the library's other API): `create()` (returns
 
 The library returns a Promise from `toString`. The wrapper's `.then`/`.catch` uses that Promise.
 
-Wrapper rewrites: `'<svg '` becomes `'<svg width="100%" height="100%" '`; `stroke="#000000"` becomes `stroke="currentColor"`. Both `replace` calls rely on the exact SVG string the library writes.
+Wrapper rewrites: `'<svg '` becomes `'<svg width="100%" height="100%" '`. This `replace` call relies on the exact SVG string the library writes.
 
 Events and callbacks: none. Errors are logged with `console.error('Failed to generate QR code SVG:', err)` and the output is cleared.
 
@@ -151,7 +152,7 @@ The effect re-runs on each change. The previous render is replaced when the new 
 **Pass attributes**
 
 ```svelte
-<QrCode value={url} aria-label="Scan to open the page" role="img" class="size-48" />
+<QrCode value={url} label="Scan to open the page" class="size-48" />
 ```
 
 **PNG data URL or canvas (outside the wrapper)**
@@ -202,16 +203,14 @@ Without `toSJISFunc`, Kanji is encoded in byte mode. The wrapper's `value` is `s
 
 ## Styling and theming
 
-- Modules follow the root's `color`. Use `text-foreground` or any color utility on the root. In light mode, the QR is drawn in the text color on the page background. Check contrast: low contrast between modules and background can make scanning fail.
-- Dark mode forces a white tile (`dark:bg-bright-white`) and black text (`dark:text-black`), so codes stay scannable on dark pages.
-- The `dark:` variant follows this registry's `@custom-variant dark` (`.dark` ancestor).
+- The tile and modules stay pure white and black in every theme and mode.
 - Size comes from `class` or the parent. The SVG is `width="100%" height="100%"`, so the root must have a size.
 - No borders or shadows are applied. Add `neoretro-border` or `neoretro-shadow` via `class` only if you want the frame; the registry's guidance is to keep colors out of `class`.
 - No animation.
 
 ## Accessibility and keyboard
 
-- The SVG has no `role`, `title`, or `aria-label`. Screen readers may ignore it or read raw path data. Supply `aria-label` and `role="img"` on the root, or put the encoded text in visible text next to it.
+- The root has `role="img"` and `aria-label` from `label` (default `QR code`). The SVG inside has no `title`. Set `label` to say what the code points to, or put the encoded text in visible text next to it.
 - Not focusable. No keyboard behavior.
 - Until the first render, the root is not in the DOM (no placeholder), so layout can shift on first paint. Reserve space with a fixed-size wrapper if that matters.
 
@@ -219,7 +218,6 @@ Without `toSJISFunc`, Kanji is encoded in byte mode. The wrapper's `value` is `s
 
 - **Nothing renders while generating or for an empty `value`.** The root is only rendered once an SVG exists. Set a size on a wrapper to avoid layout shift.
 - **Default margin differs from the library.** The wrapper uses 2; the library uses 4. Set `margin` if you want the library default.
-- **`stroke="#000000"` replacement is exact-string.** A change in the library's SVG output would stop modules from following `currentColor`. Version 1.5.4 writes that exact string.
 - **Errors are swallowed to a log.** A failing `toString` (for example, a value too long for the chosen `level`) logs to `console.error` and renders nothing. No error prop or event exists.
 - **`level` and `margin` are not reactive in a special way.** They are read in the effect, so a change re-renders. Each change triggers a full re-encode.
 - **No `scale` or `width` control.** The SVG scales to its container. For a fixed pixel size, set `class="size-[256px]"`.

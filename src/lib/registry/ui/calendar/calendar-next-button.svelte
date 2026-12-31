@@ -11,7 +11,7 @@
 </script>
 
 {#snippet Fallback()}
-  <ChevronRightIcon class="size-4" />
+  <ChevronRightIcon class="size-5" />
 {/snippet}
 
 <CalendarPrimitive.NextButton
@@ -20,7 +20,7 @@
   data-color={getColors().navColor}
   class={cn(
     buttonVariants({ size: 'icon', noShadow: false }),
-    'neoretro-clr p-0 size-(--cell-size) select-none rtl:rotate-180',
+    'neoretro-clr p-0 [&_svg]:size-5 size-(--cell-size) select-none rtl:rotate-180',
     className,
   )}
   children={children || Fallback}

@@ -157,8 +157,7 @@ media-container:focus-visible {
   outline-offset: -4px;
 }
 
-[data-color] media-slider-fill,
-[data-color] media-slider-buffer {
+[data-color] media-slider-fill {
   background-color: var(--clr);
 }
 

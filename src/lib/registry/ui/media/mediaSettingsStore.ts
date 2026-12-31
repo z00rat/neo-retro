@@ -5,6 +5,9 @@ const PLAYBACK_RATE_KEY = 'neo-retro-media-playback-rate';
 const TEXT_TRACK_KEY = 'neo-retro-media-text-track';
 const QUALITY_KEY = 'neo-retro-media-quality';
 
+// Saved in place of a track label when captions were turned off. Null means no choice was saved.
+export const TEXT_TRACK_OFF = '<off>';
+
 const DEFAULT_VOLUME = 0.5;
 const DEFAULT_PLAYBACK_RATE = 1;
 

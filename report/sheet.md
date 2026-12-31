@@ -159,13 +159,13 @@ Props: `ref` (bindable), `class`, `child`, `children`. Classes: `text-sm`. Attri
 
 ### Sheet.Footer
 
-| prop              | type                     | default | required | bindable | what it does                                    |
-| ----------------- | ------------------------ | ------- | -------- | -------- | ----------------------------------------------- |
-| `showCloseButton` | `boolean`                | `true`  | no       | no       | Renders the built-in Cancel `Sheet.Close`.      |
-| `closeColor`      | `Color`                  | `'red'` | no       | no       | Color of the built-in Cancel button.            |
-| `ref`             | `HTMLDivElement \| null` | `null`  | no       | yes      |                                                 |
-| `class`           | `string`                 | none    | no       | no       | Merged after `gap-2 p-4 mt-auto flex flex-col`. |
-| `children`        | `Snippet`                | none    | no       | no       | Rendered after the Cancel button.               |
+| prop              | type                     | default | required | bindable | what it does                                                                  |
+| ----------------- | ------------------------ | ------- | -------- | -------- | ----------------------------------------------------------------------------- |
+| `showCloseButton` | `boolean`                | `true`  | no       | no       | Renders the built-in Cancel `Sheet.Close`.                                    |
+| `closeColor`      | `Color \| null`          | `'red'` | no       | no       | Color of the built-in Cancel button. `null` gives Cancel no color of its own. |
+| `ref`             | `HTMLDivElement \| null` | `null`  | no       | yes      |                                                                               |
+| `class`           | `string`                 | none    | no       | no       | Merged after `gap-2 p-4 mt-auto flex flex-col`.                               |
+| `children`        | `Snippet`                | none    | no       | no       | Rendered after the Cancel button.                                             |
 
 The built-in Cancel is `<Close color={closeColor}>Cancel</Close>` and renders when `showCloseButton` is true (the default). Pass `showCloseButton={false}` to hide it and render your own buttons through `children`. Attributes: `data-slot="sheet-footer"`.
 
@@ -173,7 +173,7 @@ The built-in Cancel is `<Close color={closeColor}>Cancel</Close>` and renders wh
 
 | prop                           | type                              | default    | required | bindable | what it does                                        |
 | ------------------------------ | --------------------------------- | ---------- | -------- | -------- | --------------------------------------------------- |
-| `color`                        | `Color`                           | none       | yes      | no       | Button color (`data-color`).                        |
+| `color`                        | `Color`                           | none       | no       | no       | Button color (`data-color`). Optional.              |
 | `type`                         | `"button" \| "submit" \| "reset"` | `'button'` | no       | no       | Set by the wrapper.                                 |
 | `ref`                          | `HTMLButtonElement \| null`       | `null`     | no       | yes      |                                                     |
 | `class`                        | `string`                          | none       | no       | no       | Merged after `buttonVariants()` and `neoretro-clr`. |

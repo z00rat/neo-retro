@@ -135,7 +135,7 @@
               <div
                 style:background-color={indicator === 'dashed' ? 'transparent' : indicatorColor}
                 style:border-color={indicatorColor}
-                class={cn('rounded shrink-0 border', {
+                class={cn('shrink-0 border', indicator === 'dot' ? 'rounded-full' : 'rounded', {
                   'size-2.5': indicator === 'dot',
                   'w-1 h-full': indicator === 'line',
                   'w-0 border-[1.5px] border-dashed': indicator === 'dashed',

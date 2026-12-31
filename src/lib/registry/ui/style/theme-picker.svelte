@@ -9,7 +9,7 @@
   import * as ToggleGroup from '#lib/registry/ui/toggle-group/index.ts';
   import type { Color } from '#lib/utils.ts';
   import { theme } from 'mode-watcher';
-  import { onMount } from 'svelte';
+  import { onMount, tick } from 'svelte';
 
   import { FavoriteThemes } from './favorite-themes.ts';
   import ThemePreview from './theme-preview.svelte';
@@ -107,6 +107,46 @@
     ].filter((section) => section.items.length > 0);
   });
   let orderedThemes = $derived(sections.flatMap((section) => section.items));
+
+  // There are over a thousand themes, so only the rows in view are rendered. Row heights are fixed for this:
+  // a heading is `h-6`, and a theme is `h-12` plus `mb-2`.
+  const headingHeight = 24;
+  const themeHeight = 56;
+  const overscan = 5 * themeHeight;
+  let scrollTop = $state(0);
+  let viewHeight = $state(0);
+  let rows = $derived.by(() => {
+    let top = 0;
+    let position = 0;
+    return sections.flatMap((section) => {
+      const heading = { key: `heading:${section.title}`, title: section.title, item: null, top, position: 0 };
+      top += headingHeight;
+      const themeRows = section.items.map((item) => {
+        const row = { key: item.id, title: '', item, top, position: ++position };
+        top += themeHeight;
+        return row;
+      });
+      return [heading, ...themeRows];
+    });
+  });
+  let listHeight = $derived(sections.length * headingHeight + orderedThemes.length * themeHeight);
+  let visibleRows = $derived(
+    // Before the list is measured, assume its desktop height.
+    rows.filter(
+      (row) => row.top + themeHeight > scrollTop - overscan && row.top < scrollTop + (viewHeight || 420) + overscan,
+    ),
+  );
+
+  // Scrolls a theme into view and waits until its row exists.
+  async function reveal(id: string) {
+    const row = rows.find((candidate) => candidate.item?.id === id);
+    if (!row || !list) return;
+    if (row.top < list.scrollTop) list.scrollTop = row.top;
+    else if (row.top + themeHeight > list.scrollTop + list.clientHeight)
+      list.scrollTop = row.top + themeHeight - list.clientHeight;
+    scrollTop = list.scrollTop;
+    await tick();
+  }
   let previewTheme = $derived<ThemeOption>(
     // While searching, Enter applies the preview, so it must be a result rather than the current theme.
     themeMap.get(highlightedId ?? (query ? '' : (theme.current ?? ''))) ?? orderedThemes[0] ?? Themes[0],
@@ -117,7 +157,7 @@
     applyTheme(id);
   }
 
-  function handleKeys(event: KeyboardEvent) {
+  async function handleKeys(event: KeyboardEvent) {
     const index = orderedThemes.findIndex((item) => item.id === previewTheme.id);
     if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
       event.preventDefault();
@@ -125,10 +165,11 @@
       const next = orderedThemes[Math.min(Math.max(index + step, 0), orderedThemes.length - 1)];
       if (!next) return;
       highlightedId = next.id;
-      const row = list?.querySelector(`[data-row="${next.id}"]`);
-      row?.scrollIntoView({ block: 'nearest' });
+      // Read before waiting: `currentTarget` is cleared once the event has been handled.
+      const fromRow = event.currentTarget instanceof HTMLButtonElement;
+      await reveal(next.id);
       // Arrowing within the list moves focus too, so Enter applies the highlighted row.
-      if (event.currentTarget instanceof HTMLButtonElement) row?.querySelector('button')?.focus();
+      if (fromRow) list?.querySelector<HTMLButtonElement>(`[data-row="${next.id}"] button`)?.focus();
     } else if (event.key === 'Enter') {
       const target = index === -1 ? orderedThemes[0] : orderedThemes[index];
       if (target) choose(target.id);
@@ -141,7 +182,12 @@
   }
 </script>
 
-<Dialog.Root onOpenChange={() => (highlightedId = null)}>
+<Dialog.Root
+  onOpenChange={() => {
+    highlightedId = null;
+    scrollTop = 0;
+  }}
+>
   <Dialog.Trigger>
     {#snippet child({ props })}
       <Button {...props} color="yellow" size="icon" class={className}>
@@ -177,7 +223,6 @@
         <ToggleGroup.Root
           type="single"
           color="blue"
-          size="sm"
           aria-label="Filter by theme mode"
           bind:value={() => modeFilter, (value) => (modeFilter = (value || 'all') as typeof modeFilter)}
         >
@@ -188,7 +233,6 @@
         <ToggleGroup.Root
           type="single"
           color="blue"
-          size="sm"
           aria-label="Filter by theme style"
           bind:value={() => tagFilter, (value) => (tagFilter = (value || 'all') as typeof tagFilter)}
         >
@@ -196,7 +240,7 @@
             <ToggleGroup.Item value={option.value}>{option.label}</ToggleGroup.Item>
           {/each}
         </ToggleGroup.Root>
-        <Button color="magenta" size="sm" onclick={shuffleTheme} aria-label="Shuffle theme">
+        <Button color="magenta" onclick={shuffleTheme} aria-label="Shuffle theme">
           <ShuffleIcon />
           <span class="sm:inline hidden">Shuffle</span>
         </Button>
@@ -208,18 +252,27 @@
         <ThemePreview item={previewTheme} />
       </div>
 
-      <div bind:this={list} class="min-h-0 p-1 md:w-72 md:flex-none flex-1 overflow-y-auto">
+      <div
+        bind:this={list}
+        bind:clientHeight={viewHeight}
+        onscroll={(event) => (scrollTop = event.currentTarget.scrollTop)}
+        class="min-h-0 p-1 md:w-72 md:flex-none flex-1 overflow-y-auto [overflow-anchor:none]"
+      >
         {#if orderedThemes.length === 0}
           <p class="py-8 text-sm text-center">No matching themes found.</p>
         {/if}
-        {#each sections as section (section.title)}
-          <p class="py-1 text-xs font-black uppercase">{section.title}</p>
-          <ul class="gap-2 pb-2 flex flex-col">
-            {#each section.items as item (item.id)}
+        <ul class="flex flex-col" style={`height:${listHeight}px`}>
+          <!-- Stands in for the rows above the ones rendered. -->
+          <li role="presentation" class="shrink-0" style={`height:${visibleRows[0]?.top ?? 0}px`}></li>
+          {#each visibleRows as row (row.key)}
+            {#if row.item}
+              {const item = $derived(row.item)}
               <li
                 data-row={item.id}
+                aria-posinset={row.position}
+                aria-setsize={orderedThemes.length}
                 data-theme={item.id}
-                class={`neoretro-border rounded flex shrink-0 items-center [contain-intrinsic-size:auto_48px] [content-visibility:auto] ${item.id === previewTheme.id ? 'ring-foreground ring-2' : ''}`}
+                class={`neoretro-border rounded mb-2 h-12 flex shrink-0 items-center ${item.id === previewTheme.id ? 'ring-foreground ring-2' : ''}`}
                 style="background-color:var(--primary-background);color:var(--primary-foreground);"
               >
                 <button
@@ -253,9 +306,11 @@
                   <StarIcon class={`size-4 ${favorites.includes(item.id) ? 'fill-current' : ''}`} />
                 </button>
               </li>
-            {/each}
-          </ul>
-        {/each}
+            {:else}
+              <li role="presentation" class="h-6 py-1 text-xs font-black shrink-0 uppercase">{row.title}</li>
+            {/if}
+          {/each}
+        </ul>
       </div>
     </div>
 

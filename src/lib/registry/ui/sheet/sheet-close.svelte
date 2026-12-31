@@ -11,7 +11,7 @@
     onkeydown,
     ...restProps
   }: SheetPrimitive.CloseProps & {
-    color: Color;
+    color?: Color;
   } = $props();
 
   // bits-ui cancels the native click on Enter/Space, which would skip the consumer's `onclick`.

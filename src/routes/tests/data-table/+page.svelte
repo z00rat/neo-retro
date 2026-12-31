@@ -507,7 +507,7 @@
                   {#if header.column.id === 'select'}
                     <div class="flex size-full items-center justify-center">
                       <Checkbox
-                        color="blue"
+                        color="white"
                         class="pointer-events-none"
                         checked={table.getIsAllPageRowsSelected()}
                         indeterminate={table.getIsSomePageRowsSelected() && !table.getIsAllPageRowsSelected()}

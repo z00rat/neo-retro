@@ -7,9 +7,18 @@
     value: string;
     level?: 'L' | 'M' | 'Q' | 'H';
     margin?: number;
+    label?: string;
   }
 
-  let { value, level = 'M', margin = 2, class: className, ref = $bindable(null), ...restProps }: QrCodeProps = $props();
+  let {
+    value,
+    level = 'M',
+    margin = 2,
+    label = 'QR code',
+    class: className,
+    ref = $bindable(null),
+    ...restProps
+  }: QrCodeProps = $props();
 
   let svgString = $state('');
 
@@ -32,10 +41,8 @@
     })
       .then((svg) => {
         if (!active) return;
-        // Fill the container and draw the modules (a stroked path) with currentColor
-        svgString = svg
-          .replace('<svg ', '<svg width="100%" height="100%" ')
-          .replace('stroke="#000000"', 'stroke="currentColor"');
+        // Fill the container. The modules keep the pure black set above, whatever the text color is.
+        svgString = svg.replace('<svg ', '<svg width="100%" height="100%" ');
       })
       .catch((err) => {
         if (!active) return;
@@ -49,10 +56,13 @@
 </script>
 
 {#if svgString}
+  <!-- Pure white and black in every theme and mode, not palette colors: scanners need the contrast. -->
   <div
     bind:this={ref}
     data-slot="qrcode"
-    class={cn('dark:rounded dark:bg-bright-white dark:text-black flex items-center justify-center', className)}
+    role="img"
+    aria-label={label}
+    class={cn('rounded flex items-center justify-center bg-[#fff]', className)}
     {...restProps}
   >
     <!-- eslint-disable-next-line svelte/no-at-html-tags -->

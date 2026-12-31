@@ -45,7 +45,7 @@ Registry dependencies: `separator` (installed automatically). npm dependencies: 
 </Item.Group>
 ```
 
-`Item.Root` requires `color`. `Item.Media` requires `color`.
+`Item.Root` requires `color`. `Item.Media` takes `color` as optional.
 
 ## Anatomy
 
@@ -75,7 +75,7 @@ Header, Footer and Separator are meant to sit inside the Root. They are shown ab
 | Title       | `Title`, `ItemTitle`             | `div`                                                          | no            |
 | Description | `Description`, `ItemDescription` | `p`                                                            | no            |
 | Actions     | `Actions`, `ItemActions`         | `div`                                                          | no            |
-| Media       | `Media`, `ItemMedia`             | `div`                                                          | yes (`color`) |
+| Media       | `Media`, `ItemMedia`             | `div`                                                          | no (`color`)  |
 
 Exports 20 names: 10 short names and 10 `Item`-prefixed aliases. No other export exists.
 
@@ -138,7 +138,7 @@ Color inheritance: `color` sets the `[data-color]` variables. Descendants inheri
 | prop                                                | type                             | default     | required | bindable | what it does                                                                                                                                                                              |
 | --------------------------------------------------- | -------------------------------- | ----------- | -------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `variant`                                           | `'default' \| 'icon' \| 'image'` | `'default'` | no       | no       | `icon`: 8 × 8 box with border and radius, child SVG at 4 × 4. `image`: 10 × 10 box with `overflow-hidden`, child `img` covers it. `default`: transparent, no border. Sets `data-variant`. |
-| `color`                                             | `Color`                          | none        | yes      | no       | Sets `data-color`. `neoretro-clr` applies only when `variant` is not `default`.                                                                                                           |
+| `color`                                             | `Color`                          | none        | no       | no       | Sets `data-color`. `neoretro-clr` applies only when `variant` is not `default`.                                                                                                           |
 | `ref`, `class`, `children`, native `div` attributes |                                  |             | no       |          | as elsewhere                                                                                                                                                                              |
 
 Base classes: `gap-2 group-has-data-[slot=item-description]/item:translate-y-0.5 flex shrink-0 items-center justify-center *:pointer-events-none group-has-data-[slot=item-description]/item:self-start`.
@@ -240,7 +240,7 @@ Responsive layout via `class`: `<Item.Root color="white" class="flex-col sm:flex
 
 ## Pitfalls
 
-- `Item.Root` `color` and `Item.Media` `color` are required.
+- `Item.Root` `color` is required. `Item.Media` `color` is optional.
 - **`ref` in child mode.** The attachment in `props` binds `ref` to the element you spread `props` onto, and resets it to `null` when that element unmounts. Spread `props` onto the element, or `bind:ref` stays `null`.
 - Child mode drops `children`. `{@render children?.()}` only runs in the default branch, as in any `child` snippet. Put the content inside the snippet.
 - **`Item.Group` has no role.** Add `role="list"` and `role="listitem"` yourself if screen readers should announce the rows as a list (see Accessibility).

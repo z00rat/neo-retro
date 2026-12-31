@@ -212,19 +212,19 @@ Spreads rest on bits CheckboxGroup.
 
 `CheckboxItem`:
 
-| prop                                       | type                                    | default   | required | bindable | what it does                                                                |
-| ------------------------------------------ | --------------------------------------- | --------- | -------- | -------- | --------------------------------------------------------------------------- |
-| `checked`                                  | `boolean`                               | `false`   | no       | yes      | Checked state.                                                              |
-| `indeterminate`                            | `boolean`                               | `false`   | no       | yes      | Shows a dash in the indicator (`checked && !indeterminate` styles the box). |
-| `value`                                    | `string`                                | undefined | no       | no       | Membership in a CheckboxGroup.                                              |
-| `onCheckedChange`                          | `(checked: boolean) => void`            | undefined | no       | no       |                                                                             |
-| `onIndeterminateChange`                    | `(indeterminate: boolean) => void`      | undefined | no       | no       |                                                                             |
-| `closeOnSelect`                            | `boolean`                               | `true`    | no       | no       |                                                                             |
-| `textValue`, `disabled`, `onSelect`, `ref` |                                         |           |          |          | As bits.                                                                    |
-| `children`                                 | `Snippet<[{ checked, indeterminate }]>` | undefined | no       | no       | Label content. Receives `checked` and `indeterminate`.                      |
+| prop                                       | type                                    | default   | required | bindable | what it does                                           |
+| ------------------------------------------ | --------------------------------------- | --------- | -------- | -------- | ------------------------------------------------------ |
+| `checked`                                  | `boolean`                               | `false`   | no       | yes      | Checked state.                                         |
+| `indeterminate`                            | `boolean`                               | `false`   | no       | yes      | Shows a dash in the indicator (`checked                |     | indeterminate` styles the box). |
+| `value`                                    | `string`                                | undefined | no       | no       | Membership in a CheckboxGroup.                         |
+| `onCheckedChange`                          | `(checked: boolean) => void`            | undefined | no       | no       |                                                        |
+| `onIndeterminateChange`                    | `(indeterminate: boolean) => void`      | undefined | no       | no       |                                                        |
+| `closeOnSelect`                            | `boolean`                               | `true`    | no       | no       |                                                        |
+| `textValue`, `disabled`, `onSelect`, `ref` |                                         |           |          |          | As bits.                                               |
+| `children`                                 | `Snippet<[{ checked, indeterminate }]>` | undefined | no       | no       | Label content. Receives `checked` and `indeterminate`. |
 
 Wrapper forwards `checked` and `indeterminate` as bindable. Indicator uses `data-color` `'black'`
-when checked, else inherited Content color.
+when checked or indeterminate, else inherited Content color.
 
 ### DropdownMenu.RadioGroup and RadioItem
 
@@ -237,7 +237,7 @@ border dot; checked state fills with `neoretro-clr`.
 
 ### DropdownMenu.Separator
 
-`ref` (bindable), `class`. Renders `h-px bg-border` with `-mx-1 my-1`.
+`ref` (bindable), `class`. Renders `h-0.5 bg-border` with `-mx-1 my-1`.
 
 ### DropdownMenu.Shortcut
 

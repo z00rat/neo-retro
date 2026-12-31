@@ -69,7 +69,7 @@ Props type is `SonnerProps & { color?: Color }`, where `SonnerProps` is svelte-s
 | ------------------------------------------------- | ------------------------------- | --------------------------- | -------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `color`                                           | `Color` (`$colors`)             | `undefined`                 | no       | no       | Sets `data-color` on each toaster list. When set, the toast background is `var(--clr)` and text is `var(--on-clr)`. When unset, background is `--color-background` and text `--color-foreground`. |
 | `class`                                           | `string`                        | none                        | no       | no       | Merged with `toaster group`, applied to the toaster lists. Layout only.                                                                                                                           |
-| `toastOptions`                                    | `ToastOptions`                  | `{}`                        | no       | no       | Global toast defaults. Its `classes` are merged over the wrapper's defaults (user keys win).                                                                                                      |
+| `toastOptions`                                    | `ToastOptions`                  | `{}`                        | no       | no       | Global toast defaults. Its `classes` are merged per key: each value is added after the wrapper's default for that key (merged with `cn`).                                                         |
 | `style`                                           | `string`                        | wrapper's theme style       | no       | no       | Forwarded through `restProps`, so it replaces the wrapper's `--normal-*` theme style. See Pitfalls.                                                                                               |
 | `theme`                                           | `'light' \| 'dark' \| 'system'` | wrapper sets `mode.current` | no       | no       | Forwarded through `restProps`. The wrapper passes `mode.current` (which can be `undefined`).                                                                                                      |
 | `position`                                        | `Position`                      | `'bottom-right'`            | no       | no       | Forwarded (see Underlying API for all fields).                                                                                                                                                    |
@@ -80,7 +80,7 @@ Wrapper defaults that the consumer cannot change through props: the toast `class
 Wrapper `toastOptions.classes` defaults:
 
 - `toast`: `neoretro-border! neoretro-shadow! focus-visible:outline-ring! focus-visible:outline-4! focus-visible:outline-offset-2! focus-visible:outline-solid! font-sans`
-- `title`: `text-base font-bold!`
+- `title`: `text-lg font-bold!`
 - `description`: `!text-[var(--normal-text)] text-sm leading-snug`
 - `actionButton`: `neoretro-border! rounded text-sm! font-bold!`
 - `cancelButton`: `neoretro-border! rounded text-sm! font-bold! bg-(--normal-bg)! text-(--normal-text)!`
@@ -316,7 +316,7 @@ const active = toast.getActiveToasts(); // plain array, not reactive
 <Toaster closeButton toastOptions={{ classes: { closeButton: 'rounded-full!' } }} />
 ```
 
-User `classes` are merged over the wrapper's defaults.
+User `classes` are added after the wrapper's default for the same key (merged with `cn`), so both apply.
 
 ## Styling and theming
 

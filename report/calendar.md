@@ -462,7 +462,7 @@ Bits documents function bindings for `value`.
 - `color`: name from `$colors` (see `_shared.md`). Sets `data-color` on the root and `data-hover-color` on each day. The root uses `neoretro-clr` so it reads the theme variables.
 - `selectedColor`: sets `data-active-color` on each day (selected and today backgrounds use `bg-clr-active` / `text-on-clr-active`) and the nav buttons and dropdown triggers.
 - Shadow and border on the root: `neoretro-shadow rounded neoretro-border`.
-- Sizing: `--cell-size` is `--spacing(8)` (2rem). Override it only with `class` if you must, e.g. `class="[--cell-size:--spacing(10)]"` (layout only; it changes spacing, not color).
+- Sizing: `--cell-size` is `--spacing(10)` (2.5rem, 40px), or `--spacing(20)` (5rem) when `weekdayFormat="long"` so full weekday names fit. Override it only with `class` if you must, e.g. `class="[--cell-size:--spacing(12)]"` (layout only; it changes spacing, not color).
 - Animations: none in the wrapper; transitions come from `buttonVariants` (`transition-all`) on nav buttons.
 - Classes you may pass with `class`: layout (width, max-width, margin, padding of the root, gap). Do not pass `bg-*`, `border-*`, `shadow-*`, `rounded-*`. The wrapper's `in-data-[slot=card-content]:bg-transparent` and `in-data-[slot=popover-content]:bg-transparent` make the root transparent inside a card or popover.
 

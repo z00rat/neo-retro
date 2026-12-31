@@ -1,6 +1,6 @@
 <script lang="ts" module>
   import { type Color } from '#lib/utils.ts';
-  import { Separator as SeparatorPrimitive } from 'bits-ui';
+  import { mergeProps, Separator as SeparatorPrimitive } from 'bits-ui';
   import type { Snippet } from 'svelte';
   import { tv, type VariantProps } from 'tailwind-variants';
 
@@ -33,6 +33,8 @@
     thickness?: SeparatorThickness;
     /** A line style, or any other value to set as the element's CSS `style`. */
     style?: SeparatorStyle | SeparatorPrimitive.RootProps['style'];
+    /** Extra inline CSS, combined with `style` when `style` is a line style. */
+    inlineStyle?: string;
     children?: Snippet;
   };
 </script>
@@ -46,6 +48,7 @@
     color = 'black',
     thickness,
     style,
+    inlineStyle,
     orientation = 'horizontal',
     children,
     'data-slot': dataSlot = 'separator',
@@ -54,6 +57,7 @@
 
   const isLineStyle = $derived(style === 'solid' || style === 'dashed' || style === 'dotted');
   const lineStyle = $derived(isLineStyle ? (style as SeparatorStyle) : 'solid');
+  const cssStyle = $derived(mergeProps({ style: isLineStyle ? undefined : style }, { style: inlineStyle }).style);
 
   const containerClasses = $derived(
     cn(
@@ -67,7 +71,7 @@
 <SeparatorPrimitive.Root
   bind:ref
   {orientation}
-  style={isLineStyle ? undefined : style}
+  style={cssStyle}
   data-slot={dataSlot}
   data-color={color}
   class={children

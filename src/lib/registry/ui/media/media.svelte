@@ -33,7 +33,7 @@
   import { onMount, untrack } from 'svelte';
   import { get } from 'svelte/store';
 
-  import { mediaSettingsStore } from './mediaSettingsStore.ts';
+  import { mediaSettingsStore, TEXT_TRACK_OFF } from './mediaSettingsStore.ts';
   import { registerMediaProvider, type NeoRetroPlayer } from './videojs-player.ts';
   import { generateFallbackWave } from './waveform.ts';
 
@@ -324,6 +324,7 @@
     applyVolume(saved.volume);
     selectPlaybackRate(state)?.setPlaybackRate(saved.playbackRate);
     const textState = selectTextTrack(state);
+    if (saved.textTrackLabel === TEXT_TRACK_OFF) textState?.selectSubtitlesTrack(null);
     const savedTrack = textState?.textTrackList.find((item) => item.label === saved.textTrackLabel);
     if (savedTrack?.id) textState?.selectSubtitlesTrack(savedTrack.id);
     const qualityState = selectQuality(state);
@@ -341,7 +342,10 @@
     return {
       volume: volume?.volume,
       playbackRate: rate?.playbackRate,
-      textTrackLabel: text?.textTrackList.find((item) => item.mode === 'showing')?.label ?? null,
+      // Undefined until the text tracks exist, so a video without them keeps the saved choice.
+      textTrackLabel: text?.textTrackList.length
+        ? (text.textTrackList.find((item) => item.mode === 'showing')?.label ?? TEXT_TRACK_OFF)
+        : undefined,
       quality: quality?.videoRenditionList.find((rendition) => rendition.selected)?.height ?? ('auto' as const),
     };
   }
@@ -354,7 +358,10 @@
     if (next.volume !== undefined && next.volume !== previous.volume) mediaSettingsStore.setVolume(next.volume);
     if (next.playbackRate !== undefined && next.playbackRate !== previous.playbackRate)
       mediaSettingsStore.setPlaybackRate(next.playbackRate);
-    if (next.textTrackLabel !== previous.textTrackLabel) mediaSettingsStore.setTextTrackLabel(next.textTrackLabel);
+    // Tracks that have only just appeared with none showing are not a choice to turn captions off.
+    const justLoaded = previous.textTrackLabel === undefined && next.textTrackLabel === TEXT_TRACK_OFF;
+    if (next.textTrackLabel !== undefined && next.textTrackLabel !== previous.textTrackLabel && !justLoaded)
+      mediaSettingsStore.setTextTrackLabel(next.textTrackLabel);
     if (next.quality !== previous.quality) mediaSettingsStore.setQuality(next.quality);
   }
 
@@ -364,6 +371,7 @@
     const state = playerEl.store.state;
     applyVolume(value.volume);
     selectPlaybackRate(state)?.setPlaybackRate(value.playbackRate);
+    if (value.textTrackLabel === TEXT_TRACK_OFF) selectTextTrack(state)?.selectSubtitlesTrack(null);
     const track = selectTextTrack(state)?.textTrackList.find((item) => item.label === value.textTrackLabel);
     if (track?.id) selectTextTrack(state)?.selectSubtitlesTrack(track.id);
     const rendition = selectQuality(state)?.videoRenditionList.find((item) => item.height === value.quality);
@@ -564,7 +572,7 @@
 
 <div
   class={cn(
-    'rounded neoretro-border neoretro-shadow bg-background relative flex w-full flex-col overflow-hidden',
+    'rounded neoretro-border neoretro-shadow bg-background relative flex w-full flex-col overflow-hidden [--ring:var(--color-on-black)]',
     className,
   )}
   {...restProps}
@@ -820,7 +828,7 @@
 
           <div class="gap-2 ml-auto flex flex-wrap items-center justify-end">
             <media-volume-slider
-              class="group h-8 w-24 mr-2 relative flex shrink-0 cursor-pointer touch-none items-center outline-none select-none"
+              class="group h-10 w-24 mr-2 relative flex shrink-0 cursor-pointer touch-none items-center outline-none select-none"
               thumb-alignment="edge"
               label="Volume"
             >

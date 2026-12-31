@@ -11,7 +11,7 @@
     ...restProps
   }: WithElementRef<HTMLAttributes<HTMLDivElement>> & {
     variant?: 'default' | 'icon' | 'image';
-    color: Color;
+    color?: Color;
   } = $props();
 </script>
 

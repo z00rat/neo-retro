@@ -13,7 +13,7 @@
         <Card.Title>Default Radio Group (Cyan)</Card.Title>
       </Card.Header>
       <Card.Content>
-        <RadioGroup.Root value="comfortable" color="cyan">
+        <RadioGroup.Root value="comfortable" color="black">
           <div class="space-x-2 flex items-center">
             <RadioGroup.Item value="default" id="r1" />
             <Label for="r1">Default</Label>

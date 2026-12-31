@@ -27,7 +27,7 @@ Several color props:
 - `Table.Root`: `headerColor`, `rowColor`.
 - `Tabs.Root`: `activeColor`, `inactiveColor`.
 
-Color is optional on `Input`, `InputOTP`, `ScrollArea`, `Separator`, `Spinner`, `Textarea`, `Sonner`, and menu items.
+Color is optional on `Input`, `InputOTP`, `ItemMedia`, `ScrollArea`, `Separator`, `SheetClose`, `Spinner`, `Textarea`, `Sonner`, and menu items.
 
 ## Choose by UI job
 
@@ -73,7 +73,7 @@ Blocks import from `#lib/components/<name>.svelte`, not from `ui/`. `ConfirmDial
 - Data tables: there is no `DataTable` component. For simple data, use `Table`. For sorting, filtering, pagination, or large data, use `createTable`, `FlexRender`, `renderComponent`, and `renderSnippet` from `#lib/components/ui/data-table/index.js` with `Table`. They are TanStack Table v9, so `createSvelteTable` does not exist.
 - `Pagination`: set `isActive` on the current `Pagination.Link`.
 - `Table` draws its own border and shadow. `headerColor` colors the head, and `rowColor` colors the rows. Choose both to stand out from the surface around the table.
-- `BackgroundPattern` fills its parent by default, so give the parent `relative isolate overflow-hidden` and put content in a `relative z-10` wrapper.
+- `BackgroundPattern` is only for the page's own full-width background, never a card or other surface. It fills its parent by default, so give the parent `relative isolate overflow-hidden` and put content in a `relative z-10` wrapper. Take all other values from the [pattern presets](composition-patterns.md#page-section-with-a-pattern).
 - `Sonner`: import `Toaster` and `toastWithColor(color, message)` from the `sonner` folder. Check that the app renders a `Toaster`.
 - `Chart` wraps LayerChart. Keep the whole chart in `Chart.Container`, pass `config`, and set a responsive size such as `class="h-64 w-full min-w-0 aspect-auto"`. Give the parent `min-w-0` and room for axis labels. Do not add `overflow-hidden`, which clips them. Use `neoretroColors` for chart colors.
 - `Image`: pass `meta` for one image or `images` for a gallery. Never write metadata by hand. Run `bun run src/lib/components/ui/image/generate-meta.ts <source-dir> <assets-dir> <meta-dir>`. Put assets in `static/` if they need public URLs.

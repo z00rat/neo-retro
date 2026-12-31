@@ -17,14 +17,13 @@
     'rounded p-0 disabled:neoretro-disable flex size-(--cell-size) w-full cursor-pointer items-center justify-center border-none bg-transparent text-current select-none',
     // Selected
     'data-selected:bg-clr-active data-selected:text-on-clr-active',
-    // Today
-    '[&[data-today]:not([data-selected])]:bg-clr-active [&[data-today]:not([data-selected])]:text-on-clr-active',
+    // Today: 2px outline, no fill, so it stays distinct from the selected day
+    '[&[data-today]:not([data-selected])]:neoretro-border [&[data-today]:not([data-selected])]:border-solid',
     // Range shape
     'data-range-end:rounded-r data-range-start:rounded-l [&[data-range-start][data-range-end]]:rounded data-range-end:rounded-l-none data-range-middle:rounded-none data-range-start:rounded-r-none',
     // hover
     'data-selected:hover:bg-on-clr-active data-selected:hover:text-clr-active',
-    '[&[data-today]:not([data-selected])]:hover:bg-on-clr-active [&[data-today]:not([data-selected])]:hover:text-clr-active',
-    '[&:not([data-selected]):not([data-today])]:hover:bg-on-clr-hover [&:not([data-selected]):not([data-today])]:hover:text-clr-hover',
+    '[&:not([data-selected])]:hover:bg-on-clr-hover [&:not([data-selected])]:hover:text-clr-hover',
     // focus
     'neoretro-focus',
     // Outside months

@@ -165,7 +165,7 @@ Bits parts: Root, Trigger, Content, ContentStatic, Overlay, Close, Arrow, Portal
 
 **Content**
 
-- Props: `side` (`'bottom'`), `sideOffset` (`0`; wrapper: `4`), `align` (`'center'`), `alignOffset` (`0`), `arrowPadding` (`0`), `avoidCollisions` (`true`), `collisionBoundary` (`undefined`), `collisionPadding` (`0`), `sticky` (`'partial'`), `hideWhenDetached` (`false`), `updatePositionStrategy` (`'optimized'`), `strategy` (`'fixed'`), `preventScroll` (`false`), `customAnchor` (`null`), `trapFocus` (`true`), `preventOverflowTextSelection` (`true`), `forceMount` (`false`), `dir` (`'ltr'`), `interactOutsideBehavior` and `escapeKeydownBehavior` (`'close'`), `onInteractOutside`, `onFocusOutside`, `onEscapeKeydown`, `onOpenAutoFocus`, `onCloseAutoFocus`, `ref`, `id`, `child` (`{ wrapperProps, props, open }`), `children`.
+- Props: `side` (`'bottom'`), `sideOffset` (`0`; wrapper: `4`), `align` (`'center'`), `alignOffset` (`0`), `arrowPadding` (`0`), `avoidCollisions` (`true`), `collisionBoundary` (`undefined`), `collisionPadding` (`0`; wrapper: `8`), `sticky` (`'partial'`), `hideWhenDetached` (`false`), `updatePositionStrategy` (`'optimized'`), `strategy` (`'fixed'`), `preventScroll` (`false`), `customAnchor` (`null`), `trapFocus` (`true`), `preventOverflowTextSelection` (`true`), `forceMount` (`false`), `dir` (`'ltr'`), `interactOutsideBehavior` and `escapeKeydownBehavior` (`'close'`), `onInteractOutside`, `onFocusOutside`, `onEscapeKeydown`, `onOpenAutoFocus`, `onCloseAutoFocus`, `ref`, `id`, `child` (`{ wrapperProps, props, open }`), `children`.
 - Behavior: `role="dialog"` (overridable), `tabindex="-1"`, `data-state`, transition attributes, `style` `pointer-events: auto; contain: layout style`. `onInteractOutside` closes unless the pointer is on the trigger or inside `customAnchor`. Escape closes. Focus trap is off while the popover is open via hover and the user has not interacted.
 - CSS variables: `--bits-popover-content-transform-origin`, `--bits-popover-content-available-width`, `--bits-popover-content-available-height`, `--bits-popover-anchor-width`, `--bits-popover-anchor-height`.
 - Hover-open grace area: `SafePolygon` closes the hover-opened panel when the pointer leaves the trigger/content path without interaction.
@@ -280,7 +280,7 @@ Note: with `child`, the wrapper's own class merge does not run; put Neo-Retro cl
 
 **Lock page scroll** — `<Popover.Content color="white" preventScroll={true}>` (Bits Content prop, passed through).
 
-**Stop flip and shift** — `<Popover.Content color="white" avoidCollisions={false}>`. To keep edges clear without disabling collision handling, use `collisionPadding={8}` or `collisionBoundary={element}`.
+**Stop flip and shift** — `<Popover.Content color="white" avoidCollisions={false}>`. To keep edges clear without disabling collision handling, raise `collisionPadding` (the wrapper already uses `8`) or set `collisionBoundary={element}`.
 
 **Transition with forceMount** (Bits transitions pattern; the wrapper forwards `forceMount` and `child`)
 
@@ -337,6 +337,7 @@ Because `child` replaces the default markup, the wrapper's classes are not appli
 - `Popover.Title` and `Popover.Description` are not linked to the dialog automatically.
 - `side` is not set by the wrapper, so Bits' default `'bottom'` applies .
 - `sideOffset` default differs: wrapper `4`, Bits `0`. The wrapper value wins.
+- `collisionPadding` default differs: wrapper `8`, Bits `0`. The wrapper value wins.
 - `preventScroll` is `false` by default in both the wrapper (not set) and Bits.
 - With `openOnHover`, focus trap and autofocus are disabled until the user interacts. Keyboard users can still open it with Enter or Space.
 - With `child`, the wrapper's `class` merge is skipped; your element must carry the Neo-Retro classes if you want them.

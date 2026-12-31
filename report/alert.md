@@ -70,7 +70,7 @@ The package exports 8 names: 4 short names and 4 `Alert`-prefixed aliases.
 | `children`                             | `Snippet`                | none    | no       | no       | Alert contents.                                                          |
 | other `HTMLAttributes<HTMLDivElement>` | native                   | none    | no       | no       | Spread after the default `role="alert"`, so a passed `role` replaces it. |
 
-Base classes: `gap-y-0.5 rounded neoretro-border neoretro-clr px-4 py-3 has-[>svg]:gap-x-3 [&>svg]:size-4 [&>svg]:translate-y-1 has-[>svg]:grid-cols-[--spacing(4)_1fr] has-data-[slot=alert-action]:pr-18 relative grid w-full grid-cols-[0_1fr] items-start [&>svg]:text-current`, plus `neoretro-shadow` unless `noShadow`.
+Base classes: `gap-y-0.5 rounded neoretro-border neoretro-clr px-4 py-3 has-[>svg]:gap-x-3 [&>svg]:size-4 [&>svg]:translate-y-1.5 has-[>svg]:grid-cols-[--spacing(4)_1fr] has-data-[slot=alert-action]:pr-18 relative grid w-full grid-cols-[0_1fr] items-start [&>svg]:text-current`, plus `neoretro-shadow` unless `noShadow`.
 
 Data attributes set: `data-slot="alert"`, `data-color={color}`. Default attribute: `role="alert"` (overridable through rest props).
 
@@ -78,7 +78,7 @@ Icon behaviour: a direct `svg` child is sized `size-4`, shifted down 4 px, colou
 
 ### Alert.Title
 
-`div`, `data-slot="alert-title"`. Props: `ref`, `class`, `children`, native `div` attributes. Base classes: `min-h-4 text-lg font-bold tracking-tight col-start-2 line-clamp-1`. The title is one line (`line-clamp-1`).
+`div`, `data-slot="alert-title"`. Props: `ref`, `class`, `children`, native `div` attributes. Base classes: `min-h-4 text-lg font-bold tracking-tight min-w-0 col-start-2`. The title is not clamped; it wraps.
 
 ### Alert.Description
 

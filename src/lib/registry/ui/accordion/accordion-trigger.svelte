@@ -23,7 +23,7 @@
     data-slot="accordion-trigger"
     data-color={getColor()}
     class={cn(
-      'neoretro-focus neoretro-clr p-4 text-sm font-bold aria-disabled:neoretro-disable data-[state=open]:neoretro-border-b flex flex-1 items-center justify-between rounded-none text-left group-first:rounded-t-[calc(var(--radius)-2px)] group-last:data-[state=closed]:rounded-b-[calc(var(--radius)-2px)] [&[data-state=open]>svg]:rotate-180',
+      'neoretro-focus neoretro-clr p-4 text-sm font-bold aria-disabled:neoretro-disable flex flex-1 items-center justify-between rounded-none text-left transition-[border-radius] duration-0 group-first:rounded-t-[calc(var(--radius)-2px)] group-last:data-[state=closed]:rounded-b-[calc(var(--radius)-2px)] group-last:data-[state=closed]:delay-200 [&[data-state=open]>svg]:rotate-180',
       className,
     )}
     {...restProps}

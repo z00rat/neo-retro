@@ -20,7 +20,7 @@ underlying:
 ## Overview
 
 A responsive application sidebar. On desktop (768px and up at the default font size, by the `is-mobile` hook) it is a fixed, collapsible panel
-(`offcanvas` slides it out, `icon` shrinks it to a 3rem rail). Below 768px it becomes a left or
+(`offcanvas` slides it out, `icon` shrinks it to a 3.5rem rail). Below 768px it becomes a left or
 right `Sheet` (a bits-ui Dialog) with an 18rem width. Open state lives in `Sidebar.Provider`,
 which also owns the Ctrl/Cmd+B shortcut and the `sidebarColor` context used by every menu part.
 
@@ -154,7 +154,7 @@ Root `div` with `data-slot="sidebar-wrapper"`.
 | `children`     | `Snippet`                        |            | no       | no       | Sidebar parts plus `Sidebar.Inset`.                                                                                |
 | `...rest`      | `HTMLAttributes<HTMLDivElement>` |            | no       | no       | Spread on the wrapper, which is set after `data-slot`.                                                             |
 
-Sets CSS variables: `--sidebar-width: 16rem`, `--sidebar-width-icon: 3rem`.
+Sets CSS variables: `--sidebar-width: 16rem`, `--sidebar-width-icon: 3.5rem`.
 Wraps children in `Tooltip.Provider delayDuration={0}`. Registers `svelte:window onkeydown` for the shortcut.
 
 ### Sidebar.Root
@@ -327,7 +327,7 @@ Renders the `Button` component with `size="icon"`.
 | --------- | ---------------------------------------------- | ------- | -------- | -------- | ------------------------------------------------------ |
 | `ref`     | `HTMLElement \| null`                          | `null`  | no       | yes      | Passed to `Button` (`ButtonProps` ref, `HTMLElement`). |
 | `onclick` | `(e: MouseEvent) => void`                      |         | no       | no       | Runs first, then `sidebar.toggle()`.                   |
-| `class`   | `string`                                       |         | no       | no       | Merged after `hover:bg-transparent`.                   |
+| `class`   | `string`                                       |         | no       | no       | Merged onto the Button's classes (layout only).        |
 | `...rest` | `Omit<ComponentProps<typeof Button>, 'color'>` |         | no       | no       | Everything Button accepts except `color`. See below.   |
 
 Forced by the component (set after `...rest`, so you cannot change them): `color` (from context), `noShadow` (true),
@@ -618,7 +618,7 @@ restore state on load, read the cookie in your layout and pass it to `open`.
 - `color` and `activeColor` on Provider drive all `data-color` attributes. Colors change with the theme.
 - Do not override colors, borders, shadows or corners with `class`. The sidebar relies on `neoretro-border`, `neoretro-shadow`, `neoretro-clr`, `neoretro-focus`, `neoretro-disable`, `neoretro-border-l`.
 - Use `class` for layout only: width, height, padding, gap, flex, position offsets.
-- CSS variables set by the Provider: `--sidebar-width` (16rem), `--sidebar-width-icon` (3rem). Mobile width (18rem) is an inline style on the Sheet content, followed by your `style` prop.
+- CSS variables set by the Provider: `--sidebar-width` (16rem), `--sidebar-width-icon` (3.5rem). Mobile width (18rem) is an inline style on the Sheet content, followed by your `style` prop.
 - Floating variant adds `neoretro-shadow`, `rounded`, `neoretro-border` to the inner panel.
 - Transitions: `transition-[left,right,width] duration-200 ease-linear` on the container, `transition-[width,height,padding,color,background-color]` on buttons.
 - Sheet animations come from the sheet wrapper (`slide-in-from-*`, `animate-*`).

@@ -423,8 +423,8 @@ The dialog offers Original, WebP and AVIF downloads (each shows its size in byte
   - Preview side: one column on `md+`, two below. Preview bottom: four columns on `md+`.
   - `columns` overrides these with inline `column-count` (masonry) or `grid-template-columns` (grid).
 - Featured layout: `md:grid-cols-[minmax(0,1fr)_minmax(10rem,18rem)]` for `side`, single column for `bottom`.
-- Dialog: full-screen on mobile (`h-dvh w-screen`), `md:h-[95dvh] md:w-[95vw]` on desktop. The stage is `bg-black`, `object-contain`. The aside has `border-black`.
-- Typography: the title uses `text-xl … uppercase italic`, the description `text-sm`, and badges `font-mono`.
+- Dialog: full-screen on mobile (`h-dvh w-screen`), `md:h-[95dvh] md:w-[95vw]` on desktop. The stage is `bg-black`, `object-contain`. The aside has `border-border`.
+- Typography: the title uses `text-lg font-bold tracking-tight` (no uppercase or italic), the description `text-sm`, and badges `font-mono`.
 - Animations: the stage uses Svelte `fly` (180 ms, ±160 px) keyed by `currentIndex`. No keyframes are defined in the registry.
 
 ## Accessibility and keyboard

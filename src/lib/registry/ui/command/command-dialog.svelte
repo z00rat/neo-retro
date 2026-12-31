@@ -36,7 +36,7 @@
     <Command
       {color}
       class={cn(
-        '**:data-command-group:px-2 **:data-command-input:h-10 sm:**:data-command-input:h-12 **:data-command-item:px-2 **:data-command-item:py-2.5 sm:**:data-command-item:py-3 **:data-[slot=command-input-wrapper]:h-10 sm:**:data-[slot=command-input-wrapper]:h-12 [&_[data-command-group]:not([hidden])_~[data-command-group]]:pt-0 [&_[data-slot=command-input-wrapper]_svg]:size-4 sm:[&_[data-slot=command-input-wrapper]_svg]:size-5 [&_[data-command-item]_svg]:size-4 sm:[&_[data-command-item]_svg]:size-5',
+        '**:data-command-group:px-2 **:data-command-input:h-10 sm:**:data-command-input:h-12 **:data-command-item:px-2 **:data-command-item:py-2.5 sm:**:data-command-item:py-3 **:data-[slot=command-input-wrapper]:h-10 sm:**:data-[slot=command-input-wrapper]:h-12 [&_[data-command-group]:not([hidden])_~[data-command-group]]:pt-0 [&_[data-slot=command-input-wrapper]_svg]:size-4 sm:[&_[data-slot=command-input-wrapper]_svg]:size-5 [&_[data-command-item]_svg]:size-4 sm:[&_[data-command-item]_svg]:size-5 max-h-[calc(100dvh-2rem-4px)] border-0!',
         className,
       )}
       {...restProps}

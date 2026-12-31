@@ -61,7 +61,7 @@ Skeleton              (div, data-slot="skeleton")
 | `class`                                                 | `string`                 | none        | no       | no       | Merged via `cn()`. Use it for size.                                                                                                      |
 | other `HTMLAttributes<HTMLDivElement>` minus `children` | native                   | none        | no       | no       | Spread last. `children` is removed from the type (`WithoutChildren`).                                                                    |
 
-Base classes: `rounded neoretro-border neoretro-clr p-2`. Then either `animate-pulse` (when `noShadow`) or `neoretro-shadow neoretro-shadow-bob`, then your `class`.
+Base classes: `rounded neoretro-border neoretro-clr p-2`. Then either `animate-pulse` (when `noShadow`) or `neoretro-shadow neoretro-shadow-bob`, each with `motion-reduce:animate-none`, then your `class`.
 
 Data attributes set: `data-slot="skeleton"`, `data-color={color}`.
 
@@ -120,7 +120,7 @@ Swap in content when ready:
 - Colour: `color`. Border: `neoretro-border`. Corners: `rounded`. Padding: `p-2`.
 - Shadow: `neoretro-shadow` unless `noShadow`. The shadow itself bobs (`neoretro-shadow-bob`, 1.25 s loop).
 - Size: set with `class` (`h-*`, `w-*`, `size-*`). There is no size prop.
-- Animation: the default is the bobbing shadow. `noShadow` replaces it with `animate-pulse`. The component does not check `prefers-reduced-motion`; respect it yourself if needed.
+- Animation: the default is the bobbing shadow. `noShadow` replaces it with `animate-pulse`. Both use `motion-reduce:animate-none`, so the animation stops when the user prefers reduced motion. The `noShadow` pulse still fades with opacity, which is an intentional exception to the no-opacity rule.
 
 ## Accessibility and keyboard
 

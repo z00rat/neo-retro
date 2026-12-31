@@ -66,7 +66,7 @@
             handleSelectChange(val, props.onchange);
           }}
         >
-          <Select.Trigger class="h-8 gap-1 pr-1 pl-2 font-medium [&>svg]:size-4 flex items-center select-none">
+          <Select.Trigger class="h-10 gap-1 pr-1 pl-2 font-medium [&>svg]:size-5 flex items-center select-none">
             {#if monthItems && monthItems.length}
               {monthItems.find((item) => item.value === (value ?? selectedMonthItem?.value))?.label ??
                 selectedMonthItem?.label}

@@ -8,6 +8,6 @@
 <ContextMenuPrimitive.Separator
   bind:ref
   data-slot="context-menu-separator"
-  class={cn('-mx-1 my-1 bg-border h-px', className)}
+  class={cn('-mx-1 my-1 bg-border h-0.5', className)}
   {...restProps}
 />

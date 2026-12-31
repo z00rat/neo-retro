@@ -210,7 +210,7 @@ Child snippet args: `{ open: boolean, props }`. Attributes: `hidden` (`true`, `"
 - The wrapper sets no colors. `Collapsible.Trigger` has no color prop. When you render a themed element through `child`, set its color there (for example `Button`'s `color`). Use `class` on Root, Trigger and Content for layout only.
 - `neoretro-border` / `neoretro-shadow` are not applied by the wrapper; apply them on your own elements.
 - Animation: `animate-collapsible-up` / `animate-collapsible-down` come from `tw-animate-css`. Bits sets `--bits-collapsible-content-height` and `--bits-collapsible-content-width` for height/width animations.
-- Use `class` on `Content` for padding (`pt-2`) and borders (for example `border-t-4`).
+- Use `class` on `Content` for padding (`pt-2`). Put borders on an element inside it, with `neoretro-border`.
 
 ## Accessibility and keyboard
 

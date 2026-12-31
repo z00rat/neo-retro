@@ -23,5 +23,6 @@
   )}
   {...restProps}
 >
-  <div class="p-4">{@render children?.()}</div>
+  <!-- The divider lives here, not on the trigger, so it stays until the close animation ends. -->
+  <div class="neoretro-border-t p-4">{@render children?.()}</div>
 </AccordionPrimitive.Content>

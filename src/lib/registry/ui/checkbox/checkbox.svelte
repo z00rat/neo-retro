@@ -17,10 +17,11 @@
 <CheckboxPrimitive.Root
   bind:ref
   data-slot="checkbox"
-  data-color={indeterminate ? 'black' : color}
+  data-color={color}
   class={cn(
-    'peer size-4 rounded neoretro-border focus-visible:neoretro-focus disabled:neoretro-disable aria-invalid:border-red flex shrink-0 cursor-pointer items-center justify-center transition-none',
-    checked || indeterminate ? 'bg-clr' : color === 'white' || color === 'black' ? 'bg-transparent' : 'bg-background',
+    'peer after:-inset-x-3 after:-inset-y-1 size-4 rounded neoretro-border focus-visible:neoretro-focus disabled:neoretro-disable aria-invalid:border-red relative flex shrink-0 cursor-pointer items-center justify-center transition-none after:absolute disabled:border-current',
+    // Check style shared by all marks: empty shows the surface behind it, marked is a solid fill
+    checked || indeterminate ? 'bg-clr' : 'bg-transparent',
     className,
   )}
   bind:checked

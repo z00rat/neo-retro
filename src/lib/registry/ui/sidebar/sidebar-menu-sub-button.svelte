@@ -24,10 +24,10 @@
 
   const mergedProps = $derived({
     class: cn(
-      'outline-hidden flex h-7 min-w-0 -translate-x-px items-center gap-2 overflow-hidden rounded px-2 transition-[color,background-color] focus-visible:neoretro-focus disabled:neoretro-disable [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 hover:bg-on-clr hover:text-clr group-data-[collapsible=icon]:hidden',
+      'outline-hidden flex min-w-0 -translate-x-px items-center gap-2 overflow-hidden rounded px-2 transition-[color,background-color] focus-visible:neoretro-focus disabled:neoretro-disable [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 hover:bg-on-clr hover:text-clr group-data-[collapsible=icon]:hidden',
       isActive && 'bg-clr text-on-clr',
-      size === 'sm' && 'text-xs',
-      size === 'md' && 'text-sm',
+      size === 'sm' && 'h-7 text-xs',
+      size === 'md' && 'h-10 text-sm',
       className,
     ),
     'data-color': isActive ? sidebarColor().activeColor : sidebarColor().color,

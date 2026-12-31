@@ -30,7 +30,7 @@ Color:
 - Color a component only with its color props. Do not override its colors, borders, shadows, or corners with Tailwind or CSS.
 - Use only palette colors. Never use hex values or default Tailwind colors such as `gray-500`. Choose each color for the task. Do not fall back to one default.
 - Give a child surface a different color from its parent surface, and a surface a different color from its section. If they must match, separate them with a border the component already provides.
-- Do not add opacity or translucency unless the user asks. Keep component defaults.
+- Do not add opacity or translucency unless the user asks. Keep component defaults. The one exception is the `opacity` of a `BackgroundPattern` preset.
 
 Shape and layout:
 
@@ -40,7 +40,8 @@ Shape and layout:
 
 Pages:
 
-- Split each page into meaningful sections. Give each section a different `BackgroundPattern`. Neighboring sections must look different, and each pattern must be visible against its background. Apply this to new work even if a starter page does otherwise.
+- Split each page into meaningful sections. Give each section a different `BackgroundPattern`, built from the recipe and presets in [composition-patterns.md](references/composition-patterns.md#page-section-with-a-pattern). Neighboring sections must look different, and each pattern must be visible against its background. Apply this to new work even if a starter page does otherwise.
+- A pattern goes only on the page's own full-width background, never on a `Card`, `Item`, dialog, sidebar, or any other surface.
 - Never put text or controls directly on a pattern. Put them on a colored `Card` or `Item`.
 - The app must keep a `ThemePicker`. Check it after you change routes or layouts. If you cannot keep it, tell the user.
 

@@ -12,7 +12,7 @@ underlying: [bits-ui@2.24.4 Tooltip]
 
 ## Overview
 
-A short, non-interactive hint that appears when a trigger is hovered or focused. The Neo-Retro wrapper adds the retro border, shadow, color system and an arrow that matches the surface.
+A short, non-interactive hint that appears when a trigger is hovered or focused. The Neo-Retro wrapper adds the retro border, shadow and color system. It renders no arrow.
 
 Use it for one-line labels on icon buttons and truncated text. Use `hover-card` for richer or linked previews, `popover` for interactive content, and `alert-dialog`/`dialog` for anything the user must act on. Tooltip content should not contain interactive controls.
 
@@ -55,20 +55,19 @@ Tooltip.Provider                 (no DOM; shared delay and skip-delay state)
 └── Tooltip.Root                 (no DOM; open state, one active trigger)
     ├── Tooltip.Trigger          <button data-tooltip-trigger>
     └── Tooltip.Content          <div> inside a Portal, plus positioning wrapper
-        ├── your text
-        └── arrow                <div> (rotated square; added by the wrapper)
+        └── your text
 Tooltip.Portal                   (teleport; Content already portals itself via portalProps)
 ```
 
-| Part     | Export names (index.ts)       | Renders                         | Required?              |
-| -------- | ----------------------------- | ------------------------------- | ---------------------- |
-| Provider | `Provider`, `TooltipProvider` | no element (context)            | yes (ancestor of Root) |
-| Root     | `Root`, `Tooltip`             | no element (context)            | no                     |
-| Trigger  | `Trigger`, `TooltipTrigger`   | `<button>` (or `child`)         | no                     |
-| Content  | `Content`, `TooltipContent`   | `<div>` in a Portal, with arrow | `color`                |
-| Portal   | `Portal`, `TooltipPortal`     | teleport (no own DOM)           | no                     |
+| Part     | Export names (index.ts)       | Renders                 | Required?              |
+| -------- | ----------------------------- | ----------------------- | ---------------------- |
+| Provider | `Provider`, `TooltipProvider` | no element (context)    | yes (ancestor of Root) |
+| Root     | `Root`, `Tooltip`             | no element (context)    | no                     |
+| Trigger  | `Trigger`, `TooltipTrigger`   | `<button>` (or `child`) | no                     |
+| Content  | `Content`, `TooltipContent`   | `<div>` in a Portal     | `color`                |
+| Portal   | `Portal`, `TooltipPortal`     | teleport (no own DOM)   | no                     |
 
-Not exported by `index.ts`: Bits `Tooltip.Arrow` (the wrapper renders its own arrow inside Content) and `Tooltip.ContentStatic`. `createTether` is a Bits helper and is not re-exported. Non-component exports: none.
+Not exported by `index.ts`: Bits `Tooltip.Arrow` (the wrapper renders no arrow) and `Tooltip.ContentStatic`. `createTether` is a Bits helper and is not re-exported. Non-component exports: none.
 
 ## Neo-Retro API
 
@@ -124,34 +123,30 @@ Class: `neoretro-focus` (merged with your `class` via `cn`). Attributes Bits set
 
 ### Content
 
-| prop                | type                                      | default                                           | required | bindable | what it does                                                                             |
-| ------------------- | ----------------------------------------- | ------------------------------------------------- | -------- | -------- | ---------------------------------------------------------------------------------------- |
-| `color`             | `Color`                                   | none                                              | yes      | no       | Surface color; sets `data-color` on the content and arrow. See `_shared.md`.             |
-| `noShadow`          | `boolean`                                 | `false`                                           | no       | no       | Removes `neoretro-shadow`.                                                               |
-| `side`              | `'top' \| 'bottom' \| 'left' \| 'right'`  | `'top'`                                           | no       | no       | Side of the trigger.                                                                     |
-| `sideOffset`        | `number`                                  | `0`                                               | no       | no       | Gap, px. The class `m-1` adds a margin on top of it.                                     |
-| `align`             | `'start' \| 'center' \| 'end'`            | `'center'`                                        | no       | no       | Alignment on the trigger edge.                                                           |
-| `alignOffset`       | `number`                                  | `0` (Bits)                                        | no       | no       | Passed through.                                                                          |
-| `arrowPadding`      | `number`                                  | `0`                                               | no       | no       | Padding for the arrow from the content corners.                                          |
-| `avoidCollisions`   | `boolean`                                 | `true`                                            | no       | no       | Flip and shift to stay in the viewport.                                                  |
-| `collisionPadding`  | `number \| Partial<Record<Side, number>>` | `0`                                               | no       | no       | Viewport edge padding.                                                                   |
-| `sticky`            | `'partial' \| 'always'`                   | `'partial'`                                       | no       | no       | Anchor stickiness.                                                                       |
-| `hideWhenDetached`  | `boolean`                                 | `false`                                           | no       | no       | Hide when the trigger is clipped.                                                        |
-| `strategy`          | `'fixed' \| 'absolute'`                   | Bits default                                      | no       | no       | Positioning strategy.                                                                    |
-| `customAnchor`      | `string \| HTMLElement \| null`           | the trigger (Bits: `customAnchor ?? triggerNode`) | no       | no       | Anchor other than the trigger.                                                           |
-| `arrowClasses`      | `string`                                  | none                                              | no       | no       | Extra classes on the arrow's inner square (for example `bg-*`).                          |
-| `portalProps`       | `PortalProps`                             | none                                              | no       | no       | Forwarded to `Tooltip.Portal` (`to`, `disabled`).                                        |
-| `forceMount`        | `boolean`                                 | `false`                                           | no       | no       | Keeps mounted; control visibility with `data-state`.                                     |
-| `onInteractOutside` | `(e: PointerEvent) => void`               | `noop`                                            | no       | no       | Called before close; `preventDefault` keeps it open.                                     |
-| `onEscapeKeydown`   | `(e: KeyboardEvent) => void`              | `noop`                                            | no       | no       | Escape handler.                                                                          |
-| `ref`               | `HTMLDivElement \| null`                  | `null`                                            | no       | yes      | The content element.                                                                     |
-| `id`                | `string`                                  | generated                                         | no       | no       | Content id (referenced by trigger `aria-describedby`).                                   |
-| `child`             | snippet `({ props, wrapperProps, open })` | none                                              | no       | no       | Replaces the content element. Pitfall: drops the text children and arrow (see Pitfalls). |
-| `children`          | snippet                                   | none                                              | no       | no       | Tooltip text.                                                                            |
+| prop                | type                                      | default                                           | required | bindable | what it does                                                                   |
+| ------------------- | ----------------------------------------- | ------------------------------------------------- | -------- | -------- | ------------------------------------------------------------------------------ |
+| `color`             | `Color`                                   | none                                              | yes      | no       | Surface color; sets `data-color` on the content. See `_shared.md`.             |
+| `noShadow`          | `boolean`                                 | `false`                                           | no       | no       | Removes `neoretro-shadow`.                                                     |
+| `side`              | `'top' \| 'bottom' \| 'left' \| 'right'`  | `'top'`                                           | no       | no       | Side of the trigger.                                                           |
+| `sideOffset`        | `number`                                  | `0`                                               | no       | no       | Gap, px. The class `m-1` adds a margin on top of it.                           |
+| `align`             | `'start' \| 'center' \| 'end'`            | `'center'`                                        | no       | no       | Alignment on the trigger edge.                                                 |
+| `alignOffset`       | `number`                                  | `0` (Bits)                                        | no       | no       | Passed through.                                                                |
+| `avoidCollisions`   | `boolean`                                 | `true`                                            | no       | no       | Flip and shift to stay in the viewport.                                        |
+| `collisionPadding`  | `number \| Partial<Record<Side, number>>` | `0`                                               | no       | no       | Viewport edge padding.                                                         |
+| `sticky`            | `'partial' \| 'always'`                   | `'partial'`                                       | no       | no       | Anchor stickiness.                                                             |
+| `hideWhenDetached`  | `boolean`                                 | `false`                                           | no       | no       | Hide when the trigger is clipped.                                              |
+| `strategy`          | `'fixed' \| 'absolute'`                   | Bits default                                      | no       | no       | Positioning strategy.                                                          |
+| `customAnchor`      | `string \| HTMLElement \| null`           | the trigger (Bits: `customAnchor ?? triggerNode`) | no       | no       | Anchor other than the trigger.                                                 |
+| `portalProps`       | `PortalProps`                             | none                                              | no       | no       | Forwarded to `Tooltip.Portal` (`to`, `disabled`).                              |
+| `forceMount`        | `boolean`                                 | `false`                                           | no       | no       | Keeps mounted; control visibility with `data-state`.                           |
+| `onInteractOutside` | `(e: PointerEvent) => void`               | `noop`                                            | no       | no       | Called before close; `preventDefault` keeps it open.                           |
+| `onEscapeKeydown`   | `(e: KeyboardEvent) => void`              | `noop`                                            | no       | no       | Escape handler.                                                                |
+| `ref`               | `HTMLDivElement \| null`                  | `null`                                            | no       | yes      | The content element.                                                           |
+| `id`                | `string`                                  | generated                                         | no       | no       | Content id (referenced by trigger `aria-describedby`).                         |
+| `child`             | snippet `({ props, wrapperProps, open })` | none                                              | no       | no       | Replaces the content element. Pitfall: drops the text children (see Pitfalls). |
+| `children`          | snippet                                   | none                                              | no       | no       | Tooltip text.                                                                  |
 
 Class merged on the content: `m-1 rounded neoretro-border neoretro-clr px-3 py-1.5 text-sm`, slide-in per `data-[side]`, `neoretro-animate`, `z-50 origin-(--bits-tooltip-content-transform-origin)`, plus `neoretro-shadow` unless `noShadow`. Attributes: `data-slot="tooltip-content"`, `data-color`, Bits `data-state`, `data-tooltip-content`, `style="outline: none"`.
-
-Arrow (rendered by the wrapper inside Content, not configurable except `arrowClasses`): outer `<div>` takes the popper transforms and `data-side`; inner square `size-2.5 rounded border-border neoretro-clr z-50 translate-y-[calc(-50%+1px)] rotate-45 border-r-2 border-b-2` with `data-color` and `data-side`.
 
 ### Portal
 
@@ -248,12 +243,6 @@ Methods: none exposed. `createTether` (Bits) connects detached triggers via `tet
 <Tooltip.Trigger disabled>Locked</Tooltip.Trigger>
 ```
 
-**Extra arrow classes** — `arrowClasses` adds classes to the arrow's inner square; use a utility your theme defines (the arrow already takes `data-color`, so the surface color applies by default).
-
-```svelte
-<Tooltip.Content color="blue" arrowClasses="shadow-none">Blue hint</Tooltip.Content>
-```
-
 **Controlled active trigger** — bind `open` and `triggerId` on the Root together with a `tether` (the wrapper forwards both through `restProps`).
 
 ```svelte
@@ -282,10 +271,9 @@ Triggers join the tether with `<Tooltip.Trigger tether={setupTether} payload={{ 
 
 ## Styling and theming
 
-- `color` (Content) sets `data-color` on the content and arrow. `neoretro-clr` and `neoretro-border` read theme variables. Do not override with `class`.
+- `color` (Content) sets `data-color` on the content. `neoretro-clr` and `neoretro-border` read theme variables. Do not override with `class`.
 - `noShadow` removes the shadow.
 - Corners: `rounded`. Padding: `px-3 py-1.5`. Text: `text-sm`.
-- The arrow inner square uses `border-border` (border color) and `border-r-2 border-b-2`; use `arrowClasses` for extras only.
 - Trigger: `neoretro-focus` for focus-visible.
 - Animation: `neoretro-animate` (zoom-in-95 / zoom-out-95, duration 200) plus `data-[side]` slide classes.
 - CSS variables: `--bits-tooltip-content-transform-origin`, `--bits-tooltip-content-available-height`, `--bits-tooltip-anchor-width`, `--bits-tooltip-anchor-height`.
@@ -302,17 +290,17 @@ Triggers join the tether with `<Tooltip.Trigger tether={setupTether} payload={{ 
 ## Pitfalls
 
 - `Tooltip.Provider` is required. `Tooltip.Root` reads the provider context on creation; without an ancestor provider it fails.
-- `Content` `child` (wrapper): the wrapper does not destructure `child`, so `child` goes into `restProps` and Bits renders your `child` instead of its default content. That drops the text `children` and the wrapper's arrow. Use the default markup, or include your own arrow and children in the snippet.
+- `Content` `child` (wrapper): the wrapper does not destructure `child`, so `child` goes into `restProps` and Bits renders your `child` instead of its default content. That drops the text `children`. Use the default markup, or include your own children in the snippet.
 - `skipDelayDuration` belongs on the Provider, not on Root (Root does not accept it).
 - `Content.preventScroll` is not settable: it is omitted from the Content type and forced to `false`.
 - Tooltips are for hover and focus only. Touch does not open them, so do not put required information only in a tooltip.
 - `Tooltip.createTether` is a Bits export (`bits-ui`), not re-exported by this wrapper's `index.ts`. Import it from `bits-ui` when using tethers.
-- `child` on `Tooltip.Content` is a floating-content child: use the two-level `wrapperProps` / `props` structure and keep the arrow in your markup if you still want it.
+- `child` on `Tooltip.Content` is a floating-content child: use the two-level `wrapperProps` / `props` structure.
 - `Tooltip.Trigger` `class` is merged with `neoretro-focus`; passing `neoretro-focus` again is harmless.
 - `disableCloseOnTriggerClick` on Root overrides the Provider only when set (undefined falls back to provider).
 - A disabled trigger ignores hover and focus and closes an open tooltip.
 - Tooltips should not contain links or buttons; users cannot reach content that closes on pointer leave (`disableHoverableContent` default `false` keeps it open while moving into it, but this is a hover-only path).
-- Differences from shadcn-svelte: the Provider is required in this wrapper (shadcn's is too); `color` is required on Content; the arrow is built in and styled with `arrowClasses`; `Arrow` is not exported.
+- Differences from shadcn-svelte: the Provider is required in this wrapper (shadcn's is too); `color` is required on Content; there is no arrow; `Arrow` is not exported.
 
 ## Playground spec
 
@@ -511,15 +499,6 @@ Triggers join the tether with `<Tooltip.Trigger tether={setupTether} payload={{ 
           "required": false,
           "bindable": false,
           "description": "Remove the shadow."
-        },
-        {
-          "name": "arrowClasses",
-          "type": "string",
-          "control": "text",
-          "default": null,
-          "required": false,
-          "bindable": false,
-          "description": "Extra classes on the arrow square."
         },
         {
           "name": "forceMount",

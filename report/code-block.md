@@ -317,7 +317,7 @@ Shiki supports grammar objects in `langs` and `langAlias` (see Shiki's load-lang
 - Header buttons have aria-labels: "Expand code"/"Collapse code" (with `aria-expanded` on the root when there is content), "Download code", "Copy code"/"Copied".
 - Variant picker is a `DropdownMenu` with a radio group. Keyboard behavior comes from the dropdown component.
 - The collapsed body is `inert` and `aria-hidden` when hidden.
-- Clicking the block expands it. Keyboard users must use the chevron button. The root has no tabindex and no key handler.
+- Clicking the block expands it when it is truncated or hidden. Keyboard users use the chevron button. With `showHeader={false}` there is no button, so the block itself is focusable (`role="button"`, `tabindex="0"`) and Enter or Space expands it. Otherwise the root has no tabindex and no key handler.
 - The token region has `role="region"` and `aria-label` "<title> code" or "Code". Plain `<pre>` and `html` output have no region role.
 - The consumer must supply `title` or `aria-label` if the block needs a name, and a meaningful `copy` label when customised.
 

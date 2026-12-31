@@ -31,10 +31,10 @@
 
   const buttonProps = $derived({
     class: cn(
-      'peer/menu-button group-has-data-[sidebar=menu-action]/menu-item:pr-8 flex w-full items-center gap-2 overflow-hidden rounded p-2 text-left text-sm transition-[width,height,padding,color,background-color] focus-visible:neoretro-focus disabled:neoretro-disable aria-disabled:neoretro-disable data-[active=true]:font-medium [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! hover:bg-on-clr hover:text-clr',
-      size === 'default' && 'h-8 text-sm',
+      'peer/menu-button group-has-data-[sidebar=menu-action]/menu-item:pr-8 flex w-full items-center gap-2 overflow-hidden rounded p-2 text-left text-sm transition-[width,height,padding,color,background-color] focus-visible:neoretro-focus disabled:neoretro-disable aria-disabled:neoretro-disable data-[active=true]:font-medium [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 group-data-[collapsible=icon]:size-10! group-data-[collapsible=icon]:p-3! group-data-[collapsible=icon]:gap-3! hover:bg-on-clr hover:text-clr',
+      size === 'default' && 'h-10 text-sm',
       size === 'sm' && 'h-7 text-xs',
-      size === 'lg' && 'group-data-[collapsible=icon]:p-0! h-12 text-sm',
+      size === 'lg' && 'group-data-[collapsible=icon]:p-1! h-12 text-sm',
       isActive && 'bg-clr text-on-clr',
       className,
     ),

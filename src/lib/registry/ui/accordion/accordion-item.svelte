@@ -1,4 +1,5 @@
 <script lang="ts">
+  // Trigger and content use calc(var(--radius)-2px): the inner corner of the 2px border. Intentional.
   import { cn } from '#lib/utils.ts';
   import { Accordion as AccordionPrimitive } from 'bits-ui';
 

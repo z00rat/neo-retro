@@ -76,7 +76,7 @@ There is no `size` prop, and no `sm` size variant.
 
 Attributes: `data-slot="switch"`, `data-pressable`, `data-color`. Bits adds `role="switch"`, `aria-checked` (`true`/`false`/`mixed`), `aria-required`, `data-state` (`checked`/`unchecked`), `data-disabled`, `data-required`, `data-switch-root`.
 
-Classes: `peer h-6 w-12 neoretro-shadow rounded neoretro-border bg-background text-foreground focus-visible:neoretro-focus data-[state=checked]:bg-clr data-[state=checked]:text-on-clr data-[state=checked]:selection:bg-on-clr data-[state=checked]:selection:text-clr disabled:neoretro-disable aria-invalid:border-red inline-flex shrink-0 cursor-pointer items-center transition-colors`, plus caller `class`.
+Classes: `peer relative after:absolute after:-inset-x-3 after:-inset-y-1 h-6 w-12 neoretro-shadow rounded neoretro-border bg-background text-foreground focus-visible:neoretro-focus data-[state=checked]:bg-clr data-[state=checked]:text-on-clr data-[state=checked]:selection:bg-on-clr data-[state=checked]:selection:text-clr disabled:neoretro-disable aria-invalid:border-red inline-flex shrink-0 cursor-pointer items-center transition-colors`, plus caller `class`.
 
 ### Thumb (fixed inside Root, not exported)
 

@@ -101,8 +101,8 @@ ThemePicker (component)
 Behavior:
 
 - Passes `defaultMode="system"` (`defaultMode` from `themes.ts`) and `defaultTheme={initialTheme()}` to `ModeWatcher`.
-- `initialTheme()` (runs once at init): on the server returns the dark default. In the browser it reads `localStorage['mode-watcher-mode']` (fallback `system`). If the result is light, or it is `system` and `matchMedia('(prefers-color-scheme: light)')` matches, it uses the default light theme, otherwise the default dark theme. Used only when no theme is saved yet.
-- `$effect`: if `theme.current` is set and is not in `themeMap`, calls `setTheme(getDefaultThemeForMode(mode.current))`. This repairs a saved theme id that does not exist in the palettes.
+- `initialTheme()` (runs once at init): on the server returns `undefined`, because the server cannot know the visitor's mode; the client effect then picks the theme. In the browser it reads `localStorage['mode-watcher-mode']` (fallback `system`). If the result is light, or it is `system` and `matchMedia('(prefers-color-scheme: light)')` matches, it uses the default light theme, otherwise the default dark theme. Used only when no theme is saved yet.
+- `$effect`: once `mode.current` is known, if `theme.current` is empty or is not in `themeMap`, calls `setTheme(getDefaultThemeForMode(mode.current))`. This picks the first-visit theme when nothing is saved, and repairs a saved theme id that does not exist in the palettes.
 - Imports `./tailwind.css` (the Neo-Retro utilities and all palettes through `colors.css`).
 
 Data attributes set: none by this component. `ModeWatcher` sets `data-theme` on `<html>` and toggles the `dark` class.
@@ -371,7 +371,7 @@ Base layer: `*` antialiased; `html` smooth scroll; `body` background and foregro
 - **`Themes` contains `label` and `id` only.** There is no description or preview image.
 - **`defaultDarkTheme` and `defaultLightTheme` use `!`.** If `themes.json` has no dark or no light theme, the module throws at load. The current data has both.
 - **Labels are British spelling.** "Favourites", "Favourite <label>". Change in source if your UI is US English.
-- **Performance.** All 1262 rows can render in the list. Rows use `content-visibility: auto` to limit cost.
+- **Performance.** The list is virtualized: only the rows in view, plus a few on each side, are rendered. Row heights are fixed for this (heading 24px, theme 48px plus an 8px gap).
 - Differences from shadcn-svelte: shadcn-svelte does not ship palettes or a theme picker. Mode handling is provided by mode-watcher.
 
 ## Playground spec

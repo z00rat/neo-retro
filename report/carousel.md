@@ -85,7 +85,7 @@ Types (`CarouselAPI`, `CarouselOptions`, `CarouselPlugins`, `CarouselProps`) and
 | `children`    | `Snippet`                                       | none           | no       | no       | Previous, Content, Next.                                                              |
 | rest          | `HTMLAttributes<HTMLDivElement>`                | none           | no       | no       | Spread on the region div.                                                             |
 
-Set attributes: `data-slot="carousel"`, `role="region"`, `aria-roledescription="carousel"`. Classes:
+Set attributes: `data-slot="carousel"`, `role="region"`, `aria-roledescription="carousel"`, `tabindex="-1"`. The region's `onkeydown` runs the rest-prop handler first, then the Arrow-key handler. Classes:
 `relative w-full`, plus `gap-2 flex items-center` (horizontal) or `gap-2 flex flex-col items-center` (vertical).
 
 Context published to descendants: `EMBLA_CAROUSEL_CONTEXT` with `api`, `orientation`,
@@ -120,14 +120,14 @@ Set attributes: `data-slot="carousel-item"`, `role="group"`, `aria-roledescripti
 
 ### Previous and Next
 
-| Prop   | Type                                        | Default  | Required | Bindable | Notes                                                                     |
-| ------ | ------------------------------------------- | -------- | -------- | -------- | ------------------------------------------------------------------------- |
-| `size` | `ButtonSize`                                | `'icon'` | no       | no       | Forwarded to `Button`.                                                    |
-| `ref`  | `HTMLButtonElement \| null`                 | `null`   | no       | yes      |                                                                           |
-| rest   | button props without `children` and `color` | none     | no       | no       | Spread last on `Button`; can override `onclick`, `disabled`, `onkeydown`. |
+| Prop   | Type                                        | Default  | Required | Bindable | Notes                                                           |
+| ------ | ------------------------------------------- | -------- | -------- | -------- | --------------------------------------------------------------- |
+| `size` | `ButtonSize`                                | `'icon'` | no       | no       | Forwarded to `Button`.                                          |
+| `ref`  | `HTMLButtonElement \| null`                 | `null`   | no       | yes      |                                                                 |
+| rest   | button props without `children` and `color` | none     | no       | no       | Spread last on `Button`; can override `onclick` and `disabled`. |
 
 Behavior: `color` comes from Root; `disabled={!canScrollPrev}` (or `canScrollNext`); `onclick` calls
-`scrollPrev` / `scrollNext`; `onkeydown` calls `handleKeyDown`. Icon: arrow-left/arrow-right (horizontal) or
+`scrollPrev` / `scrollNext`. Arrow keys are handled by the region, not the buttons. Icon: arrow-left/arrow-right (horizontal) or
 arrow-up/arrow-down (vertical). Accessible text: sr-only "Previous slide" / "Next slide". Set attributes:
 `data-slot="carousel-previous" | "carousel-next"`, plus `Button`'s `data-slot="button"` overridden by the
 explicit `data-slot` (Button sets its own `data-slot`; the explicit value is passed in rest props).
@@ -256,7 +256,7 @@ No plugin ships with the component. Plugin packages are separate installs; their
 - **Responsive options.** `opts={{ breakpoints: { '(min-width: 768px)': { loop: false } } }}`.
 - **Align slides.** `opts={{ align: 'start' }}` for left-aligned cards.
 - **Drag free.** `opts={{ dragFree: true, containScroll: 'trimSnaps' }}`.
-- **Keyboard.** The buttons respond to Arrow keys (see Accessibility); add your own key handler on the region if you need more.
+- **Keyboard.** The region responds to Arrow keys (see Accessibility); pass `onkeydown` on Root to add your own handler, which runs first.
 - **Autoplay.** `bun x shadcn-svelte@latest add carousel`, then `bun add embla-carousel-autoplay`. Pass `plugins={[Autoplay({ delay: 4000 })]}` to Root and call `api.plugins().autoplay?.play()` in `setApi`. Use `stopOnLastSnap: true` to stop at the end. Check that the plugin version matches embla-carousel 8.6.
 - **Progress bar.** `setApi={(api) => { const update = () => (progress = api.scrollProgress()); api.on('scroll', update); update(); }}` with `progress` in `$state`.
 - **Desktop only.** `opts={{ breakpoints: { '(min-width: 768px)': { active: false } } }}` turns Embla off above 768px.
@@ -279,16 +279,15 @@ No plugin ships with the component. Plugin packages are separate installs; their
   helpful.
 - Previous and Next are buttons with sr-only labels ("Previous slide", "Next slide"); they are disabled at
   the ends unless `loop` is on.
-- Arrow keys work only when focus is on Previous or Next (`handleKeyDown` is attached to the buttons only). Arrow keys on the region or the slides do nothing.
+- Arrow keys work when focus is anywhere inside the region (buttons, slides or the region itself), except in text fields or when the event is already `preventDefault`ed. Left and Right scroll (Up and Down when vertical).
 - There is no autoplay pause control in this item.
 - Dragging with the pointer and touch is provided by Embla (`watchDrag`).
 
 ## Pitfalls
 
-- **Keyboard only on buttons.** `handleKeyDown` is attached to Previous and Next, not the region, so
-  arrow keys work only after focusing a button.
+- **Keyboard on the region.** `handleKeyDown` is attached to the region, so Arrow keys work from any focused element inside it except text fields. When a focused arrow becomes disabled, focus moves to the other arrow, or to the region if both are disabled.
 - **Required `color`.** `Carousel.Root` requires `color`.
-- **Rest props override behavior.** Previous and Next spread rest props after their own `onclick`, `onkeydown` and `disabled`; a passed `onclick` replaces the scroll call, and a passed `disabled` replaces the end-of-carousel state.
+- **Rest props override behavior.** Previous and Next spread rest props after their own `onclick` and `disabled`; a passed `onclick` replaces the scroll call, and a passed `disabled` replaces the end-of-carousel state.
 - **Content rest props land on the inner track.** `class` and rest props go inside the Embla container, not the outer wrapper.
 - **User `container`/`slides` override the wrapper.** The wrapper sets the selectors, then spreads your `opts`, so a user `opts.container` or `opts.slides` replaces them and Embla
   will not find the track. `axis` is always forced.

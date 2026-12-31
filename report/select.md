@@ -173,7 +173,7 @@ Passes all props to Bits `Select.Portal`: `to` (`Element | string`, default `doc
 | `children`          | snippet                                   | none              | no       | no       | Items, groups, separators, labels.                                                      |
 | `id`                | `string`                                  | generated         | no       | no       | Content id.                                                                             |
 
-Wrapper-only: `side` (Bits), `forceMount`. The internal viewport (`scroll-my-1 p-1`) and the scroll buttons are always rendered by the wrapper. Class: `neoretro-border neoretro-clr neoretro-animate`, `max-h-[min(24rem,var(--bits-select-content-available-height))]`, `w-(--bits-select-anchor-width)`, `overflow-hidden`, and `neoretro-shadow` unless `noShadow`.
+Wrapper-only: `side` (Bits), `forceMount`. The internal viewport (`scroll-my-1 p-1`) and the scroll buttons are always rendered by the wrapper. Class: `neoretro-border neoretro-clr neoretro-animate`, `max-h-[min(24rem,var(--bits-select-content-available-height))]`, `min-w-(--bits-select-anchor-width)`, `max-w-(--bits-select-content-available-width)`, `overflow-hidden`, and `neoretro-shadow` unless `noShadow`.
 
 ### Item
 
@@ -188,14 +188,14 @@ Wrapper-only: `side` (Bits), `forceMount`. The internal viewport (`scroll-my-1 p
 | `children`      | snippet `({ selected, highlighted })` | none    | no       | no       | Custom item content. Falls back to `label                                                 |     | value`. |
 | `child`         | `WithoutChild` (removed by wrapper)   | n/a     | no       | no       | Not supported by the wrapper.                                                             |
 
-Class: `neoretro-focus neoretro-hover`, `data-disabled:neoretro-disable`, `relative flex w-full cursor-pointer`, `select-none`, `px-2 py-1.5 text-sm`. Attributes Bits sets: `role="option"`, `aria-selected`, `aria-disabled`, `data-value`, `data-label`, `data-selected`, `data-highlighted`, `data-disabled`, `data-select-item`.
+Class: `neoretro-focus rounded`, hover and highlight colors (`bg-on-clr-hover` / `text-clr-hover`, also under `data-highlighted:`), `data-disabled:neoretro-disable`, `relative flex w-full cursor-pointer`, `select-none`, `px-2 py-1.5 text-sm`. The selected item is shown by color alone (`data-selected:bg-bright-black`, `data-selected:text-on-bright-black`); the highlight colors win while it is highlighted. There is no indicator. Attributes Bits sets: `role="option"`, `aria-selected`, `aria-disabled`, `data-value`, `data-label`, `data-selected`, `data-highlighted`, `data-disabled`, `data-select-item`.
 
 ### Group, GroupHeading, Label, Separator
 
 - `Group`: `ref`, `children`, `child`; `data-select-group`. No color.
 - `GroupHeading`: `ref`, `children`, `child`; class `px-2 py-1.5 text-sm font-bold data-inset:ps-8`. Attribute `data-select-group-heading` (Bits).
 - `Label`: NOT a Bits part. Plain `<div>` with `WithElementRef<HTMLAttributes<HTMLDivElement>>`. Class `px-2 py-1.5 pr-8 pl-2 text-sm font-bold data-inset:ps-8`.
-- `Separator`: Neo-Retro `Separator` with `color` (`Color`, default `'black'`), `class` merges `-mx-1 my-1 neoretro-border h-px`. Accepts Bits `Separator` root props: `orientation` (`'horizontal'`, Bits default) and `decorative` (`false`, Bits default, so it is exposed as a separator to assistive tech unless you set `decorative={true}`).
+- `Separator`: Neo-Retro `Separator` with `color` (`Color`, default `'black'`), `class` merges `-mx-1 my-1` into the Neo-Retro `Separator`, so the line is 2 px by default (`thickness` `sm`). Accepts Bits `Separator` root props: `orientation` (`'horizontal'`, Bits default) and `decorative` (`false`, Bits default, so it is exposed as a separator to assistive tech unless you set `decorative={true}`).
 
 ### ScrollUpButton, ScrollDownButton
 
@@ -383,7 +383,7 @@ Without `Select.Value`, the trigger is empty. Add `<Select.Value placeholder="Pi
 
 - `color` (Root) is the only color prop. It sets `data-color` on the trigger and content, `data-hover-color` on items, and the separator's own `color` (default `black`, separate from Root).
 - `noShadow` on Trigger and on Content removes `neoretro-shadow`. Items have no shadow.
-- Borders: `neoretro-border` on trigger, content and separator.
+- Borders: `neoretro-border` on trigger and content. The separator is a thickness-based line (`border-clr`), not a boxed border.
 - Radii: `rounded` on trigger, content and items.
 - `class` on parts: layout only (`w-48`, `gap-*`, `px-*`, `py-*`). The trigger already sets `w-full`; use `class="w-48"` to size it.
 - Focus: `neoretro-focus` on trigger (`focus-visible`), item (`focus-visible`). Disabled items use `neoretro-disable`.

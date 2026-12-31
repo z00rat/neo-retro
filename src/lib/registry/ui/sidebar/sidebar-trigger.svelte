@@ -1,7 +1,7 @@
 <script lang="ts">
   import PanelLeftIcon from '@lucide/svelte/icons/panel-left';
   import { Button } from '#lib/registry/ui/button/index.ts';
-  import { cn, type Color } from '#lib/utils.ts';
+  import { type Color } from '#lib/utils.ts';
   import { getContext } from 'svelte';
   import type { ComponentProps } from 'svelte';
 
@@ -28,7 +28,7 @@
   color={sidebarColor().color as Color}
   noShadow
   size="icon"
-  class={cn('hover:bg-transparent', className)}
+  class={className}
   type="button"
   onclick={(e) => {
     onclick?.(e);

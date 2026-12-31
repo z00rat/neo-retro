@@ -11,6 +11,7 @@
     noShadow = false,
     color,
     buffered = undefined,
+    bufferColor = 'bright-black',
     max = 100,
     min = 0,
     step = 1,
@@ -30,6 +31,7 @@
     noShadow?: boolean;
     color: Color;
     buffered?: number;
+    bufferColor?: Color;
     max?: number;
     min?: number;
     step?: number;
@@ -101,9 +103,9 @@
     {#if buffered !== undefined}
       <div
         data-slot="slider-buffered"
-        data-color={color}
+        data-color={bufferColor}
         data-orientation={orientation}
-        class="bg-bright-black left-0 bottom-0 data-[orientation=horizontal]:top-0 absolute data-[orientation=horizontal]:h-full data-[orientation=vertical]:w-full"
+        class="bg-clr left-0 bottom-0 data-[orientation=horizontal]:top-0 absolute data-[orientation=horizontal]:h-full data-[orientation=vertical]:w-full"
         style={orientation === 'horizontal'
           ? `width: ${Math.max(0, Math.min(100, buffered))}%`
           : `height: ${Math.max(0, Math.min(100, buffered))}%`}

@@ -54,7 +54,7 @@ Errors (div, bg-black, min-h-screen, full width, centered column)
 │   └── row 3 (8% height): bright-black, black, white, bright-black, bright-white, black
 └── content (relative z-20, centered)
     └── button (onclick history.back, neoretro-focus, bg-black, neoretro-border)
-        ├── span (message text, truncate, uppercase, font-mono, bold)
+        ├── span (message text, wrap-break-word, uppercase, font-mono, bold)
         │   ├── span (message; hidden on hover and focus-visible)
         │   └── ArrowLeft icon (size 16; shown on hover and focus-visible)
         └── span.sr-only "Go back"
@@ -70,9 +70,9 @@ Errors (div, bg-black, min-h-screen, full width, centered column)
 
 ### Errors
 
-| prop      | type     | default            | required | bindable | what it does                                                                          |
-| --------- | -------- | ------------------ | -------- | -------- | ------------------------------------------------------------------------------------- |
-| `message` | `string` | `'System Failure'` | no       | no       | Text shown in the button. Long text is truncated with an ellipsis (`truncate` class). |
+| prop      | type     | default            | required | bindable | what it does                                                                      |
+| --------- | -------- | ------------------ | -------- | -------- | --------------------------------------------------------------------------------- |
+| `message` | `string` | `'System Failure'` | no       | no       | Text shown in the button. Long text wraps onto several lines (`wrap-break-word`). |
 
 No other props are accepted. The type is `{ message?: string }`; extra attributes are not forwarded (there is no `...restProps` spread).
 
@@ -124,7 +124,7 @@ None. The component is plain HTML (`div`, `button`, `span`) with Tailwind utilit
 <Errors message="Offline" />
 ```
 
-The title is `text-3xl` to `text-6xl` and truncates at the button width (`max-w-[95vw]`). Keep messages short.
+The title is `text-3xl` to `text-6xl` and wraps at the button width (`max-w-[95vw]`). Keep messages short.
 
 ## Styling and theming
 
@@ -147,7 +147,7 @@ The title is `text-3xl` to `text-6xl` and truncates at the button width (`max-w-
 ## Pitfalls
 
 - **`history.back()` does nothing when there is no history.** Direct page loads or the first page of a tab have no back entry, so the click appears to do nothing. The component offers no fallback link.
-- **Long messages are cut off.** `truncate` (overflow hidden, ellipsis) on the message `span` hides everything past the button width. Full text is not reachable on screen. The `message` is not repeated anywhere else.
+- **Long messages make the button tall.** The message `span` wraps (`wrap-break-word`) instead of truncating, so all of the text stays visible. The `message` is not repeated anywhere else.
 - **The message is shown only as large text.** Stack traces and long server messages are unsuitable.
 - **No `class`, no `...restProps`.** Extra attributes (for example `id`, `data-testid`) are silently dropped because the component does not spread them.
 - **Only one action.** The page always offers back navigation. Retry or home links must be added by a wrapper.
@@ -171,7 +171,7 @@ The title is `text-3xl` to `text-6xl` and truncates at the button width (`max-w-
           "default": "System Failure",
           "required": false,
           "bindable": false,
-          "description": "Text shown in the button. Truncated when too long."
+          "description": "Text shown in the button. Wraps when too long."
         }
       ]
     }

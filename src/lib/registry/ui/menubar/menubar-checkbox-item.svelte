@@ -34,12 +34,12 @@
       data-slot="menubar-checkbox-item-indicator"
       class={cn(
         'inset-s-2 size-4 rounded neoretro-border group-data-highlighted:border-clr-highlighted group-data-[state=open]:border-clr-highlighted pointer-events-none absolute flex shrink-0 items-center justify-center transition-none',
-        checked && !indeterminate ? 'neoretro-clr' : 'bg-transparent',
+        checked || indeterminate ? 'neoretro-clr group-data-highlighted:bg-current' : 'bg-transparent',
       )}
-      data-color={checked && !indeterminate ? 'black' : getColor()}
+      data-color={checked || indeterminate ? 'black' : getColor()}
     >
       {#if indeterminate}
-        <div class="h-1 w-2 rounded bg-border group-data-highlighted:bg-current"></div>
+        <div class="h-1 w-2 rounded bg-on-clr group-data-highlighted:bg-clr"></div>
       {/if}
     </span>
     {@render childrenProp?.()}

@@ -13,7 +13,7 @@
 <div
   bind:this={ref}
   data-slot="alert-title"
-  class={cn('min-h-4 text-lg font-bold tracking-tight col-start-2 line-clamp-1', className)}
+  class={cn('min-h-4 text-lg font-bold tracking-tight min-w-0 col-start-2', className)}
   {...restProps}
 >
   {@render children?.()}

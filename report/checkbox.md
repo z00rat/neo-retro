@@ -61,7 +61,7 @@ The index exports `Root` and `Checkbox` only. There is no checkbox group compone
 
 | prop                    | type                               | default            | required | bindable | what it does                                                                                                    |
 | ----------------------- | ---------------------------------- | ------------------ | -------- | -------- | --------------------------------------------------------------------------------------------------------------- |
-| `color`                 | `Color`                            | none               | yes      | no       | Checked fill color. Also `data-color`; indeterminate forces `black`.                                            |
+| `color`                 | `Color`                            | none               | yes      | no       | Checked fill color. Also `data-color`, including while indeterminate.                                           |
 | `checked`               | `boolean`                          | `false`            | no       | yes      | Checked state. Bound with `bind:checked`.                                                                       |
 | `indeterminate`         | `boolean`                          | `false`            | no       | yes      | Mixed state. Shows a bar. Clicking an indeterminate checkbox sets `checked = true` and `indeterminate = false`. |
 | `onCheckedChange`       | `(checked: boolean) => void`       | `undefined`        | no       | no       | Fired when `checked` changes.                                                                                   |
@@ -82,9 +82,9 @@ The wrapper type removes `children` and `child` (`WithoutChildrenOrChild`). The 
 - When `indeterminate`, a child `div.h-1.w-2.bg-on-clr` (the dash).
 - No check glyph is rendered when `checked`. The checked state is shown only by the fill.
 
-Attributes: `data-slot="checkbox"`, `data-color` (`black` when indeterminate, else `color`). Bits adds `aria-checked` (`true`/`false`/`mixed`), `data-state` (`checked`/`indeterminate`/`unchecked`), `data-disabled`, `data-readonly`, `data-checkbox-root`.
+Attributes: `data-slot="checkbox"`, `data-color` (always `color`, also when indeterminate). Bits adds `aria-checked` (`true`/`false`/`mixed`), `data-state` (`checked`/`indeterminate`/`unchecked`), `data-disabled`, `data-readonly`, `data-checkbox-root`.
 
-Classes: `peer size-4 rounded neoretro-border focus-visible:neoretro-focus disabled:neoretro-disable aria-invalid:border-red flex shrink-0 cursor-pointer items-center justify-center transition-none`, plus `bg-clr` when checked or indeterminate, otherwise `bg-transparent` for `white`/`black` and `bg-background` for the rest. Caller `class` is merged last.
+Classes: `peer relative after:absolute after:-inset-x-3 after:-inset-y-1 size-4 rounded neoretro-border focus-visible:neoretro-focus disabled:neoretro-disable disabled:border-current aria-invalid:border-red flex shrink-0 cursor-pointer items-center justify-center transition-none`, plus `bg-clr` when checked or indeterminate, otherwise `bg-transparent` for `white`/`black` and `bg-background` for the rest. Caller `class` is merged last.
 
 Non-component exports: none.
 
@@ -166,9 +166,9 @@ Clicking the parent while it is indeterminate sets `checked` to `true`. The `onC
 
 ## Styling and theming
 
-- `color` drives the checked fill via `bg-clr` (from the `[data-color]` rules). Indeterminate uses `black` for `data-color`, so the fill is black, but the bar is `bg-on-clr`.
+- `color` drives the checked fill via `bg-clr` (from the `[data-color]` rules). Indeterminate uses the same `bg-clr` fill as checked, and the bar is `bg-on-clr`.
 - Unchecked fill: `bg-background` (or transparent for `white`/`black`).
-- Border `neoretro-border`, focus `neoretro-focus`, disabled `disabled:neoretro-disable`, invalid `aria-invalid:border-red`.
+- Border `neoretro-border`, focus `neoretro-focus`, disabled `disabled:neoretro-disable disabled:border-current` (the outline takes the surrounding text color), invalid `aria-invalid:border-red`.
 - No shadow. The checkbox is flat (`transition-none`).
 - `class` is for layout only (margin, `size-*` changes size). Do not override fill or border with `class`.
 
@@ -183,7 +183,7 @@ Clicking the parent while it is indeterminate sets `checked` to `true`. The `onC
 
 - No check glyph: a checked box is just a filled square. If your design needs a tick, the wrapper does not provide one, and `children` is not allowed in the public type.
 - `indeterminate` and `checked` together: bits clears `indeterminate` on the next click but the wrapper still shows the dash until then. Set one or the other.
-- `data-color` becomes `black` while indeterminate, regardless of `color`.
+- `data-color` stays equal to `color` while indeterminate.
 - Indeterminate fill vs checked fill: both use `bg-clr` (the `color` value). Only the dash differs.
 - `name` controls the hidden input. No `name` means no form submission.
 - `value` default `"on"` only matters when `name` is set.

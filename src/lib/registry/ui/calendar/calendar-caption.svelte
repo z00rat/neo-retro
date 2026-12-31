@@ -47,7 +47,6 @@
     {monthFormat}
     value={month.month}
     onchange={(e) => {
-      if (!placeholder) return;
       const v = Number.parseInt(e.currentTarget.value);
       // based on the shown month: the placeholder may sit in another month or year
       const newPlaceholder = month.set({ month: v });

@@ -20,7 +20,7 @@
   data-slot="input-group-addon"
   data-align={align}
   class={cn(
-    "*:is(svg):not([class*='size-']):size-4 gap-2 py-1.5 text-sm font-medium group-data-[disabled=true]/input-group:neoretro-disable flex h-auto cursor-text items-center justify-center select-none",
+    "*:is(svg):not([class*='size-']):size-4 gap-2 py-1.5 text-sm font-medium group-data-[disabled=true]/input-group:neoretro-disable group-has-[[data-slot=input-group-control]:disabled]/input-group:neoretro-disable flex h-auto cursor-text items-center justify-center select-none",
     align === 'inline-start' && 'ps-3 order-first has-[>button]:ms-[-0.45rem] has-[>kbd]:ms-[-0.35rem]',
     align === 'inline-end' && 'pe-3 order-last has-[>button]:me-[-0.45rem] has-[>kbd]:me-[-0.35rem]',
     align === 'block-start' &&

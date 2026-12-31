@@ -219,7 +219,7 @@ bits `data-menubar-item`, `data-highlighted`, `data-disabled`, `data-text-value`
 
 ### Menubar.Separator and Shortcut
 
-- `Separator`: `ref`, `class`. `-mx-1 my-1 bg-border h-px`.
+- `Separator`: `ref`, `class`. `-mx-1 my-1 bg-border h-0.5`.
 - `Shortcut`: `<span>`, `text-xs tracking-widest ms-auto`.
 
 ### Menubar.Sub, SubTrigger, SubContent

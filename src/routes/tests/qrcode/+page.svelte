@@ -66,9 +66,9 @@
       </Card.Header>
       <Card.Content class="p-2 min-h-55 flex flex-1 flex-col items-center justify-center">
         <div
-          class="size-64 border-black p-2 rounded bg-white neoretro-shadow flex items-center justify-center border-2"
+          class="size-64 border-black p-2 rounded neoretro-shadow flex items-center justify-center border-2 bg-[#fff]"
         >
-          <QrCode value={text} {level} margin={margin[0]} class="text-black size-full" />
+          <QrCode value={text} {level} margin={margin[0]} class="size-full" />
         </div>
       </Card.Content>
     </Card.Root>

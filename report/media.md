@@ -172,7 +172,7 @@ Exported `mediaSettingsStore`, a Svelte `writable` with four setters. It is shar
 type MediaSettings = {
   volume: number;                 // 0..1, default 0.5
   playbackRate: number;           // default 1
-  textTrackLabel: string | null;  // label of the chosen caption track, null = off
+  textTrackLabel: string | null;  // label of the chosen caption track; '<off>' when captions were turned off; null = no saved choice
   quality: 'auto' | number;       // chosen rendition height, or 'auto'
 };
 
@@ -183,7 +183,7 @@ mediaSettingsStore.setTextTrackLabel(value: string | null): void;
 mediaSettingsStore.setQuality(value: 'auto' | number): void;
 ```
 
-Persistence keys in `localStorage`: `neo-retro-media-volume`, `neo-retro-media-playback-rate`, `neo-retro-media-text-track`, `neo-retro-media-quality`. A setter writes the key, or removes it when `null` (text track). All storage access is wrapped in try/catch, and the store reads nothing when `window`/`localStorage` is missing (SSR safe). On read, a stored playback rate that is not above 0 falls back to 1.
+Persistence keys in `localStorage`: `neo-retro-media-volume`, `neo-retro-media-playback-rate`, `neo-retro-media-text-track`, `neo-retro-media-quality`. A setter writes the key, or removes it when `null` (text track). Captions turned off are stored as the sentinel `'<off>'`, not as `null`. All storage access is wrapped in try/catch, and the store reads nothing when `window`/`localStorage` is missing (SSR safe). On read, a stored playback rate that is not above 0 falls back to 1.
 
 ### generateFallbackWave and createWaveform (not exported by the package index)
 
@@ -482,7 +482,7 @@ const unsubscribe = mediaSettingsStore.subscribe((s) => console.log(s.playbackRa
   - `.media-audio-waveform-progress`: `clip-path: inset(0 calc(100% - var(--media-slider-fill, 0%)) 0 0)` (the played part of the bars).
   - `media-slider-*`, `media-time-slider[data-pointing|data-dragging]`: show/hide preview, thumbnail and fill during pointer or drag.
   - `.media-video-stage { cursor: pointer }`.
-  - `[data-color] media-slider-fill, [data-color] media-slider-buffer { background-color: var(--clr) }`.
+  - `[data-color] media-slider-fill { background-color: var(--clr) }`. The buffer bar is not colored by `data-color`.
   - Fullscreen layout for `neo-retro-video-player:fullscreen`: full-viewport stage, absolutely positioned header and footer that show on hover or focus-within.
   - `media-container:focus-visible { outline: 4px solid var(--color-ring); outline-offset: -4px }`.
 - Shared Neo-Retro classes used: `neoretro-border`, `neoretro-border-b`, `neoretro-border-t`, `neoretro-shadow`, `neoretro-clr`, `neoretro-focus`-style focus ring via `thumbFocus` (`outline-ring`).
@@ -520,7 +520,7 @@ Your responsibility: supply `title`, provide captions (`tracks` with `kind: 'cap
 
 ## Pitfalls
 
-1. Choosing Off turns captions off, but that choice is not remembered after a reload.
+1. Choosing Off turns captions off and is saved as `'<off>'`, so it is restored after a reload once the text tracks exist.
 2. `dash-video` ignores the `type` hint. Give DASH sources a URL that ends in `.mpd`, or use a structured `source` on a custom `@videojs/html` element.
 3. Cross-origin caption and thumbnail files need CORS: set the `crossorigin` prop. A cross-origin `<track>` loads only when the media element is CORS-enabled.
 4. The speed menu uses the wrapper's own fixed list `[0.25 … 2]`, not the player's rate list. Video.js's default list is `[0.5, 0.75, 1, 1.25, 1.5, 1.75, 2]`, set with `default-playback-rates` on `<video-player>`, which `Media` does not expose. A rate outside the media's own range is clamped by the browser, and a rate outside the list shows as a non-matching value.

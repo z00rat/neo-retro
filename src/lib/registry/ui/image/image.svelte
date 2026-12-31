@@ -465,7 +465,7 @@
   <button
     type="button"
     class={cn(
-      'neoretro-clr group min-h-36 p-4 relative flex w-full cursor-pointer break-inside-avoid items-center justify-center overflow-hidden text-center',
+      'neoretro-clr neoretro-focus group min-h-36 p-4 relative flex w-full cursor-pointer break-inside-avoid items-center justify-center overflow-hidden text-center',
       !noBorder && 'neoretro-border',
       !noShadow && 'neoretro-shadow',
       !noRounded && 'rounded',
@@ -542,7 +542,7 @@
       class="gap-0 p-0! md:h-[95dvh] md:w-[95vw] md:max-w-[95vw]! md:rounded flex! h-dvh max-h-dvh w-screen max-w-screen! flex-col! overflow-hidden rounded-none"
     >
       <div class="min-h-0 bg-clr flex flex-1 flex-col" data-color={color}>
-        <section class="min-h-0 bg-black relative flex flex-1 flex-col">
+        <section class="min-h-0 bg-black relative flex flex-1 flex-col [--ring:var(--color-on-black)]">
           <div class="top-3 gap-2 inset-x-3 absolute z-10 flex items-center justify-between">
             {#if allImages.length > 1 || currentScale > 1.01}
               <span
@@ -678,12 +678,12 @@
           </div>
         </section>
 
-        <aside class="min-h-0 border-black md:max-h-[30dvh] flex max-h-[38dvh] flex-col border-t-2">
+        <aside class="min-h-0 border-border md:max-h-[30dvh] flex max-h-[38dvh] flex-col border-t-2">
           <div
             class="min-h-0 gap-4 p-4 md:grid md:grid-cols-[minmax(0,1fr)_minmax(14rem,24rem)] md:items-start flex flex-col"
           >
             <Dialog.Header class="gap-1 p-0 sm:text-center md:text-left text-center">
-              <Dialog.Title class="text-xl font-black tracking-tight md:text-2xl uppercase italic select-none">
+              <Dialog.Title class="text-lg font-bold tracking-tight select-none">
                 {currentImage.name}
               </Dialog.Title>
               {#if descriptionParts.length}

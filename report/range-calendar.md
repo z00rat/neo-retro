@@ -348,7 +348,7 @@ Replacing `Day` also removes the range-shape classes. See Pitfalls.
 
 - `color` and `selectedColor`: same behavior as the calendar. The day range span uses `bg-clr-active` for selected days (range middle, start and end all become `data-selected`).
 - Range shape classes on Day: `data-range-start` gets left rounding (`rounded-l`, `rounded-r-none`), `data-range-end` right rounding, `data-range-middle` square corners, and a single-day range (`[data-range-start][data-range-end]`) is fully rounded.
-- Root: `neoretro-shadow rounded neoretro-border neoretro-clr p-3 [--cell-size:--spacing(8)]`.
+- Root: `neoretro-shadow rounded neoretro-border neoretro-clr p-3 [--cell-size:--spacing(10)]`, or `[--cell-size:--spacing(20)]` when `weekdayFormat="long"`.
 - `class` on the root: layout only. Do not pass `bg-*`, `border-*`, `shadow-*`, `rounded-*`.
 - Animations: none from the wrapper; nav buttons use `buttonVariants` (`transition-all`).
 

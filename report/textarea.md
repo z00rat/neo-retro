@@ -127,7 +127,7 @@ component does not set `resize`).
 
 - `color` switches the surface to the theme color (`data-color` + `neoretro-clr`), as for `Input`.
 - Border: `neoretro-border`. Shadow: `neoretro-shadow` (unless `noShadow`). Corners: `rounded`.
-- Padding `p-2`, text `text-sm`, minimum height `min-h-20`, full width `w-full`.
+- Padding `px-3 py-2`, text `text-sm`, minimum height `min-h-20`, full width `w-full`.
 - Focus: `focus-visible:neoretro-focus`. Disabled: `disabled:neoretro-disable`. Invalid: `neoretro-invalid` on `aria-invalid="true"`.
 - Placeholder: `placeholder:text-current/50`.
 - `class` is for layout and sizing only.

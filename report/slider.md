@@ -60,7 +60,7 @@ Slider.Root                    (span, data-slot="slider", role none)
 
 | prop               | type                         | default               | required | bindable | what it does                                                                                                                                   |
 | ------------------ | ---------------------------- | --------------------- | -------- | -------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
-| `color`            | `Color`                      | none                  | yes      | no       | Range and thumb color. Becomes `data-color` on range, thumb and buffered bar.                                                                  |
+| `color`            | `Color`                      | none                  | yes      | no       | Range and thumb color. Becomes `data-color` on range and thumb.                                                                                |
 | `value`            | `number[]`                   | `[0]`                 | no       | yes      | Thumb values. Bound with `bind:value`.                                                                                                         |
 | `type`             | `'multiple'`                 | `'multiple'`          | no       | no       | Only `'multiple'` is typed. Single-value mode is not exposed by the wrapper.                                                                   |
 | `min`              | `number`                     | `0`                   | no       | no       | Lower bound. Passed to bits.                                                                                                                   |
@@ -68,7 +68,8 @@ Slider.Root                    (span, data-slot="slider", role none)
 | `step`             | `number`                     | `1`                   | no       | no       | Increment. The wrapper types it as `number`; bits also accepts an array, which the wrapper does not allow.                                     |
 | `orientation`      | `'horizontal' \| 'vertical'` | `'horizontal'`        | no       | no       | Layout and arrow-key axis. Sets `data-orientation`.                                                                                            |
 | `noShadow`         | `boolean`                    | `false`               | no       | no       | Removes the track and thumb shadow (`neoretro-shadow`).                                                                                        |
-| `buffered`         | `number`                     | `undefined`           | no       | no       | Percentage (0-100, clamped) of a grey bar shown behind the range, for "loaded" progress.                                                       |
+| `buffered`         | `number`                     | `undefined`           | no       | no       | Percentage (0-100, clamped) of a bar shown behind the range, for "loaded" progress.                                                            |
+| `bufferColor`      | `Color`                      | `'bright-black'`      | no       | no       | Color of the buffered bar (`data-color`). Not tied to `color`.                                                                                 |
 | `onValueChange`    | `(value: number[]) => void`  | `noop`                | no       | no       | Fired during drag and on keyboard change.                                                                                                      |
 | `onValueCommit`    | `(value: number[]) => void`  | `noop`                | no       | no       | Fired when the user finishes dragging or a keyboard change completes.                                                                          |
 | `children`         | `Snippet<[number]>`          | none                  | no       | no       | Tooltip content. Receives the value under the pointer (snapped to `step`), not the thumb value. Shown only while the pointer is over the root. |
@@ -89,7 +90,7 @@ Non-component exports: none.
 ### Internal parts (not exported)
 
 - Track: `span`, `data-slot="slider-track"`, `data-orientation`. Classes include `neoretro-border bg-background relative z-10 grow overflow-hidden` and `neoretro-shadow` unless `noShadow`. Horizontal `h-3`, vertical `w-3`.
-- Buffered: `div`, `data-slot="slider-buffered"`, `data-color`, `bg-bright-black`, inline `width` (horizontal) or `height` (vertical) set to the clamped `buffered` percent.
+- Buffered: `div`, `data-slot="slider-buffered"`, `data-color` from `bufferColor`, `bg-clr`, inline `width` (horizontal) or `height` (vertical) set to the clamped `buffered` percent.
 - Range: bits `Slider.Range`, `data-slot="slider-range"`, `data-color`, classes `neoretro-clr absolute`.
 - Thumb: bits `Slider.Thumb` with `child` snippet; renders `span data-slot="slider-thumb" data-color` with `neoretro-focus rounded neoretro-border neoretro-clr size-5 absolute z-20`. A ghost `div` with `neoretro-shadow` sits behind it at `z-0` unless `noShadow`.
 - Tooltip: `div.absolute.z-30` positioned at `left: hoverPercent%` (horizontal) or `top: (100 - hoverPercent)%` (vertical); content `bg-background text-foreground text-xs font-mono px-2 py-1 rounded neoretro-border neoretro-shadow`.
@@ -233,7 +234,7 @@ Vertical sliders have a `min-h-44` default. Use `class` for height.
 - The track is `bg-background` with `neoretro-border`, and `neoretro-shadow` unless `noShadow`. The thumb has its own border and a ghost shadow.
 - Focus: `neoretro-focus` on the thumb. Invalid: `in-aria-invalid:border-red` on track and thumb.
 - Disabled: `data-disabled:neoretro-disable` on root.
-- Buffered bar: `bg-bright-black` (fixed, not tied to `color`).
+- Buffered bar: colored by `bufferColor` (default `bright-black`), not tied to `color`.
 - Track thickness: `h-3` (horizontal) or `w-3` (vertical). Thumb `size-5`.
 - `class` on Root is for layout (width, height). Do not override colors or borders with `class`.
 

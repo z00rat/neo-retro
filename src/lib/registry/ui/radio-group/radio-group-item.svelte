@@ -17,8 +17,7 @@
   data-slot="radio-group-item"
   data-color={getColor()}
   class={cn(
-    'peer size-4 neoretro-border text-foreground focus-visible:neoretro-focus disabled:neoretro-disable aria-invalid:border-red data-[state=checked]:bg-clr data-[state=checked]:text-on-clr data-[state=checked]:selection:bg-on-clr data-[state=checked]:selection:text-clr aspect-square cursor-pointer rounded-full',
-    getColor() === 'white' || getColor() === 'black' ? 'bg-transparent' : 'bg-background',
+    'peer after:-inset-x-3 after:-inset-y-1 size-4 neoretro-border focus-visible:neoretro-focus disabled:neoretro-disable aria-invalid:border-red data-[state=checked]:bg-clr data-[state=checked]:text-on-clr data-[state=checked]:selection:bg-on-clr data-[state=checked]:selection:text-clr relative aspect-square cursor-pointer rounded-full bg-transparent after:absolute disabled:border-current',
     className,
   )}
   {...restProps}

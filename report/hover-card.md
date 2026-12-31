@@ -102,7 +102,7 @@ Attributes Bits sets: `role="button"`, `aria-haspopup="dialog"`, `aria-expanded`
 | `align`             | `'start' \| 'center' \| 'end'`            | `'center'`             | no       | no       | Alignment on the trigger edge.                                          |
 | `alignOffset`       | `number`                                  | `0` (Bits)             | no       | no       | Passed through.                                                         |
 | `avoidCollisions`   | `boolean`                                 | `true` (Bits)          | no       | no       | Flip and shift to stay in view.                                         |
-| `collisionPadding`  | `number \| Partial<Record<Side, number>>` | `0` (Bits)             | no       | no       | Padding from viewport edges.                                            |
+| `collisionPadding`  | `number \| Partial<Record<Side, number>>` | `8` (wrapper)          | no       | no       | Padding from viewport edges. Bits default `0`.                          |
 | `sticky`            | `'partial' \| 'always'`                   | `'partial'` (Bits)     | no       | no       | Anchor stickiness.                                                      |
 | `hideWhenDetached`  | `boolean`                                 | `false` (Bits)         | no       | no       | Hide when the trigger is clipped.                                       |
 | `arrowPadding`      | `number`                                  | `0` (Bits)             | no       | no       | Padding for an arrow.                                                   |
@@ -245,7 +245,7 @@ Note: with `child`, the wrapper's Neo-Retro classes are not applied by the wrapp
 - Without `href` (and without `tabindex`) the anchor is not keyboard-focusable, so keyboard users cannot open the card. The Neo-Retro trigger does not set `tabindex`. Always pass `href`, or add `tabindex="0"` yourself.
 - Bits forces `trapFocus={false}` and `loop={false}` on Content; the Neo-Retro wrapper cannot override them.
 - The consumer's `onOpenAutoFocus` and `onCloseAutoFocus` are overridden by the content state's `popperProps` (both call `preventDefault`). Passing them has no effect.
-- Defaults differ between Bits and the wrapper: `side` (`'top'` in Bits, `'bottom'` in the wrapper), `sideOffset` (`0` in Bits, `4` in the wrapper). The wrapper values apply.
+- Defaults differ between Bits and the wrapper: `side` (`'top'` in Bits, `'bottom'` in the wrapper), `sideOffset` (`0` in Bits, `4` in the wrapper), `collisionPadding` (`0` in Bits, `8` in the wrapper). The wrapper values apply.
 - `Trigger` has no Neo-Retro focus styling; add `neoretro-focus`.
 - With `child` on Content, the wrapper's classes are not applied to your element; add them yourself.
 - Differences from shadcn-svelte: `color` is required on Content; `noShadow`, `portalProps` and `Portal` are Neo-Retro additions.

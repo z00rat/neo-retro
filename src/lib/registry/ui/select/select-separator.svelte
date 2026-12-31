@@ -13,10 +13,4 @@
   } = $props();
 </script>
 
-<Separator
-  bind:ref
-  data-slot="select-separator"
-  class={cn('-mx-1 my-1 neoretro-border h-px', className)}
-  {color}
-  {...restProps}
-/>
+<Separator bind:ref data-slot="select-separator" class={cn('-mx-1 my-1', className)} {color} {...restProps} />

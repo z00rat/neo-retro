@@ -6,4 +6,4 @@
   let { class: className, children, ...restProps }: SeparatorProps = $props();
 </script>
 
-<Separator data-slot="field-separator" class={cn('-mx-1 my-1', className)} {children} {...restProps} />
+<Separator data-slot="field-separator" class={cn('my-1', className)} {children} {...restProps} />

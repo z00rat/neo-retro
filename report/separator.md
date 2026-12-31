@@ -66,6 +66,7 @@ Prop type: `SeparatorProps` = bits `SeparatorRootProps` without `color`, plus th
 | `color`                | `Color`                                                                        | `'black'`      | no       | no       | Line colour. Becomes `data-color`. Set `''` (empty string) for the `border-border` fallback.                                  |
 | `thickness`            | `'xs' \| 'sm' \| 'md' \| 'lg'`                                                 | `'sm'`         | no       | no       | Line width: `xs` 1 px, `sm` 2 px, `md` 4 px, `lg` 8 px.                                                                       |
 | `style`                | `'solid' \| 'dashed' \| 'dotted'`, or any CSS `style` value (string or object) | `'solid'`      | no       | no       | A line-style keyword sets the line variant. Any other value is set as the root's inline CSS `style` attribute (see Pitfalls). |
+| `inlineStyle`          | `string`                                                                       | none           | no       | no       | Extra inline CSS, always applied. Combined with `style` when `style` is not a line keyword.                                   |
 | `decorative`           | `boolean`                                                                      | `false`        | no       | no       | Passed to bits. `true` makes the rule `role="none"` and `aria-hidden="true"` (see Accessibility).                             |
 | `children`             | `Snippet`                                                                      | none           | no       | no       | A label drawn between two lines.                                                                                              |
 | `ref`                  | `HTMLDivElement \| null`                                                       | `null`         | no       | yes      | The root element.                                                                                                             |
@@ -188,7 +189,7 @@ Rule as the child of a custom element, through `child`:
 
 ## Pitfalls
 
-- **`style` takes two kinds of value.** `'solid'`, `'dashed'` and `'dotted'` select the line variant and are not written to the element. Any other value is passed to the root as its inline CSS `style`, with the line drawn as `solid`. Use `class` for layout.
+- **`style` takes two kinds of value.** `'solid'`, `'dashed'` and `'dotted'` select the line variant and are not written to the element. Any other value is passed to the root as its inline CSS `style`, with the line drawn as `solid`. `inlineStyle` is added to that inline `style`. Use `class` for layout.
 - **`color` defaults to `black`.** The fallback branch (`border-border`) runs only when `color` is an empty string, because `undefined` takes the default. A default separator is always `border-clr`.
 - **Children replace the line.** With children, `thickness` and `style` are applied to the two line divs, and the root's classes change to a flex row or column.
 - **`child` loses the children layout.** With `child`, bits renders only your element with the root props. The label and the two lines are not rendered.
