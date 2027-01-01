@@ -7,7 +7,7 @@
     "dev": "vite dev",
     "build": "vite build",
     "deploy": "bun run build && wrangler pages deploy ./build",
-    "prebuild": "bun x shadcn-svelte@latest registry build registry.json && bun scripts/build_style_registry_index.ts",
+    "prebuild": "bun x shadcn-svelte@latest registry build registry.json && bun scripts/build_style_registry_index.ts && bun scripts/build_sync_manifest.ts",
     "preview": "vite preview",
     "prepare": "svelte-kit sync || echo ''",
     "check": "bun run lint && svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",

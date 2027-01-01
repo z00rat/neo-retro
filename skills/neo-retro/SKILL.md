@@ -63,4 +63,4 @@ Do not edit components in `./src/lib/components/ui/` or registry blocks in `./sr
 ## Registry commands
 
 - Add one item: `bun x shadcn-svelte@latest add button`, with the item name in place of `button`. If the project is not initialized, follow the [initialization guide](https://github.com/z00rat/neo-retro#1-initialization). Do not initialize an existing starter.
-- Sync the installed registry: `bun run update:neo-retro`. Run it only when the user asks. It prompts before it overwrites components, updates dependencies and skill files, then installs and formats.
+- Sync the installed registry: `bun run update:neo-retro`. Run it only when the user asks. It stops if there are uncommitted changes (`--force` skips that), prompts before it overwrites components, updates dependencies and skill files, then installs, formats and checks.
