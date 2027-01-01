@@ -70,25 +70,17 @@ const shadcnVersion: unknown = manifest.shadcnVersion;
 if (typeof shadcnVersion !== 'string' || !/^\d+\.\d+\.\d+$/.test(shadcnVersion)) {
   throw new Error('Sync manifest has no pinned shadcn-svelte version');
 }
-// Files this updater installed last time that the design system no longer ships. Anything it
-// never installed is left alone.
-const installedPath = 'neo-retro-files.json';
-const isInstallable = (path: unknown): path is string =>
-  typeof path === 'string' && path.startsWith('src/lib/') && !path.split('/').includes('..');
-const files: unknown = manifest.files;
-if (!Array.isArray(files) || files.length === 0 || !files.every(isInstallable)) {
-  throw new Error('Sync manifest has no valid file list');
+// Files the design system used to ship. Only paths inside these two folders are ever trashed.
+const isRemovable = (path: unknown): path is string =>
+  typeof path === 'string' &&
+  (path.startsWith('src/lib/') || path.startsWith('.agents/skills/neo-retro/')) &&
+  !path.split('/').includes('..');
+if (!Array.isArray(manifest.removed) || !manifest.removed.every(isRemovable)) {
+  throw new Error('Sync manifest has no valid removed list');
 }
-const skillTargets = (paths: string[]) => paths.map((path) => `.agents/skills/neo-retro/${path}`);
-const installed = (await Bun.file(installedPath).exists()) ? await Bun.file(installedPath).json() : [];
-const current = new Set([...files, ...skillTargets(Object.keys(manifest.skills ?? {}))]);
 const removed: string[] = [];
-for (const path of installed as unknown[]) {
-  const owned =
-    typeof path === 'string' &&
-    (path.startsWith('src/lib/') || path.startsWith('.agents/skills/neo-retro/')) &&
-    !path.split('/').includes('..');
-  if (owned && !current.has(path) && (await Bun.file(path).exists())) removed.push(path);
+for (const path of manifest.removed as string[]) {
+  if (await Bun.file(path).exists()) removed.push(path);
 }
 const projectPackage = await Bun.file('package.json').json();
 const existingDependencies = new Set([
@@ -150,9 +142,6 @@ for (const path of removed) {
   if (!trash) console.warn(`No trash command found; remove by hand: ${path}`);
   else if (Bun.spawnSync([trash, path], { stderr: 'inherit' }).exitCode !== 0) process.exit(1);
 }
-// Without a trash command the old files stay listed, so the next run reports them again.
-const record = [...current, ...(trash ? [] : removed)].sort();
-await Bun.write(installedPath, `${JSON.stringify(record, null, 2)}\n`);
 
 for (const args of [['install'], ['run', 'format'], ['run', 'check']]) {
   const result = Bun.spawnSync(['bun', ...args], { stdout: 'inherit', stderr: 'inherit' });
